@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-final/harbor-jobs/click-result-assert-exit-code/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-result-assert-exit-code"
+        }
+    ]
+}

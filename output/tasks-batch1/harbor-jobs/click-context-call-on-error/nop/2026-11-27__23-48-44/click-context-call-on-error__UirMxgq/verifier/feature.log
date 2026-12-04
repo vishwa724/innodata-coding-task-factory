@@ -1,0 +1,613 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_call_on_error_returns_function_and_works_as_decorator __________
+
+    def test_call_on_error_returns_function_and_works_as_decorator():
+        ctx = click.Context(click.Command("x"))
+        seen = []
+    
+        def plain(e):
+            seen.append(("plain", e))
+    
+>       assert ctx.call_on_error(plain) is plain
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:29: AttributeError
+________ test_error_callback_receives_exception_and_original_propagates ________
+
+    def test_error_callback_receives_exception_and_original_propagates():
+        log = []
+        err = ValueError("boom")
+        cli = _make_cli(log, err)
+    
+        with pytest.raises(ValueError, match="boom") as info:
+>           cli.main([], standalone_mode=False)
+
+tests/test_task_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf306477d96d0>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+>       ctx.call_on_error(lambda e: log.append(("error", e)))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:14: AttributeError
+__________ test_success_does_not_call_error_callbacks_but_calls_close __________
+
+    def test_success_does_not_call_error_callbacks_but_calls_close():
+        log = []
+        cli = _make_cli(log)
+    
+>       cli.main([], standalone_mode=False)
+
+tests/test_task_feature.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf306477f76e0>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+>       ctx.call_on_error(lambda e: log.append(("error", e)))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:14: AttributeError
+__________________ test_lifo_order_and_before_close_callbacks __________________
+
+    def test_lifo_order_and_before_close_callbacks():
+        log = []
+    
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_close(lambda: log.append("close1"))
+            ctx.call_on_error(lambda e: log.append("err1"))
+            ctx.call_on_close(lambda: log.append("close2"))
+            ctx.call_on_error(lambda e: log.append("err2"))
+            ctx.call_on_error(lambda e: log.append("err3"))
+            raise RuntimeError("fail")
+    
+        with pytest.raises(RuntimeError, match="fail"):
+>           cli.main([], standalone_mode=False)
+
+tests/test_task_feature.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf306477f5a90>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: log.append("close1"))
+>       ctx.call_on_error(lambda e: log.append("err1"))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:75: AttributeError
+_____________ test_which_exceptions_trigger_error_callbacks[exit0] _____________
+
+make_exc = <function <lambda> at 0xf30647ab31a0>, should_fire = False
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+            assert len(log) == 2
+            assert log[0][0] == "error"
+            assert log[0][1] is exc
+            assert log[1] == "close"
+        else:
+>           assert log == ["close"]
+E           AssertionError: assert [] == ['close']
+E             
+E             Right contains one more item: 'close'
+E             Use -v to get more diff
+
+tests/test_task_feature.py:112: AssertionError
+_____________ test_which_exceptions_trigger_error_callbacks[exit1] _____________
+
+make_exc = <function <lambda> at 0xf30647ab3240>, should_fire = True
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+>           assert len(log) == 2
+E           assert 0 == 2
+E            +  where 0 = len([])
+
+tests/test_task_feature.py:107: AssertionError
+_____________ test_which_exceptions_trigger_error_callbacks[exit3] _____________
+
+make_exc = <function <lambda> at 0xf30647ab32e0>, should_fire = True
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+>           assert len(log) == 2
+E           assert 0 == 2
+E            +  where 0 = len([])
+
+tests/test_task_feature.py:107: AssertionError
+_____________ test_which_exceptions_trigger_error_callbacks[abort] _____________
+
+make_exc = <function <lambda> at 0xf30647ab3380>, should_fire = True
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+>           assert len(log) == 2
+E           assert 0 == 2
+E            +  where 0 = len([])
+
+tests/test_task_feature.py:107: AssertionError
+_____________ test_which_exceptions_trigger_error_callbacks[usage] _____________
+
+make_exc = <function <lambda> at 0xf30647ab3420>, should_fire = True
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+>           assert len(log) == 2
+E           assert 0 == 2
+E            +  where 0 = len([])
+
+tests/test_task_feature.py:107: AssertionError
+____________ test_which_exceptions_trigger_error_callbacks[runtime] ____________
+
+make_exc = <function <lambda> at 0xf30647ab34c0>, should_fire = True
+
+    @pytest.mark.parametrize(
+        ("make_exc", "should_fire"),
+        [
+            (lambda: Exit(0), False),
+            (lambda: Exit(1), True),
+            (lambda: Exit(3), True),
+            (lambda: click.Abort(), True),
+            (lambda: click.UsageError("bad usage"), True),
+            (lambda: RuntimeError("generic"), True),
+        ],
+        ids=["exit0", "exit1", "exit3", "abort", "usage", "runtime"],
+    )
+    def test_which_exceptions_trigger_error_callbacks(make_exc, should_fire):
+        log = []
+        exc = make_exc()
+        cli = _make_cli(log, exc)
+    
+        CliRunner().invoke(cli, [])
+    
+        if should_fire:
+>           assert len(log) == 2
+E           assert 0 == 2
+E            +  where 0 = len([])
+
+tests/test_task_feature.py:107: AssertionError
+_________ test_ctx_exit_nonzero_runs_error_callbacks_once_before_close _________
+
+    def test_ctx_exit_nonzero_runs_error_callbacks_once_before_close():
+        log = []
+    
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_close(lambda: log.append("close"))
+            ctx.call_on_error(lambda e: log.append(("error", type(e).__name__, e.exit_code)))
+            ctx.exit(2)
+    
+>       rv = cli.main([], standalone_mode=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf3064780d160>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: log.append("close"))
+>       ctx.call_on_error(lambda e: log.append(("error", type(e).__name__, e.exit_code)))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:122: AttributeError
+_______________ test_ctx_exit_zero_does_not_run_error_callbacks ________________
+
+    def test_ctx_exit_zero_does_not_run_error_callbacks():
+        log = []
+    
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_close(lambda: log.append("close"))
+            ctx.call_on_error(lambda e: log.append("error"))
+            ctx.exit(0)
+    
+>       rv = cli.main([], standalone_mode=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf3064780cb30>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: log.append("close"))
+>       ctx.call_on_error(lambda e: log.append("error"))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:138: AttributeError
+_______________ test_close_directly_does_not_run_error_callbacks _______________
+
+    def test_close_directly_does_not_run_error_callbacks():
+        ctx = click.Context(click.Command("x"))
+        log = []
+>       ctx.call_on_error(lambda e: log.append("error"))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:150: AttributeError
+_________ test_nested_contexts_child_first_then_parent_same_exception __________
+
+    def test_nested_contexts_child_first_then_parent_same_exception():
+        log = []
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_error(lambda e: log.append(("parent", e)))
+            ctx.call_on_close(lambda: log.append("parent-close"))
+    
+        @cli.command()
+        @click.pass_context
+        def sub(ctx):
+            ctx.call_on_error(lambda e: log.append(("child", e)))
+            ctx.call_on_close(lambda: log.append("child-close"))
+            raise ValueError("nested")
+    
+        with pytest.raises(ValueError, match="nested") as info:
+>           cli.main(["sub"], standalone_mode=False)
+
+tests/test_task_feature.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:2051: in invoke
+    super().invoke(ctx)
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf306477f7fe0>
+
+    @click.group()
+    @click.pass_context
+    def cli(ctx):
+>       ctx.call_on_error(lambda e: log.append(("parent", e)))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:164: AttributeError
+_____________ test_nested_contexts_success_runs_no_error_callbacks _____________
+
+    def test_nested_contexts_success_runs_no_error_callbacks():
+        log = []
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_error(lambda e: log.append("parent-error"))
+    
+        @cli.command()
+        @click.pass_context
+        def sub(ctx):
+            ctx.call_on_error(lambda e: log.append("child-error"))
+            ctx.call_on_close(lambda: log.append("child-close"))
+    
+>       cli.main(["sub"], standalone_mode=False)
+
+tests/test_task_feature.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:2051: in invoke
+    super().invoke(ctx)
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf306477f5c70>
+
+    @click.group()
+    @click.pass_context
+    def cli(ctx):
+>       ctx.call_on_error(lambda e: log.append("parent-error"))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:193: AttributeError
+____ test_failing_error_callback_does_not_block_others_or_replace_exception ____
+
+    def test_failing_error_callback_does_not_block_others_or_replace_exception():
+        log = []
+    
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_close(lambda: log.append("close"))
+            ctx.call_on_error(lambda e: log.append("first-registered"))
+    
+            def bad(e):
+                log.append("bad")
+                raise KeyError("from callback")
+    
+            ctx.call_on_error(bad)
+            ctx.call_on_error(lambda e: log.append("last-registered"))
+            raise ValueError("original")
+    
+        with pytest.raises(ValueError, match="original"):
+>           cli.main([], standalone_mode=False)
+
+tests/test_task_feature.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xf3064780faa0>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: log.append("close"))
+>       ctx.call_on_error(lambda e: log.append("first-registered"))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:213: AttributeError
+_______ test_scope_cleanup_false_defers_error_callbacks_until_final_exit _______
+
+    def test_scope_cleanup_false_defers_error_callbacks_until_final_exit():
+        ctx = click.Context(click.Command("x"))
+        log = []
+    
+        final = RuntimeError("final")
+    
+        with pytest.raises(RuntimeError, match="final"):
+            with ctx:
+                with pytest.raises(ValueError):
+                    with ctx.scope(cleanup=False):
+>                       ctx.call_on_error(lambda e: log.append(e))
+                        ^^^^^^^^^^^^^^^^^
+E                       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:239: AttributeError
+____________ test_scope_cleanup_false_not_fired_without_final_error ____________
+
+    def test_scope_cleanup_false_not_fired_without_final_error():
+        ctx = click.Context(click.Command("x"))
+        log = []
+    
+        with ctx:
+            with pytest.raises(ValueError):
+                with ctx.scope(cleanup=False):
+>                   ctx.call_on_error(lambda e: log.append(e))
+                    ^^^^^^^^^^^^^^^^^
+E                   AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:255: AttributeError
+______________ test_error_callbacks_not_rerun_when_context_reused ______________
+
+    def test_error_callbacks_not_rerun_when_context_reused():
+        ctx = click.Context(click.Command("x"))
+        log = []
+>       ctx.call_on_error(lambda e: log.append(str(e)))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_task_feature.py:264: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_call_on_error_returns_function_and_works_as_decorator
+FAILED tests/test_task_feature.py::test_error_callback_receives_exception_and_original_propagates
+FAILED tests/test_task_feature.py::test_success_does_not_call_error_callbacks_but_calls_close
+FAILED tests/test_task_feature.py::test_lifo_order_and_before_close_callbacks
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit0]
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit1]
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit3]
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[abort]
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[usage]
+FAILED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[runtime]
+FAILED tests/test_task_feature.py::test_ctx_exit_nonzero_runs_error_callbacks_once_before_close
+FAILED tests/test_task_feature.py::test_ctx_exit_zero_does_not_run_error_callbacks
+FAILED tests/test_task_feature.py::test_close_directly_does_not_run_error_callbacks
+FAILED tests/test_task_feature.py::test_nested_contexts_child_first_then_parent_same_exception
+FAILED tests/test_task_feature.py::test_nested_contexts_success_runs_no_error_callbacks
+FAILED tests/test_task_feature.py::test_failing_error_callback_does_not_block_others_or_replace_exception
+FAILED tests/test_task_feature.py::test_scope_cleanup_false_defers_error_callbacks_until_final_exit
+FAILED tests/test_task_feature.py::test_scope_cleanup_false_not_fired_without_final_error
+FAILED tests/test_task_feature.py::test_error_callbacks_not_rerun_when_context_reused
+19 failed in 0.30s
+

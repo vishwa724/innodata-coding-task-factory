@@ -1,0 +1,23 @@
+..................                                                       [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_success_returns_result_itself
+PASSED tests/test_task_feature.py::test_default_expected_is_zero
+PASSED tests/test_task_feature.py::test_chaining_output
+PASSED tests/test_task_feature.py::test_nonzero_expected_success
+PASSED tests/test_task_feature.py::test_failure_message_exact_with_systemexit
+PASSED tests/test_task_feature.py::test_failure_message_includes_exception
+PASSED tests/test_task_feature.py::test_systemexit_not_reported_as_exception
+PASSED tests/test_task_feature.py::test_no_exception_line_when_exception_none
+PASSED tests/test_task_feature.py::test_empty_output_section
+PASSED tests/test_task_feature.py::test_empty_output_with_exception
+PASSED tests/test_task_feature.py::test_collection_match[expected0]
+PASSED tests/test_task_feature.py::test_collection_match[expected1]
+PASSED tests/test_task_feature.py::test_collection_match[expected2]
+PASSED tests/test_task_feature.py::test_collection_match[expected3]
+PASSED tests/test_task_feature.py::test_collection_match[expected4]
+PASSED tests/test_task_feature.py::test_collection_mismatch_lists_codes
+PASSED tests/test_task_feature.py::test_collection_mismatch_with_exception
+PASSED tests/test_task_feature.py::test_match_with_exception_present_does_not_raise
+18 passed in 0.02s
+

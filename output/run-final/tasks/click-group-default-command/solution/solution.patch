@@ -1,0 +1,135 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..17374d5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,16 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param default_command: Name of a registered command to dispatch to when no
++        subcommand is given, or when the first remaining argument is not a
++        registered command name. Unknown options are forwarded to the default
++        command. Looked up at dispatch time. Cannot be used with ``chain``.
++        ``no_args_is_help`` defaults to ``False`` when this is set.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``default_command`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1723,6 +1731,7 @@ class Group(Command):
+ 
+     commands: cabc.MutableMapping[str, Command]
+     invoke_without_command: bool
++    default_command: str | None
+     subcommand_metavar: str
+     chain: bool
+     _result_callback: t.Callable[..., t.Any] | None
+@@ -1738,10 +1747,21 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        default_command: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
++        if default_command is not None and chain:
++            raise TypeError("'default_command' cannot be used with 'chain=True'.")
++
+         super().__init__(name, **kwargs)
+ 
++        #: The name of the command dispatched when no subcommand is given.
++        self.default_command = default_command
++
++        if default_command is not None:
++            # Unknown options are kept and forwarded to the default command.
++            self.ignore_unknown_options = True
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1751,7 +1771,7 @@ class Group(Command):
+         self.commands = commands
+ 
+         if no_args_is_help is None:
+-            no_args_is_help = not invoke_without_command
++            no_args_is_help = not invoke_without_command and default_command is None
+ 
+         self.no_args_is_help = no_args_is_help
+         self.invoke_without_command = invoke_without_command
+@@ -1764,7 +1784,7 @@ class Group(Command):
+                     subcommand_metavar = "[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]..."
+                 else:
+                     subcommand_metavar = "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."
+-            elif invoke_without_command:
++            elif invoke_without_command or default_command is not None:
+                 subcommand_metavar = "[COMMAND] [ARGS]..."
+             else:
+                 subcommand_metavar = "COMMAND [ARGS]..."
+@@ -1798,6 +1818,10 @@ class Group(Command):
+                 commands[name] = command.to_info_dict(sub_ctx)
+ 
+         info_dict.update(commands=commands, chain=self.chain)
++
++        if self.default_command is not None:
++            info_dict["default_command"] = self.default_command
++
+         return info_dict
+ 
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+@@ -2023,7 +2047,7 @@ class Group(Command):
+                 value = ctx.invoke(self._result_callback, value, **ctx.params)
+             return value
+ 
+-        if not ctx._protected_args:
++        if not ctx._protected_args and self.default_command is None:
+             if self.invoke_without_command:
+                 # No subcommand was invoked, so the result callback is
+                 # invoked with the group return value for regular
+@@ -2085,9 +2109,45 @@ class Group(Command):
+                     rv.append(sub_ctx.command.invoke(sub_ctx))
+             return _process_result(rv)
+ 
++    def _resolve_with_default(
++        self, ctx: Context, args: list[str]
++    ) -> tuple[str | None, Command | None, list[str]]:
++        """Resolve the command to dispatch, falling back to
++        :attr:`default_command` when ``args`` is empty or does not start
++        with a registered command name.
++        """
++        if args:
++            cmd_name = make_str(args[0])
++            cmd = self.get_command(ctx, cmd_name)
++
++            if cmd is None and ctx.token_normalize_func is not None:
++                cmd_name = ctx.token_normalize_func(cmd_name)
++                cmd = self.get_command(ctx, cmd_name)
++
++            if cmd is not None:
++                return cmd_name, cmd, args[1:]
++
++        default_name = self.default_command
++        assert default_name is not None
++        default_cmd = self.get_command(ctx, default_name)
++
++        if default_cmd is None:
++            if ctx.resilient_parsing:
++                return None, None, args
++
++            raise UsageError(
++                _("Default command {name!r} not found.").format(name=default_name),
++                ctx=ctx,
++            )
++
++        return default_name, default_cmd, args
++
+     def resolve_command(
+         self, ctx: Context, args: list[str]
+     ) -> tuple[str | None, Command | None, list[str]]:
++        if self.default_command is not None and not self.chain:
++            return self._resolve_with_default(ctx, args)
++
+         cmd_name = make_str(args[0])
+ 
+         # Get the command

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-option-help-heading"
+    },
+    "trial_name": "click-option-help-heading__bzuEqNG",
+    "trials_dir": "output/run-final/harbor-jobs/click-option-help-heading/nop/2026-12-04__14-53-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f276ce9f-c9eb-4008-bc8d-a1c6c5cb1504"
+}

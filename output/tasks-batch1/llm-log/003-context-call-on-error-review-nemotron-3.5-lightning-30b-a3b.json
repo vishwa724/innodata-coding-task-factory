@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "context-call-on-error-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 105.2,
+ "error": null,
+ "prompt_chars": 11328,
+ "response_chars": 402
+}

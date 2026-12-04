@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/tasks-batch1/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__WShYCdM",
+    "trials_dir": "output/tasks-batch1/harbor-jobs/click-duration-param-type/oracle/2026-11-27__23-41-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "43cf5252-b742-41a3-a6c2-f28a2cdcd5b7"
+}

@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "output/run-final/harbor-jobs/click-option-conflicts-with/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-option-conflicts-with"
+        }
+    ]
+}

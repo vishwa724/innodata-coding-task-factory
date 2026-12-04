@@ -1,0 +1,24 @@
+...................                                                      [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args0]
+PASSED tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args1]
+PASSED tests/test_task_feature.py::test_single_or_no_option_succeeds[args0-expected0]
+PASSED tests/test_task_feature.py::test_single_or_no_option_succeeds[args1-expected1]
+PASSED tests/test_task_feature.py::test_single_or_no_option_succeeds[args2-expected2]
+PASSED tests/test_task_feature.py::test_declaration_on_second_option_is_enough
+PASSED tests/test_task_feature.py::test_declared_on_both_sides_still_fails
+PASSED tests/test_task_feature.py::test_value_options_conflict
+PASSED tests/test_task_feature.py::test_environment_variables_count_as_supplied
+PASSED tests/test_task_feature.py::test_defaults_never_conflict
+PASSED tests/test_task_feature.py::test_default_map_never_conflicts
+PASSED tests/test_task_feature.py::test_prompt_never_conflicts
+PASSED tests/test_task_feature.py::test_unknown_names_are_ignored
+PASSED tests/test_task_feature.py::test_conflicts_with_stored_as_list
+PASSED tests/test_task_feature.py::test_to_info_dict_includes_conflicts_with
+PASSED tests/test_task_feature.py::test_multiple_option_conflicts_when_supplied
+PASSED tests/test_task_feature.py::test_multiple_option_as_conflicting_target
+PASSED tests/test_task_feature.py::test_count_option_conflicts_when_supplied
+PASSED tests/test_task_feature.py::test_conflict_raises_usage_error_without_standalone_mode
+19 passed in 0.03s
+

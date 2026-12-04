@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 19,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_context_info_for_implicit_dispatch",
+    "tests/test_task_feature.py::test_default_command_none_is_unchanged",
+    "tests/test_task_feature.py::test_default_command_rejects_chain",
+    "tests/test_task_feature.py::test_explicit_commands_take_precedence",
+    "tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args0-expected0]",
+    "tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args1-expected1]",
+    "tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args2-expected2]",
+    "tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args3-expected3]",
+    "tests/test_task_feature.py::test_help_is_handled_by_group",
+    "tests/test_task_feature.py::test_invoke_without_command_with_default",
+    "tests/test_task_feature.py::test_missing_default_command[args0]",
+    "tests/test_task_feature.py::test_missing_default_command[args1]",
+    "tests/test_task_feature.py::test_no_args_is_help_default_and_explicit",
+    "tests/test_task_feature.py::test_no_args_runs_default",
+    "tests/test_task_feature.py::test_to_info_dict_includes_default_command",
+    "tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args0-expected0]",
+    "tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args1-expected1]",
+    "tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args2-expected2]",
+    "tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args3-expected3]"
+  ],
+  "pass_to_pass_total": 2409,
+  "pass_to_pass_broken": [],
+  "pass_to_pass_broken_count": 0
+}

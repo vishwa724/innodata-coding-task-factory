@@ -1,0 +1,9 @@
+{
+ "n": 7,
+ "purpose": "group-default-command-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 64.0,
+ "error": null,
+ "prompt_chars": 10320,
+ "response_chars": 590
+}

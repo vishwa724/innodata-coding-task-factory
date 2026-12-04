@@ -1,0 +1,20 @@
+{
+ "tests/test_task_feature.py::test_chaining_output": "passed",
+ "tests/test_task_feature.py::test_collection_match[expected0]": "passed",
+ "tests/test_task_feature.py::test_collection_match[expected1]": "passed",
+ "tests/test_task_feature.py::test_collection_match[expected2]": "passed",
+ "tests/test_task_feature.py::test_collection_match[expected3]": "passed",
+ "tests/test_task_feature.py::test_collection_match[expected4]": "passed",
+ "tests/test_task_feature.py::test_collection_mismatch_lists_codes": "passed",
+ "tests/test_task_feature.py::test_collection_mismatch_with_exception": "passed",
+ "tests/test_task_feature.py::test_default_expected_is_zero": "passed",
+ "tests/test_task_feature.py::test_empty_output_section": "passed",
+ "tests/test_task_feature.py::test_empty_output_with_exception": "passed",
+ "tests/test_task_feature.py::test_failure_message_exact_with_systemexit": "passed",
+ "tests/test_task_feature.py::test_failure_message_includes_exception": "passed",
+ "tests/test_task_feature.py::test_match_with_exception_present_does_not_raise": "passed",
+ "tests/test_task_feature.py::test_no_exception_line_when_exception_none": "passed",
+ "tests/test_task_feature.py::test_nonzero_expected_success": "passed",
+ "tests/test_task_feature.py::test_success_returns_result_itself": "passed",
+ "tests/test_task_feature.py::test_systemexit_not_reported_as_exception": "passed"
+}

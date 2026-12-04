@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-result-assert-exit-code"
+    },
+    "trial_name": "click-result-assert-exit-code__8KmfjqR",
+    "trials_dir": "output/run-final/harbor-jobs/click-result-assert-exit-code/nop/2026-12-04__14-56-27",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6f63bc78-31dc-42f1-a21b-3c9e54d99bfc"
+}

@@ -1,0 +1,43 @@
+......................................                                   [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_units[512-512]
+PASSED tests/test_task_feature.py::test_units[0-0]
+PASSED tests/test_task_feature.py::test_units[10B-10]
+PASSED tests/test_task_feature.py::test_units[1KB-1000]
+PASSED tests/test_task_feature.py::test_units[10MB-10000000]
+PASSED tests/test_task_feature.py::test_units[3GB-3000000000]
+PASSED tests/test_task_feature.py::test_units[2TB-2000000000000]
+PASSED tests/test_task_feature.py::test_units[1KiB-1024]
+PASSED tests/test_task_feature.py::test_units[1MiB-1048576]
+PASSED tests/test_task_feature.py::test_units[1GiB-1073741824]
+PASSED tests/test_task_feature.py::test_units[1TiB-1099511627776]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[2 gib-2147483648]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[2GIB-2147483648]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[2GiB-2147483648]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[  5   kb  -5000]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[1mB-1000000]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[1.5KiB-1536]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[.5KB-500]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[0.29KB-290]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[1.1KB-1100]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[1.9-1]
+PASSED tests/test_task_feature.py::test_lenient_syntax_and_fractions[5.-5]
+PASSED tests/test_task_feature.py::test_invalid_values[5XB]
+PASSED tests/test_task_feature.py::test_invalid_values[abc]
+PASSED tests/test_task_feature.py::test_invalid_values[-5MB]
+PASSED tests/test_task_feature.py::test_invalid_values[]
+PASSED tests/test_task_feature.py::test_invalid_values[MB]
+PASSED tests/test_task_feature.py::test_invalid_values[1 2 MB]
+PASSED tests/test_task_feature.py::test_invalid_values[1.5.2KB]
+PASSED tests/test_task_feature.py::test_max_range
+PASSED tests/test_task_feature.py::test_min_range
+PASSED tests/test_task_feature.py::test_min_and_max_range
+PASSED tests/test_task_feature.py::test_int_passthrough
+PASSED tests/test_task_feature.py::test_int_passthrough_validates_range
+PASSED tests/test_task_feature.py::test_to_info_dict_and_metavar
+PASSED tests/test_task_feature.py::test_option_end_to_end
+PASSED tests/test_task_feature.py::test_option_error_output
+PASSED tests/test_task_feature.py::test_option_int_default_and_help
+38 passed in 0.03s
+

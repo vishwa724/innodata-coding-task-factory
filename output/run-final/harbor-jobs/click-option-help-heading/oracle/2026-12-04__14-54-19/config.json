@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__14-54-19",
+    "jobs_dir": "output/run-final/harbor-jobs/click-option-help-heading/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-option-help-heading"
+        }
+    ]
+}

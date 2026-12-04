@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/tasks-batch1/tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__RqjUHZP",
+    "trials_dir": "output/tasks-batch1/harbor-jobs/click-option-conflicts-with/oracle/2026-11-27__23-45-55",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0abad45a-28b1-4fe7-aa9a-6209202bcd8f"
+}

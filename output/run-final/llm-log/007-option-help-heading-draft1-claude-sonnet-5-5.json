@@ -1,0 +1,9 @@
+{
+ "n": 7,
+ "purpose": "option-help-heading-draft1",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 52.3,
+ "error": null,
+ "prompt_chars": 186840,
+ "response_chars": 13192
+}

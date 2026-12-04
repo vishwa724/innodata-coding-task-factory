@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "purpose": "bytesize-param-type-draft3",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 28.7,
+ "error": null,
+ "prompt_chars": 67920,
+ "response_chars": 12288
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__Worcjak",
+    "trials_dir": "output/run-final/harbor-jobs/click-option-conflicts-with/nop/2026-12-04__14-52-20",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8a0660f1-5494-4ddc-b68f-15a252320343"
+}

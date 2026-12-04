@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "purpose": "option-conflicts-with-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 178.0,
+ "error": null,
+ "prompt_chars": 12705,
+ "response_chars": 1562
+}

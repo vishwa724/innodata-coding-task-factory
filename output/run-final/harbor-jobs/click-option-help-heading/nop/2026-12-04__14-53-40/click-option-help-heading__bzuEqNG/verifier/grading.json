@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 17,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_arguments_unaffected_by_headings",
+    "tests/test_task_feature.py::test_decorator_accepts_help_heading",
+    "tests/test_task_feature.py::test_group_commands_section_after_heading_sections",
+    "tests/test_task_feature.py::test_heading_none_is_identical_to_unset",
+    "tests/test_task_feature.py::test_heading_sections_follow_first_appearance_not_alphabetical",
+    "tests/test_task_feature.py::test_heading_sections_order_and_grouping",
+    "tests/test_task_feature.py::test_heading_with_only_hidden_options_not_printed",
+    "tests/test_task_feature.py::test_help_option_stays_in_plain_section_when_all_others_have_headings",
+    "tests/test_task_feature.py::test_hidden_options_omitted_from_heading_section",
+    "tests/test_task_feature.py::test_info_dict_unchanged_by_help_heading",
+    "tests/test_task_feature.py::test_non_string_heading_raises_through_decorator",
+    "tests/test_task_feature.py::test_non_string_heading_raises_type_error[1.5-float]",
+    "tests/test_task_feature.py::test_non_string_heading_raises_type_error[5-int]",
+    "tests/test_task_feature.py::test_non_string_heading_raises_type_error[True-bool]",
+    "tests/test_task_feature.py::test_non_string_heading_raises_type_error[value1-list]",
+    "tests/test_task_feature.py::test_non_string_heading_raises_type_error[x-bytes]",
+    "tests/test_task_feature.py::test_plain_section_omitted_when_all_options_have_headings"
+  ],
+  "pass_to_pass_total": 2409,
+  "pass_to_pass_broken": [],
+  "pass_to_pass_broken_count": 0
+}

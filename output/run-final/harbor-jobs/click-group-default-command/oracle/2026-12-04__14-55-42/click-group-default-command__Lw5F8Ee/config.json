@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-group-default-command"
+    },
+    "trial_name": "click-group-default-command__Lw5F8Ee",
+    "trials_dir": "output/run-final/harbor-jobs/click-group-default-command/oracle/2026-12-04__14-55-42",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d8f3a6ae-93a5-41db-a6ed-54bb1adcbc24"
+}

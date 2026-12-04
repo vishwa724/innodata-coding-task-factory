@@ -1,0 +1,9 @@
+{
+ "n": 11,
+ "purpose": "group-default-command-draft2",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 72.8,
+ "error": null,
+ "prompt_chars": 167051,
+ "response_chars": 14902
+}

@@ -1,0 +1,19 @@
+{
+ "tests/test_task_feature.py::test_arguments_unaffected_by_headings": "failed",
+ "tests/test_task_feature.py::test_decorator_accepts_help_heading": "failed",
+ "tests/test_task_feature.py::test_group_commands_section_after_heading_sections": "failed",
+ "tests/test_task_feature.py::test_heading_none_is_identical_to_unset": "failed",
+ "tests/test_task_feature.py::test_heading_sections_follow_first_appearance_not_alphabetical": "failed",
+ "tests/test_task_feature.py::test_heading_sections_order_and_grouping": "failed",
+ "tests/test_task_feature.py::test_heading_with_only_hidden_options_not_printed": "failed",
+ "tests/test_task_feature.py::test_help_option_stays_in_plain_section_when_all_others_have_headings": "failed",
+ "tests/test_task_feature.py::test_hidden_options_omitted_from_heading_section": "failed",
+ "tests/test_task_feature.py::test_info_dict_unchanged_by_help_heading": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_through_decorator": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_type_error[1.5-float]": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_type_error[5-int]": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_type_error[True-bool]": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_type_error[value1-list]": "failed",
+ "tests/test_task_feature.py::test_non_string_heading_raises_type_error[x-bytes]": "failed",
+ "tests/test_task_feature.py::test_plain_section_omitted_when_all_options_have_headings": "failed"
+}

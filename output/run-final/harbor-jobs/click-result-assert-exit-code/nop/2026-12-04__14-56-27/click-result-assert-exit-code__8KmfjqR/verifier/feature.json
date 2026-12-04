@@ -1,0 +1,20 @@
+{
+ "tests/test_task_feature.py::test_chaining_output": "failed",
+ "tests/test_task_feature.py::test_collection_match[expected0]": "failed",
+ "tests/test_task_feature.py::test_collection_match[expected1]": "failed",
+ "tests/test_task_feature.py::test_collection_match[expected2]": "failed",
+ "tests/test_task_feature.py::test_collection_match[expected3]": "failed",
+ "tests/test_task_feature.py::test_collection_match[expected4]": "failed",
+ "tests/test_task_feature.py::test_collection_mismatch_lists_codes": "failed",
+ "tests/test_task_feature.py::test_collection_mismatch_with_exception": "failed",
+ "tests/test_task_feature.py::test_default_expected_is_zero": "failed",
+ "tests/test_task_feature.py::test_empty_output_section": "failed",
+ "tests/test_task_feature.py::test_empty_output_with_exception": "failed",
+ "tests/test_task_feature.py::test_failure_message_exact_with_systemexit": "failed",
+ "tests/test_task_feature.py::test_failure_message_includes_exception": "failed",
+ "tests/test_task_feature.py::test_match_with_exception_present_does_not_raise": "failed",
+ "tests/test_task_feature.py::test_no_exception_line_when_exception_none": "failed",
+ "tests/test_task_feature.py::test_nonzero_expected_success": "failed",
+ "tests/test_task_feature.py::test_success_returns_result_itself": "failed",
+ "tests/test_task_feature.py::test_systemexit_not_reported_as_exception": "failed"
+}

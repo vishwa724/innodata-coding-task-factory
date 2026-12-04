@@ -1,0 +1,125 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..4ecee35 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -816,6 +816,108 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class ByteSizeInfoDict(ParamTypeInfoDict):
++    min: int | None
++    max: int | None
++
++
++_BYTE_SIZE_UNITS: dict[str, int] = {
++    "": 1,
++    "b": 1,
++    "kb": 1000,
++    "mb": 1000**2,
++    "gb": 1000**3,
++    "tb": 1000**4,
++    "kib": 1024,
++    "mib": 1024**2,
++    "gib": 1024**3,
++    "tib": 1024**4,
++}
++
++
++class ByteSize(ParamType[int, str | int]):
++    """Convert human-readable data sizes such as ``10MB``, ``1.5GiB`` or
++    ``512`` into an integer number of bytes.
++
++    Decimal units (``B``, ``KB``, ``MB``, ``GB``, ``TB``) use powers of
++    1000, binary units (``KiB``, ``MiB``, ``GiB``, ``TiB``) use powers
++    of 1024. Units are case-insensitive and a bare number counts as
++    bytes. Fractional results are truncated to an ``int``.
++
++    :param min: Smallest accepted number of bytes, inclusive.
++    :param max: Largest accepted number of bytes, inclusive.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "bytes"
++
++    min: int | None
++    max: int | None
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> ByteSizeInfoDict:
++        return {"min": self.min, "max": self.max, **super().to_info_dict()}
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "SIZE"
++
++    def _describe_range(self) -> str:
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        rv: int
++
++        if isinstance(value, int):
++            rv = value
++        else:
++            import re
++
++            match = re.fullmatch(
++                r"\s*([0-9]+\.?[0-9]*|\.[0-9]+)\s*([A-Za-z]*)\s*", str(value)
++            )
++            multiplier = None
++
++            if match is not None:
++                multiplier = _BYTE_SIZE_UNITS.get(match.group(2).lower())
++
++            if match is None or multiplier is None:
++                self.fail(
++                    _("{value!r} is not a valid byte size.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            # Exact integer arithmetic, no floating point involved.
++            whole, _sep, frac = match.group(1).partition(".")
++            digits = int((whole or "0") + frac)
++            rv = digits * multiplier // 10 ** len(frac)
++
++        if (self.min is not None and rv < self.min) or (
++            self.max is not None and rv > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++
+ class BoolParamType(ParamType[bool]):
+     name = "boolean"
+ 

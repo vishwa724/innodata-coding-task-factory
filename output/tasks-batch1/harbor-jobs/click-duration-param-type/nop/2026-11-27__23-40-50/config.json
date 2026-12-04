@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-11-27__23-40-50",
+    "jobs_dir": "output/tasks-batch1/harbor-jobs/click-duration-param-type/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks-batch1/tasks/click-duration-param-type"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks-batch1/tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__7saqfhK",
+    "trials_dir": "output/tasks-batch1/harbor-jobs/click-option-conflicts-with/nop/2026-11-27__23-45-16",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "576d29ca-96cb-4f6a-9c54-15673a9f5af3"
+}

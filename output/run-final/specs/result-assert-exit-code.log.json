@@ -1,0 +1,18 @@
+[
+ {
+  "attempt": 1,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 18,
+  "mutants": [
+   1,
+   1
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions follow from the instruction; the instruction's specifications cover all checked behaviors."
+  }
+ }
+]

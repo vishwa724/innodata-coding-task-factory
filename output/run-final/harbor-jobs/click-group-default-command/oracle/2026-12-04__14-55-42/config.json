@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-final/harbor-jobs/click-group-default-command/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-group-default-command"
+        }
+    ]
+}

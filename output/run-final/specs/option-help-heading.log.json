@@ -1,0 +1,60 @@
+[
+ {
+  "attempt": 1,
+  "stage": "with-patch",
+  "problems": [
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_through_decorator (failed)",
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_type_error[1.5-float] (failed)",
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_type_error[5-int] (failed)",
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_type_error[True-bool] (failed)",
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_type_error[value1-list] (failed)",
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_non_string_heading_raises_type_error[x-bytes] (failed)",
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Command]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Group]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Nested Group]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_context",
+   "existing test broken by the solution: tests/test_info_dict.py::test_parameter[Flag Option]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_parameter[Option]"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 2,
+  "stage": "with-patch",
+  "problems": [
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Command]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Group]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_command[Nested Group]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_context",
+   "existing test broken by the solution: tests/test_info_dict.py::test_parameter[Flag Option]",
+   "existing test broken by the solution: tests/test_info_dict.py::test_parameter[Option]"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 3,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 17,
+  "mutants": [
+   3,
+   3
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions are directly supported by the instruction. Every promised behavior is covered by at least one test."
+  }
+ }
+]

@@ -1,0 +1,734 @@
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_heading_none_is_identical_to_unset ____________________
+
+    def test_heading_none_is_identical_to_unset():
+        plain = click.Command(
+            "cli",
+            params=[
+                click.Option(["--alpha"], help="Alpha."),
+                click.Option(["--beta"], help="Beta."),
+            ],
+        )
+        explicit = click.Command(
+            "cli",
+            params=[
+>               click.Option(["--alpha"], help="Alpha.", help_heading=None),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--beta"], help="Beta.", help_heading=None),
+            ],
+        )
+
+tests/test_task_feature.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de16d80>
+param_decls = ['--alpha'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Alpha.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+___________________ test_heading_sections_order_and_grouping ___________________
+
+    def test_heading_sections_order_and_grouping():
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(["--a"], help="A.", help_heading="Network options"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--b"], help="B."),
+                click.Option(["--c"], help="C.", help_heading="Output options"),
+                click.Option(["--d"], help="D.", help_heading="Network options"),
+                click.Option(["--e"], help="E.", help_heading="Output options"),
+            ],
+        )
+
+tests/test_task_feature.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de157c0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'A.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Network options'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+________ test_heading_sections_follow_first_appearance_not_alphabetical ________
+
+    def test_heading_sections_follow_first_appearance_not_alphabetical():
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(["--z"], help_heading="Zeta"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--y"], help_heading="Alpha"),
+                click.Option(["--x"], help_heading="Zeta"),
+            ],
+        )
+
+tests/test_task_feature.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de35a00>
+param_decls = ['--z'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Zeta'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+_______________ test_hidden_options_omitted_from_heading_section _______________
+
+    def test_hidden_options_omitted_from_heading_section():
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(["--shown"], help_heading="Extra"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--secret"], help_heading="Extra", hidden=True),
+            ],
+        )
+
+tests/test_task_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de36270>
+param_decls = ['--shown'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Extra'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+______________ test_heading_with_only_hidden_options_not_printed _______________
+
+    def test_heading_with_only_hidden_options_not_printed():
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(["--secret"], help_heading="Hidden stuff", hidden=True),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--visible"]),
+            ],
+        )
+
+tests/test_task_feature.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de37380>
+param_decls = ['--secret'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Hidden stuff'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+__________ test_plain_section_omitted_when_all_options_have_headings ___________
+
+    def test_plain_section_omitted_when_all_options_have_headings():
+        cli = click.Command(
+            "cli",
+            add_help_option=False,
+            params=[
+>               click.Option(["--a"], help_heading="One"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--b"], help_heading="Two"),
+            ],
+        )
+
+tests/test_task_feature.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de34ef0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'One'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+____ test_help_option_stays_in_plain_section_when_all_others_have_headings _____
+
+    def test_help_option_stays_in_plain_section_when_all_others_have_headings():
+        cli = click.Command(
+            "cli",
+>           params=[click.Option(["--a"], help_heading="One")],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+tests/test_task_feature.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de178c0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'One'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+____________________ test_arguments_unaffected_by_headings _____________________
+
+    def test_arguments_unaffected_by_headings():
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Argument(["src"], help="Source."),
+>               click.Option(["--a"], help_heading="One"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ],
+        )
+
+tests/test_task_feature.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659e2703e0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'One'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+______________ test_group_commands_section_after_heading_sections ______________
+
+    def test_group_commands_section_after_heading_sections():
+>       @click.group(params=[click.Option(["--net"], help_heading="Network options")])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de37da0>
+param_decls = ['--net'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Network options'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+_____________________ test_decorator_accepts_help_heading ______________________
+
+    def test_decorator_accepts_help_heading():
+        @click.command()
+>       @click.option("--a", help_heading="Group A")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de37500>
+param_decls = ('--a',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Group A'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+___________________ test_info_dict_unchanged_by_help_heading ___________________
+
+    def test_info_dict_unchanged_by_help_heading():
+        plain = click.Option(["--a"]).to_info_dict()
+>       headed = click.Option(["--a"], help_heading="Net").to_info_dict()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xe7659de37c80>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_heading': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+src/click/core.py:3004: TypeError
+_______________ test_non_string_heading_raises_type_error[5-int] _______________
+
+value = 5, type_name = 'int'
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(5, "int"), (["x"], "list"), (True, "bool"), (b"x", "bytes"), (1.5, "float")],
+    )
+    def test_non_string_heading_raises_type_error(value, type_name):
+        with pytest.raises(TypeError) as excinfo:
+            click.Option(["--a"], help_heading=value)
+>       assert str(excinfo.value) == (
+            f"'help_heading' must be a string or None, got {type_name}."
+        )
+E       assert "Parameter.__...help_heading'" == "'help_headin...one, got int."
+E         
+E         - 'help_heading' must be a string or None, got int.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+tests/test_task_feature.py:198: AssertionError
+____________ test_non_string_heading_raises_type_error[value1-list] ____________
+
+value = ['x'], type_name = 'list'
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(5, "int"), (["x"], "list"), (True, "bool"), (b"x", "bytes"), (1.5, "float")],
+    )
+    def test_non_string_heading_raises_type_error(value, type_name):
+        with pytest.raises(TypeError) as excinfo:
+            click.Option(["--a"], help_heading=value)
+>       assert str(excinfo.value) == (
+            f"'help_heading' must be a string or None, got {type_name}."
+        )
+E       assert "Parameter.__...help_heading'" == "'help_headin...ne, got list."
+E         
+E         - 'help_heading' must be a string or None, got list.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+tests/test_task_feature.py:198: AssertionError
+_____________ test_non_string_heading_raises_type_error[True-bool] _____________
+
+value = True, type_name = 'bool'
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(5, "int"), (["x"], "list"), (True, "bool"), (b"x", "bytes"), (1.5, "float")],
+    )
+    def test_non_string_heading_raises_type_error(value, type_name):
+        with pytest.raises(TypeError) as excinfo:
+            click.Option(["--a"], help_heading=value)
+>       assert str(excinfo.value) == (
+            f"'help_heading' must be a string or None, got {type_name}."
+        )
+E       assert "Parameter.__...help_heading'" == "'help_headin...ne, got bool."
+E         
+E         - 'help_heading' must be a string or None, got bool.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+tests/test_task_feature.py:198: AssertionError
+______________ test_non_string_heading_raises_type_error[x-bytes] ______________
+
+value = b'x', type_name = 'bytes'
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(5, "int"), (["x"], "list"), (True, "bool"), (b"x", "bytes"), (1.5, "float")],
+    )
+    def test_non_string_heading_raises_type_error(value, type_name):
+        with pytest.raises(TypeError) as excinfo:
+            click.Option(["--a"], help_heading=value)
+>       assert str(excinfo.value) == (
+            f"'help_heading' must be a string or None, got {type_name}."
+        )
+E       assert "Parameter.__...help_heading'" == "'help_headin...e, got bytes."
+E         
+E         - 'help_heading' must be a string or None, got bytes.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+tests/test_task_feature.py:198: AssertionError
+_____________ test_non_string_heading_raises_type_error[1.5-float] _____________
+
+value = 1.5, type_name = 'float'
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [(5, "int"), (["x"], "list"), (True, "bool"), (b"x", "bytes"), (1.5, "float")],
+    )
+    def test_non_string_heading_raises_type_error(value, type_name):
+        with pytest.raises(TypeError) as excinfo:
+            click.Option(["--a"], help_heading=value)
+>       assert str(excinfo.value) == (
+            f"'help_heading' must be a string or None, got {type_name}."
+        )
+E       assert "Parameter.__...help_heading'" == "'help_headin...e, got float."
+E         
+E         - 'help_heading' must be a string or None, got float.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_heading'
+
+tests/test_task_feature.py:198: AssertionError
+_______________ test_non_string_heading_raises_through_decorator _______________
+
+    def test_non_string_heading_raises_through_decorator():
+>       with pytest.raises(TypeError, match="'help_heading' must be a string or None"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: "'help_heading' must be a string or None"
+E         Actual message: "Parameter.__init__() got an unexpected keyword argument 'help_heading'"
+
+tests/test_task_feature.py:204: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_heading_none_is_identical_to_unset - ...
+FAILED tests/test_task_feature.py::test_heading_sections_order_and_grouping
+FAILED tests/test_task_feature.py::test_heading_sections_follow_first_appearance_not_alphabetical
+FAILED tests/test_task_feature.py::test_hidden_options_omitted_from_heading_section
+FAILED tests/test_task_feature.py::test_heading_with_only_hidden_options_not_printed
+FAILED tests/test_task_feature.py::test_plain_section_omitted_when_all_options_have_headings
+FAILED tests/test_task_feature.py::test_help_option_stays_in_plain_section_when_all_others_have_headings
+FAILED tests/test_task_feature.py::test_arguments_unaffected_by_headings - Ty...
+FAILED tests/test_task_feature.py::test_group_commands_section_after_heading_sections
+FAILED tests/test_task_feature.py::test_decorator_accepts_help_heading - Type...
+FAILED tests/test_task_feature.py::test_info_dict_unchanged_by_help_heading
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_type_error[5-int]
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_type_error[value1-list]
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_type_error[True-bool]
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_type_error[x-bytes]
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_type_error[1.5-float]
+FAILED tests/test_task_feature.py::test_non_string_heading_raises_through_decorator
+17 failed in 0.29s
+

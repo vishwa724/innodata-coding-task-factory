@@ -1,0 +1,46 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..b22cd2a 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,41 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_exit_code(self, expected: int | cabc.Collection[int] = 0) -> Result:
++        """Assert that the exit code matches, with a helpful failure message.
++
++        On a mismatch, the :exc:`AssertionError` message contains the
++        expected and actual exit codes, the combined output, and the
++        exception if one was raised (other than :exc:`SystemExit`).
++
++        :param expected: The expected exit code, or a collection of
++            acceptable exit codes.
++        :return: This result, so calls can be chained.
++
++        .. versionadded:: 8.6.0
++        """
++        if isinstance(expected, int):
++            matched = self.exit_code == expected
++            description = str(expected)
++        else:
++            codes = sorted(set(expected))
++            matched = self.exit_code in codes
++            description = f"one of {codes}"
++
++        if matched:
++            return self
++
++        lines = [
++            f"Expected exit code {description}, got {self.exit_code}",
++            "Output:",
++            self.output,
++        ]
++
++        if self.exception is not None and not isinstance(self.exception, SystemExit):
++            lines.append(f"Exception: {self.exception!r}")
++
++        raise AssertionError("\n".join(lines))
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

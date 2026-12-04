@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-bytesize-param-type"
+    },
+    "trial_name": "click-bytesize-param-type__ruvZovj",
+    "trials_dir": "output/run-final/harbor-jobs/click-bytesize-param-type/oracle/2026-12-04__14-51-38",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f0a93b05-c8b5-474a-93b6-a054b459c534"
+}

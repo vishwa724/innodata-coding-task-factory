@@ -1,0 +1,29 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 18,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_chaining_output",
+    "tests/test_task_feature.py::test_collection_match[expected0]",
+    "tests/test_task_feature.py::test_collection_match[expected1]",
+    "tests/test_task_feature.py::test_collection_match[expected2]",
+    "tests/test_task_feature.py::test_collection_match[expected3]",
+    "tests/test_task_feature.py::test_collection_match[expected4]",
+    "tests/test_task_feature.py::test_collection_mismatch_lists_codes",
+    "tests/test_task_feature.py::test_collection_mismatch_with_exception",
+    "tests/test_task_feature.py::test_default_expected_is_zero",
+    "tests/test_task_feature.py::test_empty_output_section",
+    "tests/test_task_feature.py::test_empty_output_with_exception",
+    "tests/test_task_feature.py::test_failure_message_exact_with_systemexit",
+    "tests/test_task_feature.py::test_failure_message_includes_exception",
+    "tests/test_task_feature.py::test_match_with_exception_present_does_not_raise",
+    "tests/test_task_feature.py::test_no_exception_line_when_exception_none",
+    "tests/test_task_feature.py::test_nonzero_expected_success",
+    "tests/test_task_feature.py::test_success_returns_result_itself",
+    "tests/test_task_feature.py::test_systemexit_not_reported_as_exception"
+  ],
+  "pass_to_pass_total": 2409,
+  "pass_to_pass_broken": [],
+  "pass_to_pass_broken_count": 0
+}

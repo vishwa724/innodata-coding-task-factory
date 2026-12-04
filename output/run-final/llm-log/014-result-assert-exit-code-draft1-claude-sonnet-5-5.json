@@ -1,0 +1,9 @@
+{
+ "n": 14,
+ "purpose": "result-assert-exit-code-draft1",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 27.4,
+ "error": null,
+ "prompt_chars": 61276,
+ "response_chars": 8748
+}

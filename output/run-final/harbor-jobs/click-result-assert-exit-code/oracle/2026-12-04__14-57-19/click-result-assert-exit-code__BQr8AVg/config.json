@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-result-assert-exit-code"
+    },
+    "trial_name": "click-result-assert-exit-code__BQr8AVg",
+    "trials_dir": "output/run-final/harbor-jobs/click-result-assert-exit-code/oracle/2026-12-04__14-57-19",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a2571351-2264-4f6e-90b7-e43dacb4ddec"
+}

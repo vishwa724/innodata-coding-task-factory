@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-11-27__23-45-55",
+    "jobs_dir": "output/tasks-batch1/harbor-jobs/click-option-conflicts-with/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/tasks-batch1/tasks/click-option-conflicts-with"
+        }
+    ]
+}

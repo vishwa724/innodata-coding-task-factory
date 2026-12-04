@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-12-04__14-56-27",
+    "jobs_dir": "output/run-final/harbor-jobs/click-result-assert-exit-code/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-result-assert-exit-code"
+        }
+    ]
+}

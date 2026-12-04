@@ -1,0 +1,33 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 24,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_attribute_is_tuple",
+    "tests/test_task_feature.py::test_conflict_declared_on_both",
+    "tests/test_task_feature.py::test_conflict_declared_on_first[args0]",
+    "tests/test_task_feature.py::test_conflict_declared_on_first[args1]",
+    "tests/test_task_feature.py::test_conflict_in_subcommand",
+    "tests/test_task_feature.py::test_conflict_is_symmetric[args0]",
+    "tests/test_task_feature.py::test_conflict_is_symmetric[args1]",
+    "tests/test_task_feature.py::test_default_map_does_not_conflict",
+    "tests/test_task_feature.py::test_default_value_does_not_conflict",
+    "tests/test_task_feature.py::test_environment_counts_as_explicit",
+    "tests/test_task_feature.py::test_error_order_follows_declaration_not_command_line",
+    "tests/test_task_feature.py::test_help_exits_before_conflict_check",
+    "tests/test_task_feature.py::test_no_conflict_runs_normally[args0-json=True yaml=False\\n]",
+    "tests/test_task_feature.py::test_no_conflict_runs_normally[args1-json=False yaml=True\\n]",
+    "tests/test_task_feature.py::test_no_conflict_runs_normally[args2-json=False yaml=False\\n]",
+    "tests/test_task_feature.py::test_non_flag_options_conflict",
+    "tests/test_task_feature.py::test_own_name_is_ignored",
+    "tests/test_task_feature.py::test_resilient_parsing_never_raises",
+    "tests/test_task_feature.py::test_single_string_and_sequence_equivalent",
+    "tests/test_task_feature.py::test_to_info_dict_includes_sorted_conflicts",
+    "tests/test_task_feature.py::test_to_info_dict_omits_key_when_unset",
+    "tests/test_task_feature.py::test_unknown_name_raises_even_when_resilient",
+    "tests/test_task_feature.py::test_unknown_name_raises_value_error",
+    "tests/test_task_feature.py::test_unknown_name_via_runner"
+  ],
+  "pass_to_pass_total": 2409
+}

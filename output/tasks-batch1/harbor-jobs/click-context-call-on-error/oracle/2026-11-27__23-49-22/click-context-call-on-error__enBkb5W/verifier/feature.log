@@ -1,0 +1,24 @@
+...................                                                      [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_call_on_error_returns_function_and_works_as_decorator
+PASSED tests/test_task_feature.py::test_error_callback_receives_exception_and_original_propagates
+PASSED tests/test_task_feature.py::test_success_does_not_call_error_callbacks_but_calls_close
+PASSED tests/test_task_feature.py::test_lifo_order_and_before_close_callbacks
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit0]
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit1]
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit3]
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[abort]
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[usage]
+PASSED tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[runtime]
+PASSED tests/test_task_feature.py::test_ctx_exit_nonzero_runs_error_callbacks_once_before_close
+PASSED tests/test_task_feature.py::test_ctx_exit_zero_does_not_run_error_callbacks
+PASSED tests/test_task_feature.py::test_close_directly_does_not_run_error_callbacks
+PASSED tests/test_task_feature.py::test_nested_contexts_child_first_then_parent_same_exception
+PASSED tests/test_task_feature.py::test_nested_contexts_success_runs_no_error_callbacks
+PASSED tests/test_task_feature.py::test_failing_error_callback_does_not_block_others_or_replace_exception
+PASSED tests/test_task_feature.py::test_scope_cleanup_false_defers_error_callbacks_until_final_exit
+PASSED tests/test_task_feature.py::test_scope_cleanup_false_not_fired_without_final_error
+PASSED tests/test_task_feature.py::test_error_callbacks_not_rerun_when_context_reused
+19 passed in 0.02s
+

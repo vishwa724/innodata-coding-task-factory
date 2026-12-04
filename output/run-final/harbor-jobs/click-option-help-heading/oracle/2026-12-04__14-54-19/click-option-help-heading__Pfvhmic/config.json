@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-option-help-heading"
+    },
+    "trial_name": "click-option-help-heading__Pfvhmic",
+    "trials_dir": "output/run-final/harbor-jobs/click-option-help-heading/oracle/2026-12-04__14-54-19",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "af41d94c-a368-4241-a848-81345d69ca68"
+}

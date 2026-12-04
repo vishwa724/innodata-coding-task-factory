@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "purpose": "result-assert-exit-code-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 102.5,
+ "error": null,
+ "prompt_chars": 7644,
+ "response_chars": 175
+}

@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "output/run-final/harbor-jobs/click-group-default-command/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-final/tasks/click-group-default-command"
+        }
+    ]
+}

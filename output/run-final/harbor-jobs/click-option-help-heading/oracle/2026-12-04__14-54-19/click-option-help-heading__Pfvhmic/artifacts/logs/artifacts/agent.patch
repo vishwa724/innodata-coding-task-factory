@@ -1,0 +1,91 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d638f74 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1295,16 +1295,35 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        opts: list[tuple[str, str]] = []
++        # Dicts keep insertion order, so headings are listed in order of first
++        # appearance among the parameters.
++        headed: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
++
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++
++            if rv is None:
++                continue
++
++            heading = getattr(param, "help_heading", None)
++
++            if heading is None:
+                 opts.append(rv)
++            else:
++                headed.setdefault(heading, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for heading, records in headed.items():
++            with formatter.section(heading):
++                formatter.write_dl(records)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2932,8 +2951,14 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_heading: if set, the option is listed in its own section of
++        the help page titled ``"<help_heading>:"`` instead of in the standard
++        ``Options:`` section. Options sharing a heading are grouped together.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``help_heading`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2967,6 +2992,7 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    help_heading: str | None
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2999,8 +3025,17 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_heading: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        # ``type`` is a parameter of this method and shadows the builtin, so use
++        # ``__class__`` to get the name of the offending value's class.
++        if help_heading is not None and not isinstance(help_heading, str):
++            raise TypeError(
++                "'help_heading' must be a string or None, got"
++                f" {help_heading.__class__.__name__}."
++            )
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3027,6 +3062,7 @@ class Option(Parameter):
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.help_heading = help_heading
+ 
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(

@@ -1,0 +1,372 @@
+{
+ "factory_version": "0.1.0",
+ "repo": "click",
+ "started": 1795802831.320045,
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "reviewer": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "replayed_from": "output/smoke-1",
+ "stages": {
+  "prepare": {
+   "t": 8.2,
+   "base_ref": "8.5.1",
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "base_tests": 2459
+  },
+  "baseline": {
+   "t": 8.2,
+   "container_tests": 2459,
+   "container_failing": [
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
+   ]
+  },
+  "ideas": {
+   "t": 70.7,
+   "candidates": 8,
+   "selected": [
+    "duration-param-type",
+    "option-conflicts-with",
+    "command-help-sections",
+    "context-call-on-error",
+    "result-json",
+    "choice-completion-help",
+    "termui-select-prompt",
+    "exception-exit-code-map"
+   ],
+   "rejected": []
+  }
+ },
+ "results": [
+  {
+   "task": "click-duration-param-type",
+   "slug": "duration-param-type",
+   "category": "parameter-types",
+   "title": "Add a Duration parameter type that converts strings like '1h30m' to timedelta",
+   "lint_ok": true,
+   "lint": "",
+   "harbor": {
+    "task": "click-duration-param-type",
+    "ok": true,
+    "runs": {
+     "nop": {
+      "agent": "nop",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-duration-param-type -a nop -k 1 -o output/tasks-batch1/harbor-jobs/click-duration-param-type/nop --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-duration-param-type/nop/2026-11-27__23-40-50",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "grading": {
+       "reward": 0.0,
+       "agent_patch": "empty",
+       "fail_to_pass_total": 40,
+       "fail_to_pass_passed": 0,
+       "fail_to_pass_failed": [
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[0-expected2]",
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[0.5m-expected4]",
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[1.5-expected1]",
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[1.5d2.5h-expected5]",
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[1.5h-expected3]",
+        "tests/test_task_feature.py::test_bare_numbers_and_fractions[90-expected0]",
+        "tests/test_task_feature.py::test_bounds_above_maximum",
+        "tests/test_task_feature.py::test_bounds_accept_edges_and_inside",
+        "tests/test_task_feature.py::test_bounds_apply_to_timedelta_instances",
+        "tests/test_task_feature.py::test_bounds_below_minimum",
+        "tests/test_task_feature.py::test_case_and_whitespace[  2 d  4 h -expected1]",
+        "tests/test_task_feature.py::test_case_and_whitespace[1D-expected2]",
+        "tests/test_task_feature.py::test_case_and_whitespace[1H 30M-expected0]",
+        "tests/test_task_feature.py::test_case_and_whitespace[\\t5S\\n-expected3]",
+        "tests/test_task_feature.py::test_invalid_values[   ]",
+        "tests/test_task_feature.py::test_invalid_values[-5]",
+        "tests/test_task_feature.py::test_invalid_values[-5s]",
+        "tests/test_task_feature.py::test_invalid_values[1,5s]",
+        "tests/test_task_feature.py::test_invalid_values[1.h]",
+        "tests/test_task_feature.py::test_invalid_values[1h-5m]",
+        "tests/test_task_feature.py::test_invalid_values[1h2h]",
+        "tests/test_task_feature.py::test_invalid_values[1h30]",
+        "tests/test_task_feature.py::test_invalid_values[5x]",
+        "tests/test_task_feature.py::test_invalid_values[]",
+        "tests/test_task_feature.py::test_invalid_values[abc]",
+        "tests/test_task_feature.py::test_invalid_values[h]",
+        "tests/test_task_feature.py::test_metavar_and_name",
+        "tests/test_task_feature.py::test_non_string_value_is_invalid",
+        "tests/test_task_feature.py::test_only_one_bound",
+        "tests/test_task_feature.py::test_option_default_string_converted",
+        "tests/test_task_feature.py::test_option_error_output_and_help",
+        "tests/test_task_feature.py::test_timedelta_default_in_option",
+        "tests/test_task_feature.py::test_timedelta_passthrough",
+        "tests/test_task_feature.py::test_to_info_dict",
+        "tests/test_task_feature.py::test_units[10m1h-expected2]",
+        "tests/test_task_feature.py::test_units[1h30m-expected0]",
+        "tests/test_task_feature.py::test_units[1w-expected3]",
+        "tests/test_task_feature.py::test_units[1w2d3h4m5s-expected4]",
+        "tests/test_task_feature.py::test_units[2d4h10m-expected1]",
+        "tests/test_task_feature.py::test_units[45s-expected5]"
+       ],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:36 0:00:00\n\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 36s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/nop/2026-11-27__23-40-50/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/nop`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/nop/2026-11-27__23-40-50`\n\n",
+      "stderr_tail": ""
+     },
+     "oracle": {
+      "agent": "oracle",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-duration-param-type -a oracle -k 1 -o output/tasks-batch1/harbor-jobs/click-duration-param-type/oracle --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-duration-param-type/oracle/2026-11-27__23-41-35",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "grading": {
+       "reward": 1.0,
+       "agent_patch": "ok",
+       "fail_to_pass_total": 40,
+       "fail_to_pass_passed": 40,
+       "fail_to_pass_failed": [],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:34 0:00:00\n\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 34s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/oracle/2026-11-27__23-41-35/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/oracle`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-duration\n-param-type/oracle/2026-11-27__23-41-35`\n\n",
+      "stderr_tail": ""
+     }
+    }
+   },
+   "validation": {
+    "fail_to_pass": 40,
+    "pass_to_pass": 2409,
+    "pass_to_pass_dropped_env": 24,
+    "mutants_total": 4,
+    "mutants_killed": 4,
+    "mutants_equivalent": 0,
+    "mutant_survivors": [],
+    "review": {
+     "fair": false,
+     "unspecified_assertions": [],
+     "notes": "All test assertions follow from the instruction, but the instruction promises that `Duration().get_metavar()` is callable with `param` and `ctx` arguments, which no test checks; this important aspect of the metadata behavior is untested, making the tests not fully fair."
+    },
+    "source_response": "002-duration-param-type-draft1-claude-sonnet-5-5.response.md"
+   },
+   "attempts": 4
+  },
+  {
+   "task": "click-option-conflicts-with",
+   "slug": "option-conflicts-with",
+   "category": "option-semantics",
+   "title": "Add a conflicts_with argument to Option for mutually exclusive options",
+   "lint_ok": true,
+   "lint": "",
+   "harbor": {
+    "task": "click-option-conflicts-with",
+    "ok": true,
+    "runs": {
+     "nop": {
+      "agent": "nop",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-option-conflicts-with -a nop -k 1 -o output/tasks-batch1/harbor-jobs/click-option-conflicts-with/nop --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-option-conflicts-with/nop/2026-11-27__23-45-16",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "grading": {
+       "reward": 0.0,
+       "agent_patch": "empty",
+       "fail_to_pass_total": 24,
+       "fail_to_pass_passed": 0,
+       "fail_to_pass_failed": [
+        "tests/test_task_feature.py::test_attribute_is_tuple",
+        "tests/test_task_feature.py::test_conflict_declared_on_both",
+        "tests/test_task_feature.py::test_conflict_declared_on_first[args0]",
+        "tests/test_task_feature.py::test_conflict_declared_on_first[args1]",
+        "tests/test_task_feature.py::test_conflict_in_subcommand",
+        "tests/test_task_feature.py::test_conflict_is_symmetric[args0]",
+        "tests/test_task_feature.py::test_conflict_is_symmetric[args1]",
+        "tests/test_task_feature.py::test_default_map_does_not_conflict",
+        "tests/test_task_feature.py::test_default_value_does_not_conflict",
+        "tests/test_task_feature.py::test_environment_counts_as_explicit",
+        "tests/test_task_feature.py::test_error_order_follows_declaration_not_command_line",
+        "tests/test_task_feature.py::test_help_exits_before_conflict_check",
+        "tests/test_task_feature.py::test_no_conflict_runs_normally[args0-json=True yaml=False\\n]",
+        "tests/test_task_feature.py::test_no_conflict_runs_normally[args1-json=False yaml=True\\n]",
+        "tests/test_task_feature.py::test_no_conflict_runs_normally[args2-json=False yaml=False\\n]",
+        "tests/test_task_feature.py::test_non_flag_options_conflict",
+        "tests/test_task_feature.py::test_own_name_is_ignored",
+        "tests/test_task_feature.py::test_resilient_parsing_never_raises",
+        "tests/test_task_feature.py::test_single_string_and_sequence_equivalent",
+        "tests/test_task_feature.py::test_to_info_dict_includes_sorted_conflicts",
+        "tests/test_task_feature.py::test_to_info_dict_omits_key_when_unset",
+        "tests/test_task_feature.py::test_unknown_name_raises_even_when_resilient",
+        "tests/test_task_feature.py::test_unknown_name_raises_value_error",
+        "tests/test_task_feature.py::test_unknown_name_via_runner"
+       ],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:32 0:00:00\n\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 32s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/nop/2026-11-27__23-45-16/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/nop`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/nop/2026-11-27__23-45-16`\n\n",
+      "stderr_tail": ""
+     },
+     "oracle": {
+      "agent": "oracle",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-option-conflicts-with -a oracle -k 1 -o output/tasks-batch1/harbor-jobs/click-option-conflicts-with/oracle --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-option-conflicts-with/oracle/2026-11-27__23-45-55",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "grading": {
+       "reward": 1.0,
+       "agent_patch": "ok",
+       "fail_to_pass_total": 24,
+       "fail_to_pass_passed": 24,
+       "fail_to_pass_failed": [],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:32 0:00:00\n\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 32s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/oracle/2026-11-27__23-45-55/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/oracle`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-option-c\nonflicts-with/oracle/2026-11-27__23-45-55`\n\n",
+      "stderr_tail": ""
+     }
+    }
+   },
+   "validation": {
+    "fail_to_pass": 24,
+    "pass_to_pass": 2409,
+    "pass_to_pass_dropped_env": 24,
+    "mutants_total": 4,
+    "mutants_killed": 4,
+    "mutants_equivalent": 2,
+    "mutant_survivors": [],
+    "review": {
+     "fair": false,
+     "unspecified_assertions": [
+      "test_no_conflict_runs_normally: asserts exact output lines (e.g., \"json=True yaml=False\\n\") when no conflicting options are given, but the instruction only states that the command runs normally without specifying output format.",
+      "test_error_order_follows_declaration_not_command_line: asserts that the string \"Option '--yaml'\" is not present in the output, while the instruction specifies that the error message includes both option names (e.g., \"Option '--json' cannot be used together with '--yaml'.\"), making this assertion inconsistent with the stated message format."
+     ],
+     "notes": "Two tests have assertions that are not directly supported by the instruction: one checks exact output strings for normal execution, the other checks that a particular option name substring is absent from the error message despite the instruction specifying that both option names appear in the message."
+    },
+    "source_response": "009-option-conflicts-with-draft4-claude-sonnet-5-5.response.md"
+   },
+   "attempts": 4
+  },
+  {
+   "task": "click-context-call-on-error",
+   "slug": "context-call-on-error",
+   "category": "invocation-context",
+   "title": "Add Context.call_on_error to register callbacks that run when a command fails",
+   "lint_ok": true,
+   "lint": "",
+   "harbor": {
+    "task": "click-context-call-on-error",
+    "ok": true,
+    "runs": {
+     "nop": {
+      "agent": "nop",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-context-call-on-error -a nop -k 1 -o output/tasks-batch1/harbor-jobs/click-context-call-on-error/nop --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-context-call-on-error/nop/2026-11-27__23-48-44",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "grading": {
+       "reward": 0.0,
+       "agent_patch": "empty",
+       "fail_to_pass_total": 19,
+       "fail_to_pass_passed": 0,
+       "fail_to_pass_failed": [
+        "tests/test_task_feature.py::test_call_on_error_returns_function_and_works_as_decorator",
+        "tests/test_task_feature.py::test_close_directly_does_not_run_error_callbacks",
+        "tests/test_task_feature.py::test_ctx_exit_nonzero_runs_error_callbacks_once_before_close",
+        "tests/test_task_feature.py::test_ctx_exit_zero_does_not_run_error_callbacks",
+        "tests/test_task_feature.py::test_error_callback_receives_exception_and_original_propagates",
+        "tests/test_task_feature.py::test_error_callbacks_not_rerun_when_context_reused",
+        "tests/test_task_feature.py::test_failing_error_callback_does_not_block_others_or_replace_exception",
+        "tests/test_task_feature.py::test_lifo_order_and_before_close_callbacks",
+        "tests/test_task_feature.py::test_nested_contexts_child_first_then_parent_same_exception",
+        "tests/test_task_feature.py::test_nested_contexts_success_runs_no_error_callbacks",
+        "tests/test_task_feature.py::test_scope_cleanup_false_defers_error_callbacks_until_final_exit",
+        "tests/test_task_feature.py::test_scope_cleanup_false_not_fired_without_final_error",
+        "tests/test_task_feature.py::test_success_does_not_call_error_callbacks_but_calls_close",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[abort]",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit0]",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit1]",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[exit3]",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[runtime]",
+        "tests/test_task_feature.py::test_which_exceptions_trigger_error_callbacks[usage]"
+       ],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:32 0:00:00\n\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 32s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/nop/2026-11-27__23-48-44/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/nop`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/nop/2026-11-27__23-48-44`\n\n",
+      "stderr_tail": ""
+     },
+     "oracle": {
+      "agent": "oracle",
+      "command": ".venv/bin/harbor run -p output/tasks-batch1/tasks/click-context-call-on-error -a oracle -k 1 -o output/tasks-batch1/harbor-jobs/click-context-call-on-error/oracle --no-delete -y -q",
+      "exit_code": 0,
+      "job_dir": "output/tasks-batch1/harbor-jobs/click-context-call-on-error/oracle/2026-11-27__23-49-22",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "grading": {
+       "reward": 1.0,
+       "agent_patch": "ok",
+       "fail_to_pass_total": 19,
+       "fail_to_pass_passed": 19,
+       "fail_to_pass_failed": [],
+       "pass_to_pass_total": 2409,
+       "pass_to_pass_broken": [],
+       "pass_to_pass_broken_count": 0
+      },
+      "stdout_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:31 0:00:00\n\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 31s\nResults written to \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/oracle/2026-11-27__23-49-22/result.json\nInspect results by running `harbor view \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/oracle`\nShare results by running `harbor upload \noutput/tasks-batch1/harbor-jobs/click-context-\ncall-on-error/oracle/2026-11-27__23-49-22`\n\n",
+      "stderr_tail": "23:50:00 - LiteLLM:WARNING: get_model_cost_map.py:449 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed. Falling back to local backup.\n"
+     }
+    }
+   },
+   "validation": {
+    "fail_to_pass": 19,
+    "pass_to_pass": 2409,
+    "pass_to_pass_dropped_env": 24,
+    "mutants_total": 4,
+    "mutants_killed": 4,
+    "mutants_equivalent": 1,
+    "mutant_survivors": [],
+    "review": {
+     "fair": false,
+     "unspecified_assertions": [
+      "test_lifo_order_and_before_close_callbacks: asserts that close callbacks run in LIFO order (close2 before close1), which is not stated in the instruction"
+     ],
+     "notes": "The instruction defines error callback LIFO ordering and that they run before close callbacks, but does not specify the relative order of call_on_close callbacks themselves."
+    },
+    "source_response": "015-context-call-on-error-draft2-claude-sonnet-5-5.response.md"
+   },
+   "attempts": 8
+  }
+ ],
+ "finished": 1795803603.6905532
+}

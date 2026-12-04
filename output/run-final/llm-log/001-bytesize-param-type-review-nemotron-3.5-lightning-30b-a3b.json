@@ -1,0 +1,9 @@
+{
+ "n": 1,
+ "purpose": "bytesize-param-type-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 62.5,
+ "error": null,
+ "prompt_chars": 9183,
+ "response_chars": 658
+}

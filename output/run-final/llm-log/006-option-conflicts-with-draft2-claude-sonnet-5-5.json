@@ -1,0 +1,9 @@
+{
+ "n": 6,
+ "purpose": "option-conflicts-with-draft2",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 46.1,
+ "error": null,
+ "prompt_chars": 174874,
+ "response_chars": 17129
+}

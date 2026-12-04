@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "output/tasks-batch1/harbor-jobs/click-context-call-on-error/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/tasks-batch1/tasks/click-context-call-on-error"
+        }
+    ]
+}

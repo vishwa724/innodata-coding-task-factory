@@ -1,0 +1,51 @@
+[
+ {
+  "attempt": 1,
+  "stage": "with-patch",
+  "problems": [
+   "existing test broken by the solution: tests/test_imports.py::test_light_imports"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 2,
+  "stage": "review",
+  "problems": [],
+  "fail_to_pass": 38,
+  "mutants": [
+   2,
+   2
+  ],
+  "survivors": [],
+  "review": {
+   "fair": false,
+   "unspecified_assertions": [
+    "test_lenient_syntax_and_fractions: fractional numbers without a unit (1.9 and 5.) are not described in the instruction",
+    "test_invalid_values: input strings 1 2 MB and 1.5.2KB are not listed as invalid in the instruction",
+    "test_int_passthrough: returning None when convert receives None is not explicitly stated for non-string types"
+   ],
+   "notes": "The instruction specifies most ByteSize behaviours, but a few test assertions involve edge cases (fractional numbers without units, unusual invalid strings, None handling) that are not explicitly covered, making those assertions unspecified."
+  }
+ },
+ {
+  "attempt": 3,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 38,
+  "mutants": [
+   2,
+   2
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions are explicitly covered by the instruction. The int\u2011passthrough test's `t(2048)` call is consistent with the described `convert` behaviour for integers."
+  }
+ }
+]

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-group-default-command"
+    },
+    "trial_name": "click-group-default-command__fJDy6RN",
+    "trials_dir": "output/run-final/harbor-jobs/click-group-default-command/nop/2026-12-04__14-55-02",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "97fce2f4-a060-425e-9247-737301d9a2fa"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "intrange-step",
+  "title": "Add a step option to click.IntRange",
+  "category": "parameter-types",
+  "summary": "IntRange accepts step=N so only every Nth value counted from min (or 0) is valid.",
+  "touches": ["src/click/types.py"],
+  "behaviours": [
+    "values off the step fail with a fixed message",
+    "range check runs before the step check",
+    "invalid step arguments raise TypeError or ValueError",
+    "repr shows the step"
+  ]
+}

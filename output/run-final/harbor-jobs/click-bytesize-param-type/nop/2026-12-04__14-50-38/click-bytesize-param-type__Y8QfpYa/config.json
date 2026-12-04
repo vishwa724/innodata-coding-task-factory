@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-final/tasks/click-bytesize-param-type"
+    },
+    "trial_name": "click-bytesize-param-type__Y8QfpYa",
+    "trials_dir": "output/run-final/harbor-jobs/click-bytesize-param-type/nop/2026-12-04__14-50-38",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bfa1dd20-cbe4-4fd3-acac-9a8b5c34f32c"
+}

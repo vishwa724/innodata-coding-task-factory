@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/tasks-batch1/tasks/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__UirMxgq",
+    "trials_dir": "output/tasks-batch1/harbor-jobs/click-context-call-on-error/nop/2026-11-27__23-48-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f9cd3d01-f0c9-429a-882d-948ba34a7239"
+}

@@ -1,0 +1,834 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_no_args_runs_default ___________________________
+
+runner = <click.testing.CliRunner object at 0xf7d325179100>
+
+    def test_no_args_runs_default(runner):
+        calls = []
+>       result = runner.invoke(make_cli(calls), [])
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325178ce0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d3254522a0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________________ test_no_args_is_help_default_and_explicit ___________________
+
+runner = <click.testing.CliRunner object at 0xf7d325179a90>
+
+    def test_no_args_is_help_default_and_explicit(runner):
+>       assert make_cli([]).no_args_is_help is False
+               ^^^^^^^^^^^^
+
+tests/test_task_feature.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d32517a2d0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d325452160>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_unknown_first_token_goes_to_default[args0-expected0] ___________
+
+runner = <click.testing.CliRunner object at 0xf7d325196ba0>
+args = ['--fast', 'file.txt'], expected = ('run', True, ('file.txt',))
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--fast", "file.txt"], ("run", True, ("file.txt",))),
+            (["file.txt"], ("run", False, ("file.txt",))),
+            (["a", "b"], ("run", False, ("a", "b"))),
+            (["--fast"], ("run", True, ())),
+        ],
+    )
+    def test_unknown_first_token_goes_to_default(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325197d10>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518c4a0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_unknown_first_token_goes_to_default[args1-expected1] ___________
+
+runner = <click.testing.CliRunner object at 0xf7d325179250>, args = ['file.txt']
+expected = ('run', False, ('file.txt',))
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--fast", "file.txt"], ("run", True, ("file.txt",))),
+            (["file.txt"], ("run", False, ("file.txt",))),
+            (["a", "b"], ("run", False, ("a", "b"))),
+            (["--fast"], ("run", True, ())),
+        ],
+    )
+    def test_unknown_first_token_goes_to_default(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325179580>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518c5e0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_unknown_first_token_goes_to_default[args2-expected2] ___________
+
+runner = <click.testing.CliRunner object at 0xf7d325197f80>, args = ['a', 'b']
+expected = ('run', False, ('a', 'b'))
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--fast", "file.txt"], ("run", True, ("file.txt",))),
+            (["file.txt"], ("run", False, ("file.txt",))),
+            (["a", "b"], ("run", False, ("a", "b"))),
+            (["--fast"], ("run", True, ())),
+        ],
+    )
+    def test_unknown_first_token_goes_to_default(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325197530>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518cb80>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_unknown_first_token_goes_to_default[args3-expected3] ___________
+
+runner = <click.testing.CliRunner object at 0xf7d325196e70>, args = ['--fast']
+expected = ('run', True, ())
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--fast", "file.txt"], ("run", True, ("file.txt",))),
+            (["file.txt"], ("run", False, ("file.txt",))),
+            (["a", "b"], ("run", False, ("a", "b"))),
+            (["--fast"], ("run", True, ())),
+        ],
+    )
+    def test_unknown_first_token_goes_to_default(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d3251950a0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518cae0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+____________________ test_explicit_commands_take_precedence ____________________
+
+runner = <click.testing.CliRunner object at 0xf7d325197590>
+
+    def test_explicit_commands_take_precedence(runner):
+        calls = []
+>       cli = make_cli(calls)
+              ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d3251977a0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518cea0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_group_options_parsed_before_dispatch[args0-expected0] __________
+
+runner = <click.testing.CliRunner object at 0xf7d325197440>
+args = ['--verbose', 'run'], expected = ('run', False, ())
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--verbose", "run"], ("run", False, ())),
+            (["--verbose"], ("run", False, ())),
+            (["--verbose", "file.txt"], ("run", False, ("file.txt",))),
+            (["--verbose", "--fast", "x"], ("run", True, ("x",))),
+        ],
+    )
+    def test_group_options_parsed_before_dispatch(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325196960>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518d4e0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_group_options_parsed_before_dispatch[args1-expected1] __________
+
+runner = <click.testing.CliRunner object at 0xf7d325179250>
+args = ['--verbose'], expected = ('run', False, ())
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--verbose", "run"], ("run", False, ())),
+            (["--verbose"], ("run", False, ())),
+            (["--verbose", "file.txt"], ("run", False, ("file.txt",))),
+            (["--verbose", "--fast", "x"], ("run", True, ("x",))),
+        ],
+    )
+    def test_group_options_parsed_before_dispatch(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d3251796a0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518cae0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_group_options_parsed_before_dispatch[args2-expected2] __________
+
+runner = <click.testing.CliRunner object at 0xf7d324fe65a0>
+args = ['--verbose', 'file.txt'], expected = ('run', False, ('file.txt',))
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--verbose", "run"], ("run", False, ())),
+            (["--verbose"], ("run", False, ())),
+            (["--verbose", "file.txt"], ("run", False, ("file.txt",))),
+            (["--verbose", "--fast", "x"], ("run", True, ("x",))),
+        ],
+    )
+    def test_group_options_parsed_before_dispatch(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d324fe7fb0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518d260>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________ test_group_options_parsed_before_dispatch[args3-expected3] __________
+
+runner = <click.testing.CliRunner object at 0xf7d324fe5700>
+args = ['--verbose', '--fast', 'x'], expected = ('run', True, ('x',))
+
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        [
+            (["--verbose", "run"], ("run", False, ())),
+            (["--verbose"], ("run", False, ())),
+            (["--verbose", "file.txt"], ("run", False, ("file.txt",))),
+            (["--verbose", "--fast", "x"], ("run", True, ("x",))),
+        ],
+    )
+    def test_group_options_parsed_before_dispatch(runner, args, expected):
+        calls = []
+>       result = runner.invoke(make_cli(calls), args)
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d324fe5550>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518d800>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+___________________ test_context_info_for_implicit_dispatch ____________________
+
+runner = <click.testing.CliRunner object at 0xf7d325197f80>
+
+    def test_context_info_for_implicit_dispatch(runner):
+        seen = {}
+    
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325196930>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_context_info_for_implicit_dispatch.<locals>.cli at 0xf7d32518da80>, 'params': [], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+________________________ test_help_is_handled_by_group _________________________
+
+runner = <click.testing.CliRunner object at 0xf7d324fe6c00>
+
+    def test_help_is_handled_by_group(runner):
+        calls = []
+>       result = runner.invoke(make_cli(calls), ["--help"])
+                               ^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d324fe6b40>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518d3a0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+_____________________ test_missing_default_command[args0] ______________________
+
+runner = <click.testing.CliRunner object at 0xf7d324fe5460>, args = []
+
+    @pytest.mark.parametrize("args", [[], ["file.txt"]])
+    def test_missing_default_command(runner, args):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d324fe7140>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_missing_default_command.<locals>.cli at 0xf7d32518c360>, 'params': [], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+_____________________ test_missing_default_command[args1] ______________________
+
+runner = <click.testing.CliRunner object at 0xf7d324fe7560>, args = ['file.txt']
+
+    @pytest.mark.parametrize("args", [[], ["file.txt"]])
+    def test_missing_default_command(runner, args):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d324fe6f60>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_missing_default_command.<locals>.cli at 0xf7d32518e480>, 'params': [], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+____________________ test_default_command_none_is_unchanged ____________________
+
+runner = <click.testing.CliRunner object at 0xf7d3251969c0>
+
+    def test_default_command_none_is_unchanged(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def run():
+            pass
+    
+>       assert cli.default_command is None
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'default_command'
+
+tests/test_task_feature.py:149: AttributeError
+__________________ test_to_info_dict_includes_default_command __________________
+
+    def test_to_info_dict_includes_default_command():
+>       cli = make_cli([])
+              ^^^^^^^^^^^^
+
+tests/test_task_feature.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d3251948c0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d325453ce0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+___________________ test_invoke_without_command_with_default ___________________
+
+runner = <click.testing.CliRunner object at 0xf7d3251951c0>
+
+    def test_invoke_without_command_with_default(runner):
+        calls = []
+>       cli = make_cli(calls, invoke_without_command=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task_feature.py:9: in make_cli
+    @click.group(default_command="run", **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0xf7d325195250>
+name = 'cli', commands = None, invoke_without_command = True
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function make_cli.<locals>.cli at 0xf7d32518dda0>, 'params': [<Option verbose>], 'default_command': 'run', 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+______________________ test_default_command_rejects_chain ______________________
+
+    def test_default_command_rejects_chain():
+>       with pytest.raises(TypeError, match="cannot be used with 'chain=True'"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: "cannot be used with 'chain=True'"
+E         Actual message: "Command.__init__() got an unexpected keyword argument 'default_command'"
+
+tests/test_task_feature.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_no_args_runs_default - TypeError: Com...
+FAILED tests/test_task_feature.py::test_no_args_is_help_default_and_explicit
+FAILED tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args0-expected0]
+FAILED tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args1-expected1]
+FAILED tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args2-expected2]
+FAILED tests/test_task_feature.py::test_unknown_first_token_goes_to_default[args3-expected3]
+FAILED tests/test_task_feature.py::test_explicit_commands_take_precedence - T...
+FAILED tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args0-expected0]
+FAILED tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args1-expected1]
+FAILED tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args2-expected2]
+FAILED tests/test_task_feature.py::test_group_options_parsed_before_dispatch[args3-expected3]
+FAILED tests/test_task_feature.py::test_context_info_for_implicit_dispatch - ...
+FAILED tests/test_task_feature.py::test_help_is_handled_by_group - TypeError:...
+FAILED tests/test_task_feature.py::test_missing_default_command[args0] - Type...
+FAILED tests/test_task_feature.py::test_missing_default_command[args1] - Type...
+FAILED tests/test_task_feature.py::test_default_command_none_is_unchanged - A...
+FAILED tests/test_task_feature.py::test_to_info_dict_includes_default_command
+FAILED tests/test_task_feature.py::test_invoke_without_command_with_default
+FAILED tests/test_task_feature.py::test_default_command_rejects_chain - Asser...
+19 failed in 0.48s
+
