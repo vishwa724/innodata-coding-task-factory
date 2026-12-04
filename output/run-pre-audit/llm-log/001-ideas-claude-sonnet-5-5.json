@@ -1,0 +1,9 @@
+{
+ "n": 1,
+ "purpose": "ideas",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 56.9,
+ "error": null,
+ "prompt_chars": 44201,
+ "response_chars": 13971
+}

@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "agent_patch": "ok",
+  "agent_patch_ignored_paths": [],
+  "inconsistent_results": [],
+  "fail_to_pass_total": 19,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_assert_exit_code_custom_expected_passes",
+    "tests/test_task_feature.py::test_assert_exit_code_default_returns_self",
+    "tests/test_task_feature.py::test_assert_exit_code_expected_nonzero_but_zero",
+    "tests/test_task_feature.py::test_assert_exit_code_message_has_exception_and_traceback",
+    "tests/test_task_feature.py::test_assert_exit_code_message_has_stdout_and_stderr",
+    "tests/test_task_feature.py::test_assert_exit_code_mismatch_message_first_line",
+    "tests/test_task_feature.py::test_assert_exit_code_plain_system_exit_from_runner",
+    "tests/test_task_feature.py::test_assert_exit_code_with_catch_exceptions_false",
+    "tests/test_task_feature.py::test_assert_exit_code_without_exc_info_has_no_traceback",
+    "tests/test_task_feature.py::test_helpers_do_not_modify_result",
+    "tests/test_task_feature.py::test_json_empty_output_raises_value_error",
+    "tests/test_task_feature.py::test_json_ignores_stderr",
+    "tests/test_task_feature.py::test_json_invalid_raises_plain_value_error_with_output",
+    "tests/test_task_feature.py::test_json_valid_object",
+    "tests/test_task_feature.py::test_json_various_values[\"s\"-s]",
+    "tests/test_task_feature.py::test_json_various_values[42-42]",
+    "tests/test_task_feature.py::test_json_various_values[[1, 2, 3]-expected0]",
+    "tests/test_task_feature.py::test_json_various_values[null-None]",
+    "tests/test_task_feature.py::test_json_various_values[{\"x\": {\"y\": [true, false]}}-expected4]"
+  ],
+  "pass_to_pass_total": 2433
+}

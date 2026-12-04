@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/graded-tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__KRokH2X",
+    "trials_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-duration-param-type/2026-12-04__17-02-11",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "14b9ff5d-7bd3-4388-b47e-2e4caf0c6ec5"
+}

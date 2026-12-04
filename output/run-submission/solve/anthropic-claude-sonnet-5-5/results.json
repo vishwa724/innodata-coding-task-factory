@@ -1,0 +1,100 @@
+[
+ {
+  "task": "click-context-call-on-error",
+  "model": "opencode:anthropic/claude-sonnet-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 2,
+  "problems": [],
+  "history": [
+   [
+    "after applying the edits, src/click/core.py has a syntax error at line 585: unexpected character after line continuation character\n\n    @staticmethod\n    def _is_error_exit(exc_value: BaseException | None) -> bool:\n        \\\"\\\"\\\"Whether the exception leaving a context counts as an error.\n        ``Exit`` with code 0 is a success.\n        \\\"\\\"\\\""
+   ],
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-context-call-on-error/2026-12-04__19-44-21",
+  "fail_to_pass": "16/16",
+  "regressions": 0
+ },
+ {
+  "task": "click-duration-param-type",
+  "model": "opencode:anthropic/claude-sonnet-5-5",
+  "context_files": [
+   "src/click/__init__.py",
+   "src/click/types.py"
+  ],
+  "reward": 0.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-duration-param-type/2026-12-04__19-45-28",
+  "fail_to_pass": "45/45",
+  "regressions": 1
+ },
+ {
+  "task": "click-option-conflicts-with",
+  "model": "opencode:anthropic/claude-sonnet-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-option-conflicts-with/2026-12-04__19-46-43",
+  "fail_to_pass": "16/16",
+  "regressions": 0
+ },
+ {
+  "task": "click-option-help-groups",
+  "model": "opencode:anthropic/claude-sonnet-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-option-help-groups/2026-12-04__19-47-51",
+  "fail_to_pass": "14/14",
+  "regressions": 0
+ },
+ {
+  "task": "click-result-assertions",
+  "model": "opencode:anthropic/claude-sonnet-5-5",
+  "context_files": [
+   "src/click/testing.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-result-assertions/2026-12-04__19-48-45",
+  "fail_to_pass": "19/19",
+  "regressions": 0
+ }
+]

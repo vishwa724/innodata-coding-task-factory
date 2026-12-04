@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/reproduce/tasks/click-result-assert-helpers"
+    },
+    "trial_name": "click-result-assert-helpers__7yiWSyd",
+    "trials_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-result-assert-helpers/oracle/2026-12-04__15-43-39",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bdd76d01-4514-4616-bccf-6e50841994ba"
+}

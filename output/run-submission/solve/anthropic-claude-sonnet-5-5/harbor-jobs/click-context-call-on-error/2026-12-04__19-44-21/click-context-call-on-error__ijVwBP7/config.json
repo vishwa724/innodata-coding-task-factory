@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-sonnet-5-5/graded-tasks/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__ijVwBP7",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-context-call-on-error/2026-12-04__19-44-21",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "16b64d09-05d1-4ef9-a11f-577d95683aff"
+}

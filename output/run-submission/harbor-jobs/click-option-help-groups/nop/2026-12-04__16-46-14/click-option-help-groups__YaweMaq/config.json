@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-submission/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__YaweMaq",
+    "trials_dir": "output/run-submission/harbor-jobs/click-option-help-groups/nop/2026-12-04__16-46-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bb50e19a-6036-49e8-a3c1-1f365b81a823"
+}

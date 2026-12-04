@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__19-44-21",
+    "jobs_dir": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-context-call-on-error",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/solve/anthropic-claude-sonnet-5-5/graded-tasks/click-context-call-on-error"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+..................................                                       [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_duration_parses[1h30m-expected0]
+PASSED tests/test_task_feature.py::test_duration_parses[90s-expected1]
+PASSED tests/test_task_feature.py::test_duration_parses[2w3d-expected2]
+PASSED tests/test_task_feature.py::test_duration_parses[30m1h-expected3]
+PASSED tests/test_task_feature.py::test_duration_parses[1w1d1h1m1s-expected4]
+PASSED tests/test_task_feature.py::test_duration_parses[0s-expected5]
+PASSED tests/test_task_feature.py::test_duration_parses[1h 30m-expected6]
+PASSED tests/test_task_feature.py::test_duration_case_and_whitespace[ 2H 15M -expected0]
+PASSED tests/test_task_feature.py::test_duration_case_and_whitespace[1D-expected1]
+PASSED tests/test_task_feature.py::test_duration_case_and_whitespace[\t45S\n-expected2]
+PASSED tests/test_task_feature.py::test_duration_case_and_whitespace[1W2d-expected3]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[5]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[5x]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[   ]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[1h2h]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[-5s]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[1.5h]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[abc]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[h]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[1 h]
+PASSED tests/test_task_feature.py::test_duration_invalid_strings[1h30]
+PASSED tests/test_task_feature.py::test_duration_invalid_message_uses_original_value
+PASSED tests/test_task_feature.py::test_duration_non_string_and_overflow
+PASSED tests/test_task_feature.py::test_duration_timedelta_passthrough
+PASSED tests/test_task_feature.py::test_duration_bounds_reject
+PASSED tests/test_task_feature.py::test_duration_bounds_inclusive
+PASSED tests/test_task_feature.py::test_duration_one_sided_bounds
+PASSED tests/test_task_feature.py::test_duration_bounds_apply_to_timedelta_instances
+PASSED tests/test_task_feature.py::test_duration_metavar_and_attributes
+PASSED tests/test_task_feature.py::test_duration_info_dict
+PASSED tests/test_task_feature.py::test_duration_option_success
+PASSED tests/test_task_feature.py::test_duration_option_invalid
+PASSED tests/test_task_feature.py::test_duration_option_out_of_range_and_help
+34 passed in 0.03s
+

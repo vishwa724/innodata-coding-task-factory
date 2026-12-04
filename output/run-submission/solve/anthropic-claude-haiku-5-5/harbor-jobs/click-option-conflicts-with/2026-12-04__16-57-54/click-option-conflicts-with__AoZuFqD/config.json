@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-haiku-5-5/graded-tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__AoZuFqD",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-option-conflicts-with/2026-12-04__16-57-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fe452e0c-5406-4a51-a7f5-64670dc3d3ee"
+}

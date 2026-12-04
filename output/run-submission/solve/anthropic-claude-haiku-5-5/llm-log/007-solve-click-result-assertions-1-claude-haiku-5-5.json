@@ -1,0 +1,9 @@
+{
+ "n": 7,
+ "purpose": "solve-click-result-assertions-1",
+ "model": "opencode:anthropic/claude-haiku-5-5",
+ "seconds": 8.0,
+ "error": null,
+ "prompt_chars": 36523,
+ "response_chars": 2243
+}

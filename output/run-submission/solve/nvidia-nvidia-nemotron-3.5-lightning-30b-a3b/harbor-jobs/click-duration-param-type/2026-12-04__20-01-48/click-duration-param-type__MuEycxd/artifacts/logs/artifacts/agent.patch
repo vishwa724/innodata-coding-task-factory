@@ -1,0 +1,183 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bc14585 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -67,6 +67,7 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
++from .types import Duration as Duration
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8efdc97 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -8,7 +8,8 @@ import stat
+ import sys
+ import typing as t
+ import uuid
+-from datetime import datetime
++import re
++from datetime import datetime, timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -907,6 +908,146 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class Duration(ParamType):
++    """Parameter type for compact duration strings, producing :class:`datetime.timedelta`."""
++
++    name = "duration"
++
++    def __init__(
++        self,
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "DURATION"
++
++    def convert(
++        self,
++        value: _InputT_contra,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> timedelta:
++        # timedelta passthrough
++        if isinstance(value, timedelta):
++            if self.min is not None and value < self.min:
++                self.fail(
++                    _("{value!r} is below the minimum duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++            if self.max is not None and value > self.max:
++                self.fail(
++                    _("{value!r} is above the maximum duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++            return value
++
++        # Must be a string
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid duration."), param, ctx,
++            )
++
++        # Strip leading/trailing whitespace
++        s = value.strip()
++
++        # Handle empty string
++        if not s:
++            self.fail(
++                _("{value!r} is not a valid duration."), param, ctx,
++            )
++
++        # Check if it's a bare number (no unit characters: w, d, h, m, s)
++        if not re.search(r"[wds]", s):
++            # It's a bare number - interpret as seconds
++            if not re.fullmatch(r"\d+(?:\.\d+)?", s):
++                self.fail(
++                    _("{value!r} is not a valid duration."), param, ctx,
++                )
++            try:
++                val = float(s)
++            except (ValueError, OverflowError):
++                self.fail(
++                    _("{value!r} is not a valid duration."), param, ctx,
++                )
++            if val < 0:
++                self.fail(
++                    _("{value!r} is not a valid duration."), param, ctx,
++                )
++            result = timedelta(seconds=val)
++            # Check bounds
++            if self.min is not None and result < self.min:
++                self.fail(
++                    _("{value!r} is below the minimum duration.").format(value=value), param, ctx,
++                )
++            if self.max is not None and result > self.max:
++                self.fail(
++                    _("{value!r} is above the maximum duration.").format(value=value), param, ctx,
++                )
++            return result
++
++        # It has unit components - parse them
++        pattern = r"(\d+(?:\.\d+)?)(w|d|h|m|s)"
++        matches = re.findall(pattern, s)
++
++        # Check that the entire string was consumed by valid components
++        reconstructed = "".join(num + unit for num, unit in matches)
++        if reconstructed != s:
++            self.fail(
++                _("{value!r} is not a valid duration."), param, ctx,
++            )
++
++        # Check for duplicate units
++        units_used = [unit for _, unit in matches]
++        if len(units_used) != len(set(units_used)):
++            self.fail(
++                _("{value!r} is not a valid duration."), param, ctx,
++            )
++
++        # Build timedelta
++        days = 0
++        hours = 0
++        minutes = 0
++        seconds = 0
++        weeks = 0
++
++        for num_str, unit in matches:
++            num = float(num_str)
++            if unit == "w":
++                weeks += num
++            elif unit == "d":
++                days += num
++            elif unit == "h":
++                hours += num
++            elif unit == "m":
++                minutes += num
++            elif unit == "s":
++                seconds += num
++
++        try:
++            result = timedelta(weeks=weeks, days=days, hours=hours, minutes=minutes, seconds=seconds)
++        except (OverflowError, ValueError):
++            self.fail(
++                _("{value!r} is not a valid duration."), param, ctx,
++            )
++
++        # Check bounds
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is below the minimum duration.").format(value=value), param, ctx,
++            )
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is above the maximum duration.").format(value=value), param, ctx,
++            )
++
++        return result
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1570,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter.
++Duration: t.Final[Duration] = Duration()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

@@ -1,0 +1,36 @@
+[
+ {
+  "attempt": 1,
+  "stage": "too-few-tests",
+  "problems": [
+   "only 0 feature tests collected; need at least 4"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 2,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ },
+ {
+  "attempt": 3,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ },
+ {
+  "attempt": 4,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ }
+]

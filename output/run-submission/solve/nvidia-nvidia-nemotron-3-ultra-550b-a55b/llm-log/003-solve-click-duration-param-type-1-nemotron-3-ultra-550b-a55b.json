@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "solve-click-duration-param-type-1",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 10.0,
+ "error": null,
+ "prompt_chars": 57519,
+ "response_chars": 1000
+}

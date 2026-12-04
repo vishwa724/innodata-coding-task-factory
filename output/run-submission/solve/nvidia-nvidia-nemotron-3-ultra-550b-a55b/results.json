@@ -1,0 +1,105 @@
+[
+ {
+  "task": "click-context-call-on-error",
+  "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 0.0,
+  "status": "edits_failed",
+  "patch_applied": false,
+  "attempts": 2,
+  "problems": [
+   "SEARCH text not found in src/click/core.py: '    def _close_with_exception_info(\\n        self,\\n        exc_type: type[BaseException] | None,\\n        exc_value: BaseException | None,\\n        tb: TracebackType | None,\\n    ) -> bool | None:\\n       '"
+  ],
+  "history": [
+   [
+    "SEARCH text not found in src/click/core.py: '    def _close_with_exception_info(\\n        self,\\n        exc_type: type[BaseException] | None,\\n        exc_value: BaseException | None,\\n        tb: TracebackType | None,\\n    ) -> bool | None:\\n       '"
+   ],
+   [
+    "SEARCH text not found in src/click/core.py: '    def _close_with_exception_info(\\n        self,\\n        exc_type: type[BaseException] | None,\\n        exc_value: BaseException | None,\\n        tb: TracebackType | None,\\n    ) -> bool | None:\\n       '"
+   ]
+  ]
+ },
+ {
+  "task": "click-duration-param-type",
+  "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+  "context_files": [
+   "src/click/__init__.py",
+   "src/click/types.py"
+  ],
+  "reward": 0.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-duration-param-type/2026-12-04__17-02-11",
+  "fail_to_pass": "0/45",
+  "regressions": 0
+ },
+ {
+  "task": "click-option-conflicts-with",
+  "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 0.4375,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-option-conflicts-with/2026-12-04__17-03-18",
+  "fail_to_pass": "7/16",
+  "regressions": 0
+ },
+ {
+  "task": "click-option-help-groups",
+  "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 0.0,
+  "status": "edits_failed",
+  "patch_applied": false,
+  "attempts": 2,
+  "problems": [
+   "SEARCH text not found in src/click/core.py: '    def __init__(\\n        self,\\n        param_decls: cabc.Sequence[str] | None = None,\\n        show_default: bool | str | None = None,\\n        prompt: bool | str = False,\\n        confirmation_prompt: '"
+  ],
+  "history": [
+   [
+    "SEARCH text not found in src/click/core.py: '    def __init__(\\n        self,\\n        param_decls: cabc.Sequence[str] | None = None,\\n        show_default: bool | str | None = None,\\n        prompt: bool | str = False,\\n        confirmation_prompt: '"
+   ],
+   [
+    "SEARCH text not found in src/click/core.py: '    def __init__(\\n        self,\\n        param_decls: cabc.Sequence[str] | None = None,\\n        show_default: bool | str | None = None,\\n        prompt: bool | str = False,\\n        confirmation_prompt: '"
+   ]
+  ]
+ },
+ {
+  "task": "click-result-assertions",
+  "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+  "context_files": [
+   "src/click/testing.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-result-assertions/2026-12-04__17-09-29",
+  "fail_to_pass": "19/19",
+  "regressions": 0
+ }
+]

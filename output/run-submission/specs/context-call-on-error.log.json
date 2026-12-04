@@ -1,0 +1,31 @@
+[
+ {
+  "attempt": 1,
+  "stage": "with-patch",
+  "problems": [
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_callbacks_run_when_outermost_with_block_closes (failed)"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 2,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 16,
+  "mutants": [
+   4,
+   4
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions directly correspond to requirements stated in the instruction. Every behavior tested (registration, ordering, success/error classification, exception propagation, nesting semantics, subcommand propagation, and close() behavior) is explicitly specified in the instruction text."
+  }
+ }
+]

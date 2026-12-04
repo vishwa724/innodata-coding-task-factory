@@ -1,0 +1,19 @@
+..............                                                           [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_basic_group_exact_output_and_plain_unchanged
+PASSED tests/test_task_feature.py::test_headings_in_order_of_first_use_and_declaration_order
+PASSED tests/test_task_feature.py::test_all_options_grouped_keeps_options_with_help_only
+PASSED tests/test_task_feature.py::test_hidden_options_and_fully_hidden_group
+PASSED tests/test_task_feature.py::test_extras_formatting_inside_group
+PASSED tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network]
+PASSED tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network & Auth]
+PASSED tests/test_task_feature.py::test_heading_written_as_given_with_colon[lower case heading]
+PASSED tests/test_task_feature.py::test_heading_written_as_given_with_colon[Net:]
+PASSED tests/test_task_feature.py::test_heading_written_as_given_with_colon[ALL CAPS]
+PASSED tests/test_task_feature.py::test_group_help_places_grouped_sections_before_commands
+PASSED tests/test_task_feature.py::test_info_dict_reports_help_group_when_set
+PASSED tests/test_task_feature.py::test_heading_respects_terminal_width
+PASSED tests/test_task_feature.py::test_grouped_option_still_parses_normally
+14 passed in 0.02s
+

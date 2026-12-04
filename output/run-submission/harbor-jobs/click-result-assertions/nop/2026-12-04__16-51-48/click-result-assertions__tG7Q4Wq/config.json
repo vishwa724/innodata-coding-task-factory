@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-submission/tasks/click-result-assertions"
+    },
+    "trial_name": "click-result-assertions__tG7Q4Wq",
+    "trials_dir": "output/run-submission/harbor-jobs/click-result-assertions/nop/2026-12-04__16-51-48",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "16d19ddf-e55c-40d6-82a6-b9f02cf32f79"
+}

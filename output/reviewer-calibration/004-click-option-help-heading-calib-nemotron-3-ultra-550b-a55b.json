@@ -1,0 +1,9 @@
+{
+ "n": 4,
+ "purpose": "click-option-help-heading-calib",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 55.3,
+ "error": null,
+ "prompt_chars": 10104,
+ "response_chars": 263
+}

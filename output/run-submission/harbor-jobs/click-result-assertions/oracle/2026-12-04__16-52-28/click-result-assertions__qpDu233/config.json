@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/tasks/click-result-assertions"
+    },
+    "trial_name": "click-result-assertions__qpDu233",
+    "trials_dir": "output/run-submission/harbor-jobs/click-result-assertions/oracle/2026-12-04__16-52-28",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "430fdaf6-59ba-4e8b-a0ea-fa382c82f3d3"
+}

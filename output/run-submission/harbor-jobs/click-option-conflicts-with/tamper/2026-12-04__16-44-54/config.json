@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/harbor-jobs/click-option-conflicts-with/tamper",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/harbor-jobs/click-option-conflicts-with/tamper-task/click-option-conflicts-with"
+        }
+    ]
+}

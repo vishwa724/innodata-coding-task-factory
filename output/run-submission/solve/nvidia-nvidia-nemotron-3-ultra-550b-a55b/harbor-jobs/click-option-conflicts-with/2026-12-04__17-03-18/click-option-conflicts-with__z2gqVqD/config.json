@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/graded-tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__z2gqVqD",
+    "trials_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-option-conflicts-with/2026-12-04__17-03-18",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "180a14c2-9057-4870-946c-dcb3a4d50b1e"
+}

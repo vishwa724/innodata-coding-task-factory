@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/harbor-jobs/click-context-call-on-error/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/tasks/click-context-call-on-error"
+        }
+    ]
+}

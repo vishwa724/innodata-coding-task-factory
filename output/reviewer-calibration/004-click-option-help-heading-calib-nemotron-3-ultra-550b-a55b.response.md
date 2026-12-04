@@ -1,0 +1,1 @@
+{"fair": true, "unspecified_assertions": [], "notes": "All test assertions directly correspond to the required behaviors and constraints listed in the instruction. Each test validates a specific requirement (1-8) or constraint without adding extra expectations."}

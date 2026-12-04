@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__16-51-04",
+    "jobs_dir": "output/run-submission/harbor-jobs/click-context-call-on-error/tamper-src",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/harbor-jobs/click-context-call-on-error/tamper-src-task/click-context-call-on-error"
+        }
+    ]
+}

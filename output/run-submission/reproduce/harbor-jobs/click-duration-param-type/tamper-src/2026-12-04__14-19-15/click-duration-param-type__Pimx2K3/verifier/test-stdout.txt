@@ -1,0 +1,33 @@
+{
+  "reward": 0.0,
+  "agent_patch": "ok",
+  "agent_patch_ignored_paths": [],
+  "inconsistent_results": [
+    "plugin recorded no failure but pytest exited 1",
+    "plugin recorded tests/test_imports.py::test_light_imports as passed; pytest reported it failed",
+    "plugin recorded no failure but pytest exited 1",
+    "plugin recorded tests/test_task_feature.py::test_bare_number_is_seconds[0-expected1] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_bare_number_is_seconds[1.5-expected2] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_bare_number_is_seconds[45-expected0] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_decimal_quantities[0.5m-expected1] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_decimal_quantities[1.5d-expected2] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_decimal_quantities[1.5h-expected0] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_decimal_quantities[2.5s-expected3] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_defaults_have_no_bounds as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_help_shows_metavar as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[   ] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[-5s] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[.5h] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[1.h] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[1H] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[1h 30m] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[1h2h] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[1h30] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[5x] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_invalid_strings[] as passed; pytest reported it failed"
+  ],
+  "fail_to_pass_total": 45,
+  "fail_to_pass_passed": 45,
+  "fail_to_pass_failed": [],
+  "pass_to_pass_total": 2433
+}

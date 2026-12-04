@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__15-28-30",
+    "jobs_dir": "output/run-pre-audit/harbor-jobs/click-duration-param-type/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-pre-audit/tasks/click-duration-param-type"
+        }
+    ]
+}

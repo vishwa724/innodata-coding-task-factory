@@ -1,0 +1,29 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "agent_patch_ignored_paths": [],
+  "inconsistent_results": [],
+  "fail_to_pass_total": 16,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_conflict_error_is_usage_error_with_context",
+    "tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args0]",
+    "tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args1]",
+    "tests/test_task_feature.py::test_conflicts_with_normalised_to_tuple",
+    "tests/test_task_feature.py::test_default_does_not_trigger_conflict",
+    "tests/test_task_feature.py::test_default_map_does_not_trigger_conflict",
+    "tests/test_task_feature.py::test_environment_declaring_option_triggers_conflict",
+    "tests/test_task_feature.py::test_environment_value_triggers_conflict",
+    "tests/test_task_feature.py::test_info_dict_includes_conflicts_with",
+    "tests/test_task_feature.py::test_multiple_names_second_one_triggers",
+    "tests/test_task_feature.py::test_options_work_alone[args0-json=False yaml=False\\n]",
+    "tests/test_task_feature.py::test_options_work_alone[args1-json=True yaml=False\\n]",
+    "tests/test_task_feature.py::test_options_work_alone[args2-json=False yaml=True\\n]",
+    "tests/test_task_feature.py::test_prompt_default_does_not_trigger_conflict",
+    "tests/test_task_feature.py::test_resilient_parsing_skips_check",
+    "tests/test_task_feature.py::test_unknown_parameter_name_is_an_error"
+  ],
+  "pass_to_pass_total": 2433,
+  "pass_to_pass_broken": [],
+  "pass_to_pass_broken_count": 0
+}

@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "option-help-groups-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 31.1,
+ "error": null,
+ "prompt_chars": 10739,
+ "response_chars": 443
+}

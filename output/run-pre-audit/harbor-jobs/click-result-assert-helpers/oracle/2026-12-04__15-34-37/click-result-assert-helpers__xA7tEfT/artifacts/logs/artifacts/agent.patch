@@ -1,0 +1,92 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..3f07394 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -313,6 +313,87 @@ class Result:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+ 
++    def _format_assertion_details(self, header: str) -> str:
++        """Build an assertion message from a header line, the captured
++        output and the exception, if any.
++        """
++        lines = [header, "Output:", self.output]
++        if self.exception is not None:
++            lines.append(f"Exception: {self.exception!r}")
++        return "\n".join(lines)
++
++    def assert_success(self) -> Result:
++        """Assert that the invocation succeeded and return this result so
++        that calls can be chained.
++
++        The invocation succeeded if the exit code is 0 and there is no
++        exception, or the exception is a ``SystemExit`` with code ``0``
++        or :data:`None`.
++
++        :raises AssertionError: If the invocation did not succeed. The
++            message contains the exit code, the output and the
++            exception. The exception, if any, is set as ``__cause__``.
++
++        .. versionadded:: 8.6.0
++        """
++        exc = self.exception
++
++        if self.exit_code == 0 and (
++            exc is None or (isinstance(exc, SystemExit) and exc.code in (0, None))
++        ):
++            return self
++
++        message = self._format_assertion_details(
++            "Expected a successful invocation (exit code 0) but got exit code"
++            f" {self.exit_code}."
++        )
++        raise AssertionError(message) from exc
++
++    def assert_failure(self, exit_code: int | None = None) -> Result:
++        """Assert that the invocation failed and return this result so
++        that calls can be chained.
++
++        :param exit_code: If given, the exit code must be exactly this
++            value. Otherwise any non-zero exit code is accepted.
++        :raises TypeError: If ``exit_code`` is not an integer.
++        :raises ValueError: If ``exit_code`` is ``0``.
++        :raises AssertionError: If the invocation did not fail as
++            expected. The message contains the exit code, the output and
++            the exception. The exception, if any, is set as
++            ``__cause__``.
++
++        .. versionadded:: 8.6.0
++        """
++        if exit_code is not None:
++            if isinstance(exit_code, bool) or not isinstance(exit_code, int):
++                raise TypeError(
++                    f"'exit_code' must be an integer or None, not"
++                    f" {type(exit_code).__name__!r}."
++                )
++
++            if exit_code == 0:
++                raise ValueError("'exit_code' must not be 0, which is not a failure.")
++
++        if exit_code is None:
++            if self.exit_code != 0:
++                return self
++
++            header = (
++                "Expected a failing invocation (non-zero exit code) but got exit"
++                " code 0."
++            )
++        else:
++            if self.exit_code == exit_code:
++                return self
++
++            header = (
++                f"Expected exit code {exit_code} but got exit code {self.exit_code}."
++            )
++
++        raise AssertionError(self._format_assertion_details(header)) from (
++            self.exception
++        )
++
+ 
+ class CliRunner:
+     """The CLI runner provides functionality to invoke a Click command line

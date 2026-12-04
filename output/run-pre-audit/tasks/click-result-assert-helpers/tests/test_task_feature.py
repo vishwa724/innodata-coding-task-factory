@@ -1,0 +1,184 @@
+import pytest
+
+import click
+from click.testing import CliRunner
+from click.testing import Result
+
+
+@click.command()
+def ok_cli():
+    click.echo("all good")
+
+
+@click.command()
+@click.pass_context
+def exit3_cli(ctx):
+    click.echo("bad out")
+    ctx.exit(3)
+
+
+@click.command()
+def usage_cli():
+    raise click.UsageError("wrong usage")
+
+
+@click.command()
+def crash_cli():
+    click.echo("before crash")
+    raise ValueError("boom")
+
+
+@pytest.fixture
+def runner():
+    return CliRunner()
+
+
+def test_assert_success_returns_self(runner):
+    result = runner.invoke(ok_cli)
+    assert result.assert_success() is result
+    assert result.assert_success().assert_success() is result
+
+
+def test_assert_success_accepts_systemexit_zero():
+    result = Result(CliRunner(), b"", b"", b"", None, 0, SystemExit(0))
+    assert result.assert_success() is result
+
+
+def test_assert_success_rejects_other_exception_with_zero_exit():
+    exc = RuntimeError("weird")
+    result = Result(CliRunner(), b"", b"", b"out", None, 0, exc)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_success()
+    msg = str(ei.value)
+    assert msg.startswith(
+        "Expected a successful invocation (exit code 0) but got exit code 0."
+    )
+    assert repr(exc) in msg
+    assert ei.value.__cause__ is exc
+
+
+def test_assert_success_failure_message(runner):
+    result = runner.invoke(exit3_cli)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_success()
+    msg = str(ei.value)
+    assert msg.splitlines()[0] == (
+        "Expected a successful invocation (exit code 0) but got exit code 3."
+    )
+    assert "Output:" in msg
+    assert "bad out" in msg
+    assert f"Exception: {result.exception!r}" in msg
+
+
+def test_assert_success_message_without_exception_has_no_exception_line():
+    result = Result(CliRunner(), b"hi\n", b"", b"hi\n", None, 4, None)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_success()
+    msg = str(ei.value)
+    assert "got exit code 4." in msg
+    assert "hi" in msg
+    assert "Exception:" not in msg
+    assert ei.value.__cause__ is None
+
+
+def test_assert_failure_any_nonzero(runner):
+    result = runner.invoke(exit3_cli)
+    assert result.assert_failure() is result
+    result = runner.invoke(usage_cli)
+    assert result.assert_failure() is result
+
+
+def test_assert_failure_on_success_raises(runner):
+    result = runner.invoke(ok_cli)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_failure()
+    msg = str(ei.value)
+    assert msg.splitlines()[0] == (
+        "Expected a failing invocation (non-zero exit code) but got exit code 0."
+    )
+    assert "Output:" in msg
+    assert "all good" in msg
+
+
+def test_assert_failure_specific_exit_code(runner):
+    result = runner.invoke(usage_cli)
+    assert result.exit_code == 2
+    assert result.assert_failure(exit_code=2) is result
+    assert result.assert_failure(2) is result
+
+    with pytest.raises(AssertionError) as ei:
+        result.assert_failure(exit_code=3)
+    msg = str(ei.value)
+    assert msg.splitlines()[0] == "Expected exit code 3 but got exit code 2."
+    assert "wrong usage" in msg
+
+
+def test_assert_failure_specific_code_on_success(runner):
+    result = runner.invoke(ok_cli)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_failure(exit_code=1)
+    assert "Expected exit code 1 but got exit code 0." in str(ei.value)
+
+
+def test_assert_failure_negative_exit_code_allowed():
+    result = Result(CliRunner(), b"", b"", b"", None, -1, None)
+    assert result.assert_failure(exit_code=-1) is result
+
+
+@pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+def test_assert_failure_non_integer_raises_type_error(runner, bad):
+    result = runner.invoke(usage_cli)
+    with pytest.raises(TypeError):
+        result.assert_failure(exit_code=bad)
+
+
+def test_assert_failure_zero_raises_value_error(runner):
+    # Raised even when the result is a success or a failure.
+    for cli in (ok_cli, usage_cli):
+        result = runner.invoke(cli)
+        with pytest.raises(ValueError):
+            result.assert_failure(exit_code=0)
+
+
+def test_uncaught_exception_is_chained_in_assert_success(runner):
+    result = runner.invoke(crash_cli)
+    assert result.exit_code == 1
+    assert isinstance(result.exception, ValueError)
+    with pytest.raises(AssertionError) as ei:
+        result.assert_success()
+    msg = str(ei.value)
+    assert "ValueError" in msg
+    assert "boom" in msg
+    assert "before crash" in msg
+    assert ei.value.__cause__ is result.exception
+
+
+def test_uncaught_exception_is_chained_in_assert_failure(runner):
+    result = runner.invoke(crash_cli)
+    assert result.assert_failure() is result
+    assert result.assert_failure(exit_code=1) is result
+
+    with pytest.raises(AssertionError) as ei:
+        result.assert_failure(exit_code=2)
+    msg = str(ei.value)
+    assert "Expected exit code 2 but got exit code 1." in msg
+    assert "ValueError" in msg
+    assert "boom" in msg
+    assert ei.value.__cause__ is result.exception
+
+
+def test_assertions_do_not_modify_result_and_are_repeatable(runner):
+    result = runner.invoke(exit3_cli)
+    before = dict(vars(result))
+
+    messages = []
+    for _ in range(3):
+        with pytest.raises(AssertionError) as ei:
+            result.assert_success()
+        messages.append(str(ei.value))
+        assert result.assert_failure() is result
+        assert result.assert_failure(3) is result
+
+    assert len(set(messages)) == 1
+    assert "exit code 3" in messages[0]
+    assert dict(vars(result)) == before

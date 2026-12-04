@@ -1,0 +1,9 @@
+{
+ "n": 1,
+ "purpose": "negative-control",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 15.4,
+ "error": null,
+ "prompt_chars": 10127,
+ "response_chars": 572
+}

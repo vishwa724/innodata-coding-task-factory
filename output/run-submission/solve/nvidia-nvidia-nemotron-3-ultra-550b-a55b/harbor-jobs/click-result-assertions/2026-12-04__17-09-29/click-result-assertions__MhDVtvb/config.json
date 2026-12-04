@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/graded-tasks/click-result-assertions"
+    },
+    "trial_name": "click-result-assertions__MhDVtvb",
+    "trials_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-result-assertions/2026-12-04__17-09-29",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "67ef5515-2479-4815-9d62-58dabbcbda3e"
+}

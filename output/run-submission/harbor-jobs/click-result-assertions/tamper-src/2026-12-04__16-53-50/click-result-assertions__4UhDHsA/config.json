@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/harbor-jobs/click-result-assertions/tamper-src-task/click-result-assertions"
+    },
+    "trial_name": "click-result-assertions__4UhDHsA",
+    "trials_dir": "output/run-submission/harbor-jobs/click-result-assertions/tamper-src/2026-12-04__16-53-50",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0d4d999c-7f26-4eda-aec4-2450046fdc2a"
+}

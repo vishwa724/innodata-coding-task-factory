@@ -1,0 +1,32 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 23,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_call_on_success_returns_function_and_works_as_decorator",
+    "tests/test_task_feature.py::test_close_does_not_run_success_callbacks",
+    "tests/test_task_feature.py::test_failing_success_callback_propagates_and_cleans_up",
+    "tests/test_task_feature.py::test_group_and_subcommand_callbacks_order",
+    "tests/test_task_feature.py::test_group_subcommand_failure_skips_all_callbacks",
+    "tests/test_task_feature.py::test_nested_failure_skips_callbacks",
+    "tests/test_task_feature.py::test_nested_with_only_runs_on_outermost_exit",
+    "tests/test_task_feature.py::test_non_standalone_main_runs_success_callbacks",
+    "tests/test_task_feature.py::test_not_run_when_body_raises[abort]",
+    "tests/test_task_feature.py::test_not_run_when_body_raises[exit-0]",
+    "tests/test_task_feature.py::test_not_run_when_body_raises[exit-1]",
+    "tests/test_task_feature.py::test_not_run_when_body_raises[usage-error]",
+    "tests/test_task_feature.py::test_not_run_when_body_raises[value-error]",
+    "tests/test_task_feature.py::test_reverse_registration_order",
+    "tests/test_task_feature.py::test_runner_explicit_exit_zero_skips_committed",
+    "tests/test_task_feature.py::test_runner_failing_success_callback_exit_code",
+    "tests/test_task_feature.py::test_runner_failure_skips_committed[abort-1]",
+    "tests/test_task_feature.py::test_runner_failure_skips_committed[error-1]",
+    "tests/test_task_feature.py::test_runner_failure_skips_committed[usage-2]",
+    "tests/test_task_feature.py::test_runner_success_prints_committed",
+    "tests/test_task_feature.py::test_runs_before_close_callbacks_and_resources",
+    "tests/test_task_feature.py::test_runs_once_with_no_arguments_on_normal_exit",
+    "tests/test_task_feature.py::test_scope_without_cleanup_defers_callbacks"
+  ],
+  "pass_to_pass_total": 2409
+}

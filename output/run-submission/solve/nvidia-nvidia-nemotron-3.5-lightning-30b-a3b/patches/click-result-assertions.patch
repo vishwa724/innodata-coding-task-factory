@@ -1,0 +1,14 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..6a5992b 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -11,6 +11,9 @@ import tempfile
+ import typing as t
+ from types import TracebackType
+ 
++import json
++import traceback
++
+ from . import _compat
+ from . import formatting
+ from . import termui

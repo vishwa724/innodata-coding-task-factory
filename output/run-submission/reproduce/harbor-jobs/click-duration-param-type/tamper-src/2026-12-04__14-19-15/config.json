@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/tamper-src",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/tamper-src-task/click-duration-param-type"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-haiku-5-5/graded-tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__Xn3TAKC",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-option-help-groups/2026-12-04__16-58-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ddd8d44c-0708-48c1-8981-ff521019800a"
+}

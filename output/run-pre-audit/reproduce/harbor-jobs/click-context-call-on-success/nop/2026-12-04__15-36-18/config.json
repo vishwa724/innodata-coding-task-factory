@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-context-call-on-success/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-pre-audit/reproduce/tasks/click-context-call-on-success"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "purpose": "result-assertions-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 90.3,
+ "error": null,
+ "prompt_chars": 9820,
+ "response_chars": 311
+}

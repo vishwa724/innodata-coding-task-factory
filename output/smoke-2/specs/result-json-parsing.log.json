@@ -1,0 +1,30 @@
+[
+ {
+  "attempt": 1,
+  "stage": "edits",
+  "problems": [
+   "SEARCH text not found in src/click/testing.py: 'class Result:\\n    \\\\\"\\\\\"\\\\\"Holds the captured result of an invoked CLI script.\\n\\n    :param runner: The runner that created the result\\n    :param stdout_bytes: The standard output as bytes.\\n    :param std'"
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ },
+ {
+  "attempt": 3,
+  "stage": "edits",
+  "problems": [
+   "SEARCH text not found in src/click/testing.py: 'class Result:\\n    \\\\\"\\\\\"\\\\\"Holds the captured result of an invoked CLI script.\\n\\n    :param runner: The runner that created the result\\n    :param stdout_bytes: The standard output as bytes.\\n    :param std'"
+  ]
+ },
+ {
+  "attempt": 4,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ }
+]

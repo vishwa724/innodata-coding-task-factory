@@ -1,0 +1,9 @@
+{
+ "n": 5,
+ "purpose": "click-result-assert-exit-code-calib",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 29.1,
+ "error": null,
+ "prompt_chars": 7863,
+ "response_chars": 435
+}

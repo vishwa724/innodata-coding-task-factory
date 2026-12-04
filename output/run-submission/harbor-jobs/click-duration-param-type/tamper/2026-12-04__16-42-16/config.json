@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/harbor-jobs/click-duration-param-type/tamper",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/harbor-jobs/click-duration-param-type/tamper-task/click-duration-param-type"
+        }
+    ]
+}

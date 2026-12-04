@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "purpose": "click-group-default-command-calib",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 36.8,
+ "error": null,
+ "prompt_chars": 10999,
+ "response_chars": 415
+}

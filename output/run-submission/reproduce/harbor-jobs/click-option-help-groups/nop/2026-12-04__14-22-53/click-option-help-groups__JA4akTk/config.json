@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-submission/reproduce.partial/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__JA4akTk",
+    "trials_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-option-help-groups/nop/2026-12-04__14-22-53",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "976b52ee-c4f0-4f9a-a5f6-1344692ed97a"
+}

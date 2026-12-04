@@ -1,0 +1,21 @@
+{
+ "tests/test_task_feature.py::test_assert_failure_any_nonzero": "failed",
+ "tests/test_task_feature.py::test_assert_failure_negative_exit_code_allowed": "failed",
+ "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2.0]": "failed",
+ "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2]": "failed",
+ "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[True]": "failed",
+ "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad3]": "failed",
+ "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad4]": "failed",
+ "tests/test_task_feature.py::test_assert_failure_on_success_raises": "failed",
+ "tests/test_task_feature.py::test_assert_failure_specific_code_on_success": "failed",
+ "tests/test_task_feature.py::test_assert_failure_specific_exit_code": "failed",
+ "tests/test_task_feature.py::test_assert_failure_zero_raises_value_error": "failed",
+ "tests/test_task_feature.py::test_assert_success_accepts_systemexit_zero": "failed",
+ "tests/test_task_feature.py::test_assert_success_failure_message": "failed",
+ "tests/test_task_feature.py::test_assert_success_message_without_exception_has_no_exception_line": "failed",
+ "tests/test_task_feature.py::test_assert_success_rejects_other_exception_with_zero_exit": "failed",
+ "tests/test_task_feature.py::test_assert_success_returns_self": "failed",
+ "tests/test_task_feature.py::test_assertions_do_not_modify_result_and_are_repeatable": "failed",
+ "tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_failure": "failed",
+ "tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_success": "failed"
+}

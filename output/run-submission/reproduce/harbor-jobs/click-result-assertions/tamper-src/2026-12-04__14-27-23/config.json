@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__14-27-23",
+    "jobs_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-result-assertions/tamper-src",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/reproduce.partial/harbor-jobs/click-result-assertions/tamper-src-task/click-result-assertions"
+        }
+    ]
+}

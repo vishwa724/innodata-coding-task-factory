@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/reproduce/tasks/click-result-assert-helpers"
+    },
+    "trial_name": "click-result-assert-helpers__5ky92ii",
+    "trials_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-result-assert-helpers/nop/2026-12-04__15-42-25",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "17b3746d-7c48-4ca4-8677-92763f39cdb5"
+}

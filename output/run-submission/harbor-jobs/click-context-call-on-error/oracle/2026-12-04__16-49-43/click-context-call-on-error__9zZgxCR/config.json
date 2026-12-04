@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/tasks/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__9zZgxCR",
+    "trials_dir": "output/run-submission/harbor-jobs/click-context-call-on-error/oracle/2026-12-04__16-49-43",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "22f876f4-ce47-4a32-8d29-90dba32f9bda"
+}

@@ -1,0 +1,21 @@
+{
+ "tests/test_task_feature.py::test_assert_exit_code_custom_expected_passes": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_default_returns_self": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_expected_nonzero_but_zero": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_message_has_exception_and_traceback": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_message_has_stdout_and_stderr": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_mismatch_message_first_line": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_plain_system_exit_from_runner": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_with_catch_exceptions_false": "failed",
+ "tests/test_task_feature.py::test_assert_exit_code_without_exc_info_has_no_traceback": "failed",
+ "tests/test_task_feature.py::test_helpers_do_not_modify_result": "failed",
+ "tests/test_task_feature.py::test_json_empty_output_raises_value_error": "failed",
+ "tests/test_task_feature.py::test_json_ignores_stderr": "failed",
+ "tests/test_task_feature.py::test_json_invalid_raises_plain_value_error_with_output": "failed",
+ "tests/test_task_feature.py::test_json_valid_object": "failed",
+ "tests/test_task_feature.py::test_json_various_values[\"s\"-s]": "failed",
+ "tests/test_task_feature.py::test_json_various_values[42-42]": "failed",
+ "tests/test_task_feature.py::test_json_various_values[[1, 2, 3]-expected0]": "failed",
+ "tests/test_task_feature.py::test_json_various_values[null-None]": "failed",
+ "tests/test_task_feature.py::test_json_various_values[{\"x\": {\"y\": [true, false]}}-expected4]": "failed"
+}

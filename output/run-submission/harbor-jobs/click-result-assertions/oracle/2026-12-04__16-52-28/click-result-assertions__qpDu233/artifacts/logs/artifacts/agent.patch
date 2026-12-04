@@ -1,0 +1,70 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..aa63b78 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,11 +3,13 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+ import sys
+ import tempfile
++import traceback
+ import typing as t
+ from types import TracebackType
+ 
+@@ -309,6 +311,51 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_exit_code(self, expected: int = 0) -> Result:
++        """Assert that the exit code is ``expected`` and return the result.
++
++        If the exit code differs, an :exc:`AssertionError` is raised whose
++        message contains the expected and actual codes, the captured
++        stdout and stderr, the exception (if any) and its traceback (if
++        available).
++
++        :param expected: The expected exit code.
++
++        .. versionadded:: 8.5.2
++        """
++        if self.exit_code == expected:
++            return self
++
++        parts = [
++            f"Expected exit code {expected}, got {self.exit_code}.",
++            f"stdout:\n{self.stdout}",
++            f"stderr:\n{self.stderr}",
++        ]
++
++        if self.exception is not None:
++            parts.append(f"exception: {self.exception!r}")
++
++        if self.exc_info is not None:
++            tb_text = "".join(traceback.format_exception(*self.exc_info))
++            parts.append(f"traceback:\n{tb_text}")
++
++        raise AssertionError("\n".join(parts))
++
++    def json(self) -> t.Any:
++        """Parse :attr:`stdout` as JSON and return the result.
++
++        :raises ValueError: If stdout is not valid JSON. The message
++            includes the offending output.
++
++        .. versionadded:: 8.5.2
++        """
++        text = self.stdout
++
++        try:
++            return json.loads(text)
++        except json.JSONDecodeError as e:
++            raise ValueError(f"stdout is not valid JSON ({e}). Output was:\n{text}") from e
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

@@ -1,0 +1,348 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_assert_exit_code_default_returns_self __________________
+
+    def test_assert_exit_code_default_returns_self():
+        @click.command()
+        def cli():
+            click.echo("hi")
+    
+        result = CliRunner().invoke(cli)
+>       assert result.assert_exit_code() is result
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:31: AttributeError
+_________________ test_assert_exit_code_custom_expected_passes _________________
+
+    def test_assert_exit_code_custom_expected_passes():
+        @click.command()
+        @click.option("--n", type=int)
+        def cli(n):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--n", "abc"])
+        assert result.exit_code == 2
+>       assert result.assert_exit_code(2) is result
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:43: AttributeError
+______________ test_assert_exit_code_mismatch_message_first_line _______________
+
+    def test_assert_exit_code_mismatch_message_first_line():
+        @click.command()
+        @click.option("--n", type=int)
+        def cli(n):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--n", "abc"])
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:54: AttributeError
+_______________ test_assert_exit_code_expected_nonzero_but_zero ________________
+
+    def test_assert_exit_code_expected_nonzero_but_zero():
+        @click.command()
+        def cli():
+            click.echo("fine")
+    
+        result = CliRunner().invoke(cli)
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code(2)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:66: AttributeError
+_____________ test_assert_exit_code_message_has_stdout_and_stderr ______________
+
+    def test_assert_exit_code_message_has_stdout_and_stderr():
+        @click.command()
+        def cli():
+            click.echo("hello-stdout")
+            click.echo("hello-stderr", err=True)
+            sys.exit(4)
+    
+        result = CliRunner().invoke(cli)
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code(0)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:82: AttributeError
+__________ test_assert_exit_code_message_has_exception_and_traceback ___________
+
+    def test_assert_exit_code_message_has_exception_and_traceback():
+        @click.command()
+        def cli():
+            raise RuntimeError("boom")
+    
+        result = CliRunner().invoke(cli)
+        assert result.exit_code == 1
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:98: AttributeError
+___________ test_assert_exit_code_without_exc_info_has_no_traceback ____________
+
+    def test_assert_exit_code_without_exc_info_has_no_traceback():
+        result = _make_result()
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code(0)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:110: AttributeError
+_____________ test_assert_exit_code_plain_system_exit_from_runner ______________
+
+    def test_assert_exit_code_plain_system_exit_from_runner():
+        @click.command()
+        def cli():
+            sys.exit(5)
+    
+        result = CliRunner().invoke(cli)
+        with pytest.raises(AssertionError) as excinfo:
+>           result.assert_exit_code(0)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:126: AttributeError
+______________ test_assert_exit_code_with_catch_exceptions_false _______________
+
+    def test_assert_exit_code_with_catch_exceptions_false():
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            click.echo("bye")
+            ctx.exit(3)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.assert_exit_code(3) is result
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:140: AttributeError
+____________________________ test_json_valid_object ____________________________
+
+    def test_json_valid_object():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1}')
+    
+        result = CliRunner().invoke(cli)
+>       assert result.json() == {"a": 1}
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:153: AttributeError
+________________ test_json_various_values[[1, 2, 3]-expected0] _________________
+
+text = '[1, 2, 3]', expected = [1, 2, 3]
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("[1, 2, 3]", [1, 2, 3]),
+            ("42", 42),
+            ('"s"', "s"),
+            ("null", None),
+            ('{"x": {"y": [true, false]}}', {"x": {"y": [True, False]}}),
+        ],
+    )
+    def test_json_various_values(text, expected):
+        @click.command()
+        def cli():
+            click.echo(text)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.json() == expected
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:172: AttributeError
+_______________________ test_json_various_values[42-42] ________________________
+
+text = '42', expected = 42
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("[1, 2, 3]", [1, 2, 3]),
+            ("42", 42),
+            ('"s"', "s"),
+            ("null", None),
+            ('{"x": {"y": [true, false]}}', {"x": {"y": [True, False]}}),
+        ],
+    )
+    def test_json_various_values(text, expected):
+        @click.command()
+        def cli():
+            click.echo(text)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.json() == expected
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:172: AttributeError
+_______________________ test_json_various_values["s"-s] ________________________
+
+text = '"s"', expected = 's'
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("[1, 2, 3]", [1, 2, 3]),
+            ("42", 42),
+            ('"s"', "s"),
+            ("null", None),
+            ('{"x": {"y": [true, false]}}', {"x": {"y": [True, False]}}),
+        ],
+    )
+    def test_json_various_values(text, expected):
+        @click.command()
+        def cli():
+            click.echo(text)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.json() == expected
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:172: AttributeError
+_____________________ test_json_various_values[null-None] ______________________
+
+text = 'null', expected = None
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("[1, 2, 3]", [1, 2, 3]),
+            ("42", 42),
+            ('"s"', "s"),
+            ("null", None),
+            ('{"x": {"y": [true, false]}}', {"x": {"y": [True, False]}}),
+        ],
+    )
+    def test_json_various_values(text, expected):
+        @click.command()
+        def cli():
+            click.echo(text)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.json() == expected
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:172: AttributeError
+_______ test_json_various_values[{"x": {"y": [true, false]}}-expected4] ________
+
+text = '{"x": {"y": [true, false]}}', expected = {'x': {'y': [True, False]}}
+
+    @pytest.mark.parametrize(
+        "text, expected",
+        [
+            ("[1, 2, 3]", [1, 2, 3]),
+            ("42", 42),
+            ('"s"', "s"),
+            ("null", None),
+            ('{"x": {"y": [true, false]}}', {"x": {"y": [True, False]}}),
+        ],
+    )
+    def test_json_various_values(text, expected):
+        @click.command()
+        def cli():
+            click.echo(text)
+    
+        result = CliRunner(catch_exceptions=False).invoke(cli)
+>       assert result.json() == expected
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:172: AttributeError
+___________________________ test_json_ignores_stderr ___________________________
+
+    def test_json_ignores_stderr():
+        @click.command()
+        def cli():
+            click.echo("not json at all", err=True)
+            click.echo('{"ok": true}')
+    
+        result = CliRunner().invoke(cli)
+>       assert result.json() == {"ok": True}
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:182: AttributeError
+____________ test_json_invalid_raises_plain_value_error_with_output ____________
+
+    def test_json_invalid_raises_plain_value_error_with_output():
+        import json
+    
+        @click.command()
+        def cli():
+            click.echo("definitely not json")
+    
+        result = CliRunner().invoke(cli)
+        with pytest.raises(ValueError) as excinfo:
+>           result.json()
+            ^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:194: AttributeError
+__________________ test_json_empty_output_raises_value_error ___________________
+
+    def test_json_empty_output_raises_value_error():
+        @click.command()
+        def cli():
+            pass
+    
+        result = CliRunner().invoke(cli)
+        with pytest.raises(ValueError) as excinfo:
+>           result.json()
+            ^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_task_feature.py:207: AttributeError
+______________________ test_helpers_do_not_modify_result _______________________
+
+    def test_helpers_do_not_modify_result():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1}')
+            click.echo("warn", err=True)
+    
+        result = CliRunner().invoke(cli)
+        before = dict(vars(result))
+>       result.assert_exit_code()
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_exit_code'
+
+tests/test_task_feature.py:219: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_assert_exit_code_default_returns_self
+FAILED tests/test_task_feature.py::test_assert_exit_code_custom_expected_passes
+FAILED tests/test_task_feature.py::test_assert_exit_code_mismatch_message_first_line
+FAILED tests/test_task_feature.py::test_assert_exit_code_expected_nonzero_but_zero
+FAILED tests/test_task_feature.py::test_assert_exit_code_message_has_stdout_and_stderr
+FAILED tests/test_task_feature.py::test_assert_exit_code_message_has_exception_and_traceback
+FAILED tests/test_task_feature.py::test_assert_exit_code_without_exc_info_has_no_traceback
+FAILED tests/test_task_feature.py::test_assert_exit_code_plain_system_exit_from_runner
+FAILED tests/test_task_feature.py::test_assert_exit_code_with_catch_exceptions_false
+FAILED tests/test_task_feature.py::test_json_valid_object - AttributeError: '...
+FAILED tests/test_task_feature.py::test_json_various_values[[1, 2, 3]-expected0]
+FAILED tests/test_task_feature.py::test_json_various_values[42-42] - Attribut...
+FAILED tests/test_task_feature.py::test_json_various_values["s"-s] - Attribut...
+FAILED tests/test_task_feature.py::test_json_various_values[null-None] - Attr...
+FAILED tests/test_task_feature.py::test_json_various_values[{"x": {"y": [true, false]}}-expected4]
+FAILED tests/test_task_feature.py::test_json_ignores_stderr - AttributeError:...
+FAILED tests/test_task_feature.py::test_json_invalid_raises_plain_value_error_with_output
+FAILED tests/test_task_feature.py::test_json_empty_output_raises_value_error
+FAILED tests/test_task_feature.py::test_helpers_do_not_modify_result - Attrib...
+19 failed in 0.07s
+

@@ -1,0 +1,117 @@
+{
+ "run": "run-submission",
+ "when": "2026-12-04 14:27",
+ "harbor": true,
+ "tasks": [
+  {
+   "task": "click-context-call-on-error",
+   "source_response": "008-context-call-on-error-draft2-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "pass_to_pass_missing": [],
+   "pass_to_pass_extra_here": [
+    "tests/test_types/test_Path.py::test_path_surrogates"
+   ],
+   "mutants": "4/4",
+   "mutants_published": "4/4",
+   "package_diffs": [],
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "tamper": 0.0,
+    "tamper-src": 0.0
+   },
+   "harbor_ok": true,
+   "ok": true
+  },
+  {
+   "task": "click-duration-param-type",
+   "source_response": "002-duration-param-type-draft1-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "pass_to_pass_missing": [],
+   "pass_to_pass_extra_here": [
+    "tests/test_types/test_Path.py::test_path_surrogates"
+   ],
+   "mutants": "3/3",
+   "mutants_published": "3/3",
+   "package_diffs": [],
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "tamper": 0.0,
+    "tamper-src": 0.0
+   },
+   "harbor_ok": true,
+   "ok": true
+  },
+  {
+   "task": "click-option-conflicts-with",
+   "source_response": "005-option-conflicts-with-draft3-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "pass_to_pass_missing": [],
+   "pass_to_pass_extra_here": [
+    "tests/test_types/test_Path.py::test_path_surrogates"
+   ],
+   "mutants": "5/5",
+   "mutants_published": "5/5",
+   "package_diffs": [],
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "tamper": 0.0,
+    "tamper-src": 0.0
+   },
+   "harbor_ok": true,
+   "ok": true
+  },
+  {
+   "task": "click-option-help-groups",
+   "source_response": "007-option-help-groups-draft1-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "pass_to_pass_missing": [],
+   "pass_to_pass_extra_here": [
+    "tests/test_types/test_Path.py::test_path_surrogates"
+   ],
+   "mutants": "4/4",
+   "mutants_published": "4/4",
+   "package_diffs": [],
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "tamper": 0.0,
+    "tamper-src": 0.0
+   },
+   "harbor_ok": true,
+   "ok": true
+  },
+  {
+   "task": "click-result-assertions",
+   "source_response": "009-result-assertions-draft1-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "pass_to_pass_missing": [],
+   "pass_to_pass_extra_here": [
+    "tests/test_types/test_Path.py::test_path_surrogates"
+   ],
+   "mutants": "2/2",
+   "mutants_published": "2/2",
+   "package_diffs": [],
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "tamper": 0.0,
+    "tamper-src": 0.0
+   },
+   "harbor_ok": true,
+   "ok": true
+  }
+ ]
+}

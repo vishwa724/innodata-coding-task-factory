@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/graded-tasks/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__ZWJBExZ",
+    "trials_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/harbor-jobs/click-context-call-on-error/2026-12-04__19-54-23",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bcbe0d0c-0c1b-429e-9848-3ff96f891e60"
+}

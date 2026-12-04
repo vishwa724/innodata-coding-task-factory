@@ -1,0 +1,111 @@
+{
+ "factory_version": "0.1.0",
+ "repo": "click",
+ "started": 1795781344.568178,
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "reviewer": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "stages": {
+  "prepare": {
+   "t": 5.8,
+   "base_ref": "8.5.1",
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "base_tests": 2459
+  },
+  "baseline": {
+   "t": 5.8,
+   "container_tests": 2459,
+   "container_failing": [
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
+   ]
+  },
+  "ideas": {
+   "t": 180.1,
+   "candidates": 8,
+   "selected": [
+    "regex-param-type",
+    "mutually-exclusive-options",
+    "rich-help-formatting",
+    "command-invoke-hooks",
+    "result-json-parsing",
+    "dynamic-completion-provider",
+    "multiselect-prompt",
+    "structured-error-output"
+   ],
+   "rejected": []
+  },
+  "author:regex-param-type": {
+   "t": 614.5,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:mutually-exclusive-options": {
+   "t": 2148.6,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:rich-help-formatting": {
+   "t": 5171.0,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:command-invoke-hooks": {
+   "t": 6809.8,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:result-json-parsing": {
+   "t": 7155.3,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:dynamic-completion-provider": {
+   "t": 14169.5,
+   "accepted": false,
+   "attempts": 4,
+   "last": "llm"
+  },
+  "author:multiselect-prompt": {
+   "t": 17398.1,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  },
+  "author:structured-error-output": {
+   "t": 17702.4,
+   "accepted": false,
+   "attempts": 4,
+   "last": "format"
+  }
+ },
+ "results": [],
+ "finished": 1795799046.944313
+}

@@ -1,0 +1,50 @@
+.............................................                            [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_unit_strings[1h30m-expected0]
+PASSED tests/test_task_feature.py::test_unit_strings[2d-expected1]
+PASSED tests/test_task_feature.py::test_unit_strings[90s-expected2]
+PASSED tests/test_task_feature.py::test_unit_strings[1w-expected3]
+PASSED tests/test_task_feature.py::test_unit_strings[5m-expected4]
+PASSED tests/test_task_feature.py::test_unit_strings[1w2d3h4m5s-expected5]
+PASSED tests/test_task_feature.py::test_unit_strings[30m1h-expected6]
+PASSED tests/test_task_feature.py::test_unit_strings[  10s -expected7]
+PASSED tests/test_task_feature.py::test_unit_strings[0s-expected8]
+PASSED tests/test_task_feature.py::test_decimal_quantities[1.5h-expected0]
+PASSED tests/test_task_feature.py::test_decimal_quantities[0.5m-expected1]
+PASSED tests/test_task_feature.py::test_decimal_quantities[1.5d-expected2]
+PASSED tests/test_task_feature.py::test_decimal_quantities[2.5s-expected3]
+PASSED tests/test_task_feature.py::test_bare_number_is_seconds[45-expected0]
+PASSED tests/test_task_feature.py::test_bare_number_is_seconds[0-expected1]
+PASSED tests/test_task_feature.py::test_bare_number_is_seconds[1.5-expected2]
+PASSED tests/test_task_feature.py::test_timedelta_passthrough
+PASSED tests/test_task_feature.py::test_timedelta_passthrough_checks_bounds
+PASSED tests/test_task_feature.py::test_invalid_strings[]
+PASSED tests/test_task_feature.py::test_invalid_strings[   ]
+PASSED tests/test_task_feature.py::test_invalid_strings[5x]
+PASSED tests/test_task_feature.py::test_invalid_strings[-5s]
+PASSED tests/test_task_feature.py::test_invalid_strings[1h2h]
+PASSED tests/test_task_feature.py::test_invalid_strings[abc]
+PASSED tests/test_task_feature.py::test_invalid_strings[h]
+PASSED tests/test_task_feature.py::test_invalid_strings[1h30]
+PASSED tests/test_task_feature.py::test_invalid_strings[1.h]
+PASSED tests/test_task_feature.py::test_invalid_strings[.5h]
+PASSED tests/test_task_feature.py::test_invalid_strings[1h 30m]
+PASSED tests/test_task_feature.py::test_invalid_strings[1H]
+PASSED tests/test_task_feature.py::test_invalid_types[5]
+PASSED tests/test_task_feature.py::test_invalid_types[1.5]
+PASSED tests/test_task_feature.py::test_invalid_types[5s]
+PASSED tests/test_task_feature.py::test_invalid_types[value3]
+PASSED tests/test_task_feature.py::test_overflow_is_invalid
+PASSED tests/test_task_feature.py::test_min_bound
+PASSED tests/test_task_feature.py::test_max_bound
+PASSED tests/test_task_feature.py::test_min_and_max_together
+PASSED tests/test_task_feature.py::test_defaults_have_no_bounds
+PASSED tests/test_task_feature.py::test_name_and_metavar
+PASSED tests/test_task_feature.py::test_option_receives_timedelta
+PASSED tests/test_task_feature.py::test_option_default_timedelta
+PASSED tests/test_task_feature.py::test_option_invalid_value_usage_error
+PASSED tests/test_task_feature.py::test_option_bound_usage_error
+PASSED tests/test_task_feature.py::test_help_shows_metavar
+45 passed in 0.04s
+

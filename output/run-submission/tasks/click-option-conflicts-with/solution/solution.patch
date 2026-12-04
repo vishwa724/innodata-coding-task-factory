@@ -1,0 +1,123 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..539d4ae 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,9 +1371,13 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        all_params = self.get_params(ctx)
++
++        for param in iter_params_for_processing(param_order, all_params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_option_conflicts(ctx, all_params)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1401,59 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_conflicts(
++        self, ctx: Context, params: cabc.Sequence[Parameter]
++    ) -> None:
++        """Fail if two options declared as mutually exclusive through
++        ``conflicts_with`` were both given explicitly.
++
++        Skipped entirely when resilient parsing is enabled.
++
++        :raises RuntimeError: if ``conflicts_with`` names an unknown parameter.
++        :raises UsageError: if two conflicting parameters were both supplied
++            from the command line or the environment.
++        """
++        if ctx.resilient_parsing:
++            return
++
++        by_name: dict[str, Parameter] = {}
++        for param in params:
++            by_name.setdefault(param.name, param)
++
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in param.conflicts_with:
++                if other_name not in by_name:
++                    raise RuntimeError(
++                        f"Option {param.name!r} declares a conflict with the"
++                        f" unknown parameter {other_name!r}."
++                    )
++
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            if not isinstance(param, Option) or not param.conflicts_with:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in explicit:
++                continue
++
++            for other_name in param.conflicts_with:
++                if ctx.get_parameter_source(other_name) not in explicit:
++                    continue
++
++                other = by_name[other_name]
++                first = param.opts[0] if param.opts else param.human_readable_name
++                second = other.opts[0] if other.opts else other.human_readable_name
++                raise UsageError(
++                    _("Option '{first}' cannot be used together with '{second}'.").format(
++                        first=first, second=second
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,6 +2989,10 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: the name (or names) of other parameters of the
++        command that cannot be given explicitly together with this option.
++        Only values from the command line or the environment count. Stored as
++        a tuple.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2999,6 +3060,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3116,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            self.conflicts_with: tuple[str, ...] = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+@@ -3217,6 +3286,10 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
++
+         return info_dict
+ 
+     def get_default(

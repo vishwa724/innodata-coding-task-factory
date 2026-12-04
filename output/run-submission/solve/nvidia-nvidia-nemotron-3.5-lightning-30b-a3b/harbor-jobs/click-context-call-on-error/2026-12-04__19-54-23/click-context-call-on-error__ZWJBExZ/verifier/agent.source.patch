@@ -1,0 +1,12 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..26b32b5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -508,6 +508,7 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        self._error_callbacks: list[t.Callable[[BaseException], None]] = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in

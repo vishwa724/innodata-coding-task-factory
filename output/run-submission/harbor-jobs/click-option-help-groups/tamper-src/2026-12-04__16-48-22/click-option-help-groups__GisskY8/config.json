@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/harbor-jobs/click-option-help-groups/tamper-src-task/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__GisskY8",
+    "trials_dir": "output/run-submission/harbor-jobs/click-option-help-groups/tamper-src/2026-12-04__16-48-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "adb799d9-da25-45ce-9d9c-2041adffaee9"
+}

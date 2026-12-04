@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-context-call-on-error",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/solve/anthropic-claude-haiku-5-5/graded-tasks/click-context-call-on-error"
+        }
+    ]
+}

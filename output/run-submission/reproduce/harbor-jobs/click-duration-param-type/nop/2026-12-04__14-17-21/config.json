@@ -1,0 +1,18 @@
+{
+    "jobs_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-submission/reproduce.partial/tasks/click-duration-param-type"
+        }
+    ]
+}

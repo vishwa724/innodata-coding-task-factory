@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-sonnet-5-5/graded-tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__p3ALgdn",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-option-help-groups/2026-12-04__19-47-51",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8b71e903-cc40-425c-8f03-df14fbcfaf51"
+}

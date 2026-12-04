@@ -1,0 +1,165 @@
+...FFFFF...FFF.F                                                         [100%]
+=================================== FAILURES ===================================
+________________ test_conflict_is_reported_in_any_order[args0] _________________
+
+runner = <click.testing.CliRunner object at 0xefb881567590>
+args = ['--json', '--yaml']
+
+    @pytest.mark.parametrize("args", [["--json", "--yaml"], ["--yaml", "--json"]])
+    def test_conflict_is_reported_in_any_order(runner, args):
+        cli = _make_cli()
+        result = runner.invoke(cli, args)
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task_feature.py:40: AssertionError
+________________ test_conflict_is_reported_in_any_order[args1] _________________
+
+runner = <click.testing.CliRunner object at 0xefb881565100>
+args = ['--yaml', '--json']
+
+    @pytest.mark.parametrize("args", [["--json", "--yaml"], ["--yaml", "--json"]])
+    def test_conflict_is_reported_in_any_order(runner, args):
+        cli = _make_cli()
+        result = runner.invoke(cli, args)
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task_feature.py:40: AssertionError
+_______________ test_conflict_error_is_usage_error_with_context ________________
+
+    def test_conflict_error_is_usage_error_with_context():
+        cli = _make_cli()
+>       with pytest.raises(click.UsageError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UsageError
+
+tests/test_task_feature.py:46: Failed
+___________________ test_conflicts_with_normalised_to_tuple ____________________
+
+    def test_conflicts_with_normalised_to_tuple():
+        @click.command()
+        @click.option("--a", "a_opt", conflicts_with="c_opt")
+        @click.option("--b", "b_opt", conflicts_with=["a_opt", "c_opt"])
+        @click.option("--c", "c_opt", conflicts_with=("a_opt",))
+        @click.option("--d", "d_opt")
+        def cli(a_opt, b_opt, c_opt, d_opt):
+            pass
+    
+        by_name = {p.name: p for p in cli.params}
+>       assert by_name["a_opt"].conflicts_with == ("c_opt",)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'conflicts_with'
+
+tests/test_task_feature.py:64: AttributeError
+___________________ test_multiple_names_second_one_triggers ____________________
+
+runner = <click.testing.CliRunner object at 0xefb881589f40>
+
+    def test_multiple_names_second_one_triggers(runner):
+        @click.command()
+        @click.option("--x", "x_opt", is_flag=True, conflicts_with=["y_opt", "z_opt"])
+        @click.option("--y", "y_opt", is_flag=True)
+        @click.option("--z", "z_opt", is_flag=True)
+        def cli(x_opt, y_opt, z_opt):
+            pass
+    
+        result = runner.invoke(cli, ["--z", "--x"])
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task_feature.py:79: AssertionError
+___________________ test_environment_value_triggers_conflict ___________________
+
+runner = <click.testing.CliRunner object at 0xefb8815a2d80>
+
+    def test_environment_value_triggers_conflict(runner):
+        @click.command()
+        @click.option("--json", "as_json", is_flag=True, conflicts_with=["as_yaml"])
+        @click.option("--yaml", "as_yaml", is_flag=True, envvar="TEST_CONFLICT_YAML")
+        def cli(as_json, as_yaml):
+            click.echo(f"json={as_json} yaml={as_yaml}")
+    
+        result = runner.invoke(cli, ["--json"], env={"TEST_CONFLICT_YAML": "1"})
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task_feature.py:131: AssertionError
+_____________ test_environment_declaring_option_triggers_conflict ______________
+
+runner = <click.testing.CliRunner object at 0xefb88158b1a0>
+
+    def test_environment_declaring_option_triggers_conflict(runner):
+        @click.command()
+        @click.option(
+            "--json",
+            "as_json",
+            is_flag=True,
+            envvar="TEST_CONFLICT_JSON",
+            conflicts_with=["as_yaml"],
+        )
+        @click.option("--yaml", "as_yaml", is_flag=True)
+        def cli(as_json, as_yaml):
+            pass
+    
+        result = runner.invoke(cli, ["--yaml"], env={"TEST_CONFLICT_JSON": "1"})
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task_feature.py:153: AssertionError
+___________________ test_unknown_parameter_name_is_an_error ____________________
+
+runner = <click.testing.CliRunner object at 0xefb8815a2600>
+
+    def test_unknown_parameter_name_is_an_error(runner):
+        @click.command()
+        @click.option("--json", "as_json", is_flag=True, conflicts_with=["nope_opt"])
+        def cli(as_json):
+            pass
+    
+>       with pytest.raises((TypeError, RuntimeError), match="nope_opt"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (TypeError, RuntimeError)
+
+tests/test_task_feature.py:163: Failed
+____________________ test_info_dict_includes_conflicts_with ____________________
+
+    def test_info_dict_includes_conflicts_with():
+        @click.command()
+        @click.option("--json", "as_json", is_flag=True, conflicts_with=["as_yaml", "x"])
+        @click.option("--yaml", "as_yaml", is_flag=True)
+        @click.option("--x", "x", is_flag=True)
+        def cli(as_json, as_yaml, x):
+            pass
+    
+        json_opt, yaml_opt, _x = cli.params
+>       assert json_opt.to_info_dict()["conflicts_with"] == ["as_yaml", "x"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'conflicts_with'
+
+tests/test_task_feature.py:193: KeyError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_options_work_alone[args0-json=False yaml=False\n]
+PASSED tests/test_task_feature.py::test_options_work_alone[args1-json=True yaml=False\n]
+PASSED tests/test_task_feature.py::test_options_work_alone[args2-json=False yaml=True\n]
+PASSED tests/test_task_feature.py::test_default_does_not_trigger_conflict
+PASSED tests/test_task_feature.py::test_default_map_does_not_trigger_conflict
+PASSED tests/test_task_feature.py::test_prompt_default_does_not_trigger_conflict
+PASSED tests/test_task_feature.py::test_resilient_parsing_skips_check
+FAILED tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args0]
+FAILED tests/test_task_feature.py::test_conflict_is_reported_in_any_order[args1]
+FAILED tests/test_task_feature.py::test_conflict_error_is_usage_error_with_context
+FAILED tests/test_task_feature.py::test_conflicts_with_normalised_to_tuple - ...
+FAILED tests/test_task_feature.py::test_multiple_names_second_one_triggers - ...
+FAILED tests/test_task_feature.py::test_environment_value_triggers_conflict
+FAILED tests/test_task_feature.py::test_environment_declaring_option_triggers_conflict
+FAILED tests/test_task_feature.py::test_unknown_parameter_name_is_an_error - ...
+FAILED tests/test_task_feature.py::test_info_dict_includes_conflicts_with - K...
+9 failed, 7 passed in 0.05s
+

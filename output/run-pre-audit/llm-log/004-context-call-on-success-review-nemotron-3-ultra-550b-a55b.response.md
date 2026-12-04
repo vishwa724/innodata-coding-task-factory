@@ -1,0 +1,1 @@
+{"fair": true, "unspecified_assertions": [], "notes": "All test assertions directly correspond to requirements explicitly stated in the instruction. Each test covers a specific behavior described in the required behaviour section, including registration, execution timing, exception handling, ordering, nesting, CliRunner integration, and group/subcommand interactions."}

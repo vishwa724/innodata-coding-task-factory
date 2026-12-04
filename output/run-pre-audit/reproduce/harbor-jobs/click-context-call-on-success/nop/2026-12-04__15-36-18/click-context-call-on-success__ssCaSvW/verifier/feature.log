@@ -1,0 +1,535 @@
+FFFFFFFFFFFFFFFFFFFFFFF                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_call_on_success_returns_function_and_works_as_decorator _________
+
+    def test_call_on_success_returns_function_and_works_as_decorator():
+        ctx = make_ctx()
+        calls = []
+    
+        def plain():
+            calls.append("plain")
+    
+>       assert ctx.call_on_success(plain) is plain
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:20: AttributeError
+_______________ test_runs_once_with_no_arguments_on_normal_exit ________________
+
+    def test_runs_once_with_no_arguments_on_normal_exit():
+        ctx = make_ctx()
+        calls = []
+    
+        def cb(*args, **kwargs):
+            calls.append((args, kwargs))
+    
+>       ctx.call_on_success(cb)
+        ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:42: AttributeError
+__________________ test_not_run_when_body_raises[value-error] __________________
+
+raiser = <function _raise_value_error at 0xea76b06b2de0>
+exc_type = <class 'ValueError'>
+
+    @pytest.mark.parametrize(
+        ("raiser", "exc_type"),
+        [
+            (_raise_value_error, ValueError),
+            (_raise_usage_error, click.UsageError),
+            (_raise_abort, click.Abort),
+            (_exit_zero, Exit),
+            (_exit_one, Exit),
+        ],
+        ids=["value-error", "usage-error", "abort", "exit-0", "exit-1"],
+    )
+    def test_not_run_when_body_raises(raiser, exc_type):
+        ctx = make_ctx()
+        calls = []
+        closed = []
+        ctx.call_on_close(lambda: closed.append("close"))
+    
+        with pytest.raises(exc_type):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:92: AttributeError
+__________________ test_not_run_when_body_raises[usage-error] __________________
+
+raiser = <function _raise_usage_error at 0xea76b06b2e80>
+exc_type = <class 'click.exceptions.UsageError'>
+
+    @pytest.mark.parametrize(
+        ("raiser", "exc_type"),
+        [
+            (_raise_value_error, ValueError),
+            (_raise_usage_error, click.UsageError),
+            (_raise_abort, click.Abort),
+            (_exit_zero, Exit),
+            (_exit_one, Exit),
+        ],
+        ids=["value-error", "usage-error", "abort", "exit-0", "exit-1"],
+    )
+    def test_not_run_when_body_raises(raiser, exc_type):
+        ctx = make_ctx()
+        calls = []
+        closed = []
+        ctx.call_on_close(lambda: closed.append("close"))
+    
+        with pytest.raises(exc_type):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:92: AttributeError
+_____________________ test_not_run_when_body_raises[abort] _____________________
+
+raiser = <function _raise_abort at 0xea76b06b2f20>
+exc_type = <class 'click.exceptions.Abort'>
+
+    @pytest.mark.parametrize(
+        ("raiser", "exc_type"),
+        [
+            (_raise_value_error, ValueError),
+            (_raise_usage_error, click.UsageError),
+            (_raise_abort, click.Abort),
+            (_exit_zero, Exit),
+            (_exit_one, Exit),
+        ],
+        ids=["value-error", "usage-error", "abort", "exit-0", "exit-1"],
+    )
+    def test_not_run_when_body_raises(raiser, exc_type):
+        ctx = make_ctx()
+        calls = []
+        closed = []
+        ctx.call_on_close(lambda: closed.append("close"))
+    
+        with pytest.raises(exc_type):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:92: AttributeError
+____________________ test_not_run_when_body_raises[exit-0] _____________________
+
+raiser = <function _exit_zero at 0xea76b06b2fc0>
+exc_type = <class 'click.exceptions.Exit'>
+
+    @pytest.mark.parametrize(
+        ("raiser", "exc_type"),
+        [
+            (_raise_value_error, ValueError),
+            (_raise_usage_error, click.UsageError),
+            (_raise_abort, click.Abort),
+            (_exit_zero, Exit),
+            (_exit_one, Exit),
+        ],
+        ids=["value-error", "usage-error", "abort", "exit-0", "exit-1"],
+    )
+    def test_not_run_when_body_raises(raiser, exc_type):
+        ctx = make_ctx()
+        calls = []
+        closed = []
+        ctx.call_on_close(lambda: closed.append("close"))
+    
+        with pytest.raises(exc_type):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:92: AttributeError
+____________________ test_not_run_when_body_raises[exit-1] _____________________
+
+raiser = <function _exit_one at 0xea76b06b3060>
+exc_type = <class 'click.exceptions.Exit'>
+
+    @pytest.mark.parametrize(
+        ("raiser", "exc_type"),
+        [
+            (_raise_value_error, ValueError),
+            (_raise_usage_error, click.UsageError),
+            (_raise_abort, click.Abort),
+            (_exit_zero, Exit),
+            (_exit_one, Exit),
+        ],
+        ids=["value-error", "usage-error", "abort", "exit-0", "exit-1"],
+    )
+    def test_not_run_when_body_raises(raiser, exc_type):
+        ctx = make_ctx()
+        calls = []
+        closed = []
+        ctx.call_on_close(lambda: closed.append("close"))
+    
+        with pytest.raises(exc_type):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:92: AttributeError
+__________________ test_close_does_not_run_success_callbacks ___________________
+
+    def test_close_does_not_run_success_callbacks():
+        ctx = make_ctx()
+        calls = []
+>       ctx.call_on_success(lambda: calls.append("success"))
+        ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:102: AttributeError
+_______________________ test_reverse_registration_order ________________________
+
+    def test_reverse_registration_order():
+        ctx = make_ctx()
+        calls = []
+        for i in range(3):
+>           ctx.call_on_success(lambda i=i: calls.append(i))
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:112: AttributeError
+________________ test_runs_before_close_callbacks_and_resources ________________
+
+    def test_runs_before_close_callbacks_and_resources():
+        ctx = make_ctx()
+        events = []
+    
+        @contextlib.contextmanager
+        def resource():
+            events.append("resource-enter")
+            yield
+            events.append("resource-exit")
+    
+        with ctx:
+            ctx.with_resource(resource())
+            ctx.call_on_close(lambda: events.append("close"))
+>           ctx.call_on_success(lambda: events.append("success"))
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:131: AttributeError
+____________ test_failing_success_callback_propagates_and_cleans_up ____________
+
+    def test_failing_success_callback_propagates_and_cleans_up():
+        ctx = make_ctx()
+        events = []
+    
+        @contextlib.contextmanager
+        def resource():
+            try:
+                yield
+            finally:
+                events.append("resource-exit")
+    
+        def boom():
+            raise RuntimeError("commit failed")
+    
+        with pytest.raises(RuntimeError, match="commit failed"):
+            with ctx:
+                ctx.with_resource(resource())
+                ctx.call_on_close(lambda: events.append("close"))
+                # Registered first, so it would run last: it must be skipped.
+>               ctx.call_on_success(lambda: events.append("skipped"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:156: AttributeError
+_________________ test_nested_with_only_runs_on_outermost_exit _________________
+
+    def test_nested_with_only_runs_on_outermost_exit():
+        ctx = make_ctx()
+        calls = []
+    
+        with ctx:
+>           ctx.call_on_success(lambda: calls.append("success"))
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:167: AttributeError
+_________________ test_scope_without_cleanup_defers_callbacks __________________
+
+    def test_scope_without_cleanup_defers_callbacks():
+        ctx = make_ctx()
+        calls = []
+    
+        with ctx.scope(cleanup=False):
+>           ctx.call_on_success(lambda: calls.append("success"))
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:183: AttributeError
+_____________________ test_nested_failure_skips_callbacks ______________________
+
+    def test_nested_failure_skips_callbacks():
+        ctx = make_ctx()
+        calls = []
+    
+        with pytest.raises(ValueError, match="inner"):
+            with ctx:
+>               ctx.call_on_success(lambda: calls.append("success"))
+                ^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:197: AttributeError
+_____________________ test_runner_success_prints_committed _____________________
+
+runner = <click.testing.CliRunner object at 0xea76b040f680>
+
+    def test_runner_success_prints_committed(runner):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("committed"))
+            ctx.call_on_close(lambda: click.echo("closed"))
+            click.echo("working")
+    
+        result = runner.invoke(cli, [])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exit_code
+
+tests/test_task_feature.py:213: AssertionError
+_________________ test_runner_failure_skips_committed[error-1] _________________
+
+runner = <click.testing.CliRunner object at 0xea76b040c620>, kind = 'error'
+exit_code = 1
+
+    @pytest.mark.parametrize(
+        ("kind", "exit_code"),
+        [("error", 1), ("abort", 1), ("usage", 2)],
+    )
+    def test_runner_failure_skips_committed(runner, kind, exit_code):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("committed"))
+            ctx.call_on_close(lambda: click.echo("closed"))
+            if kind == "error":
+                raise ValueError("kaboom")
+            if kind == "abort":
+                ctx.abort()
+            ctx.fail("bad")
+    
+        result = runner.invoke(cli, [])
+        assert result.exit_code == exit_code
+        assert "committed" not in result.output
+>       assert "closed" in result.output
+E       assert 'closed' in ''
+E        +  where '' = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.output
+
+tests/test_task_feature.py:236: AssertionError
+_________________ test_runner_failure_skips_committed[abort-1] _________________
+
+runner = <click.testing.CliRunner object at 0xea76b040c4d0>, kind = 'abort'
+exit_code = 1
+
+    @pytest.mark.parametrize(
+        ("kind", "exit_code"),
+        [("error", 1), ("abort", 1), ("usage", 2)],
+    )
+    def test_runner_failure_skips_committed(runner, kind, exit_code):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("committed"))
+            ctx.call_on_close(lambda: click.echo("closed"))
+            if kind == "error":
+                raise ValueError("kaboom")
+            if kind == "abort":
+                ctx.abort()
+            ctx.fail("bad")
+    
+        result = runner.invoke(cli, [])
+        assert result.exit_code == exit_code
+        assert "committed" not in result.output
+>       assert "closed" in result.output
+E       assert 'closed' in ''
+E        +  where '' = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.output
+
+tests/test_task_feature.py:236: AssertionError
+_________________ test_runner_failure_skips_committed[usage-2] _________________
+
+runner = <click.testing.CliRunner object at 0xea76b04a1820>, kind = 'usage'
+exit_code = 2
+
+    @pytest.mark.parametrize(
+        ("kind", "exit_code"),
+        [("error", 1), ("abort", 1), ("usage", 2)],
+    )
+    def test_runner_failure_skips_committed(runner, kind, exit_code):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("committed"))
+            ctx.call_on_close(lambda: click.echo("closed"))
+            if kind == "error":
+                raise ValueError("kaboom")
+            if kind == "abort":
+                ctx.abort()
+            ctx.fail("bad")
+    
+        result = runner.invoke(cli, [])
+>       assert result.exit_code == exit_code
+E       assert 1 == 2
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exit_code
+
+tests/test_task_feature.py:234: AssertionError
+________________ test_runner_explicit_exit_zero_skips_committed ________________
+
+runner = <click.testing.CliRunner object at 0xea76b040f2f0>
+
+    def test_runner_explicit_exit_zero_skips_committed(runner):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("committed"))
+            ctx.exit(0)
+    
+        result = runner.invoke(cli, [])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exit_code
+
+tests/test_task_feature.py:247: AssertionError
+________________ test_runner_failing_success_callback_exit_code ________________
+
+runner = <click.testing.CliRunner object at 0xea76b040c110>
+
+    def test_runner_failing_success_callback_exit_code(runner):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            def boom():
+                raise RuntimeError("commit failed")
+    
+            ctx.call_on_close(lambda: click.echo("closed"))
+            ctx.call_on_success(boom)
+    
+        result = runner.invoke(cli, [])
+        assert result.exit_code == 1
+>       assert isinstance(result.exception, RuntimeError)
+E       assert False
+E        +  where False = isinstance(AttributeError("'Context' object has no attribute 'call_on_success'"), RuntimeError)
+E        +    where AttributeError("'Context' object has no attribute 'call_on_success'") = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exception
+
+tests/test_task_feature.py:263: AssertionError
+__________________ test_group_and_subcommand_callbacks_order ___________________
+
+runner = <click.testing.CliRunner object at 0xea76b040d400>
+
+    def test_group_and_subcommand_callbacks_order(runner):
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("group-success"))
+    
+        @cli.command()
+        @click.pass_context
+        def sub(ctx):
+            ctx.call_on_success(lambda: click.echo("sub-success"))
+            click.echo("sub-run")
+    
+        result = runner.invoke(cli, ["sub"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exit_code
+
+tests/test_task_feature.py:280: AssertionError
+______________ test_group_subcommand_failure_skips_all_callbacks _______________
+
+runner = <click.testing.CliRunner object at 0xea76b040ec90>
+
+    def test_group_subcommand_failure_skips_all_callbacks(runner):
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: click.echo("group-success"))
+            ctx.call_on_close(lambda: click.echo("group-closed"))
+    
+        @cli.command()
+        @click.pass_context
+        def sub(ctx):
+            ctx.call_on_success(lambda: click.echo("sub-success"))
+            ctx.call_on_close(lambda: click.echo("sub-closed"))
+            raise ValueError("sub failed")
+    
+        result = runner.invoke(cli, ["sub"])
+        assert result.exit_code == 1
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(AttributeError("'Context' object has no attribute 'call_on_success'"), ValueError)
+E        +    where AttributeError("'Context' object has no attribute 'call_on_success'") = <Result AttributeError("'Context' object has no attribute 'call_on_success'")>.exception
+
+tests/test_task_feature.py:300: AssertionError
+_______________ test_non_standalone_main_runs_success_callbacks ________________
+
+    def test_non_standalone_main_runs_success_callbacks():
+        calls = []
+    
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.call_on_success(lambda: calls.append("success"))
+            return 42
+    
+>       assert cli.main([], standalone_mode=False) == 42
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task_feature.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1560: in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+src/click/core.py:1414: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:911: in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:34: in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = <click.core.Context object at 0xea76b1ba8320>
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+>       ctx.call_on_success(lambda: calls.append("success"))
+        ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_success'. Did you mean: 'call_on_close'?
+
+tests/test_task_feature.py:314: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_call_on_success_returns_function_and_works_as_decorator
+FAILED tests/test_task_feature.py::test_runs_once_with_no_arguments_on_normal_exit
+FAILED tests/test_task_feature.py::test_not_run_when_body_raises[value-error]
+FAILED tests/test_task_feature.py::test_not_run_when_body_raises[usage-error]
+FAILED tests/test_task_feature.py::test_not_run_when_body_raises[abort] - Att...
+FAILED tests/test_task_feature.py::test_not_run_when_body_raises[exit-0] - At...
+FAILED tests/test_task_feature.py::test_not_run_when_body_raises[exit-1] - At...
+FAILED tests/test_task_feature.py::test_close_does_not_run_success_callbacks
+FAILED tests/test_task_feature.py::test_reverse_registration_order - Attribut...
+FAILED tests/test_task_feature.py::test_runs_before_close_callbacks_and_resources
+FAILED tests/test_task_feature.py::test_failing_success_callback_propagates_and_cleans_up
+FAILED tests/test_task_feature.py::test_nested_with_only_runs_on_outermost_exit
+FAILED tests/test_task_feature.py::test_scope_without_cleanup_defers_callbacks
+FAILED tests/test_task_feature.py::test_nested_failure_skips_callbacks - Attr...
+FAILED tests/test_task_feature.py::test_runner_success_prints_committed - ass...
+FAILED tests/test_task_feature.py::test_runner_failure_skips_committed[error-1]
+FAILED tests/test_task_feature.py::test_runner_failure_skips_committed[abort-1]
+FAILED tests/test_task_feature.py::test_runner_failure_skips_committed[usage-2]
+FAILED tests/test_task_feature.py::test_runner_explicit_exit_zero_skips_committed
+FAILED tests/test_task_feature.py::test_runner_failing_success_callback_exit_code
+FAILED tests/test_task_feature.py::test_group_and_subcommand_callbacks_order
+FAILED tests/test_task_feature.py::test_group_subcommand_failure_skips_all_callbacks
+FAILED tests/test_task_feature.py::test_non_standalone_main_runs_success_callbacks
+23 failed in 0.14s
+

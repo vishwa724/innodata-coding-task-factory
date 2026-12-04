@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/reproduce/tasks/click-context-call-on-success"
+    },
+    "trial_name": "click-context-call-on-success__WAamkBj",
+    "trials_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-context-call-on-success/oracle/2026-12-04__15-36-58",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "879a879f-f4e9-454c-abec-1a90d9a01c4c"
+}

@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/harbor-jobs/click-result-assertions",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/graded-tasks/click-result-assertions"
+        }
+    ]
+}

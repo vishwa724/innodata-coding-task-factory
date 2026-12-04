@@ -33,6 +33,7 @@ class Report:
     mutants_total: int = 0
     mutants_killed: int = 0
     mutants_equivalent: int = 0
+    mutants_unapplied: int = 0
     mutant_survivors: list[str] = field(default_factory=list)
     log_excerpt: str = ""
 
@@ -170,14 +171,16 @@ def validate(ws: Workspace, base_commit: str, patch: str, feature_tests: str,
                     mutant = drop_hunk(patch, fi, hi)
                     sh_reset(ws, wt, base_commit)
                     applied, _ = ws.apply_patch(wt, mutant) if mutant else (True, "")
-                    if applied and (wt / path).exists() and \
+                    if not applied:
+                        # A later hunk depends on this one's lines: there is no program to
+                        # test, so the mutant is neither killed nor surviving.
+                        rep.mutants_unapplied += 1
+                        continue
+                    if (wt / path).exists() and \
                             code_shape((wt / path).read_text()) == full_shape.get(path):
                         rep.mutants_equivalent += 1  # behaviour-neutral hunk; not counted
                         continue
                     rep.mutants_total += 1
-                    if not applied:
-                        rep.mutants_killed += 1  # mutant is not even a valid program state
-                        continue
                     (wt / test_rel).write_text(feature_tests)
                     res, _ = ws.run_tests(wt, [test_rel])
                     if all(res.get(t) == "passed" for t in rep.fail_to_pass):
@@ -205,6 +208,8 @@ def base_test_ids(ws: Workspace, base_commit: str) -> list[str]:
     wt = ws.worktree(base_commit)
     try:
         res, log = ws.run_tests(wt, [ws.profile.test_dir])
+        if not res or log == "TIMEOUT":  # fail closed: no results is not a green suite
+            raise RuntimeError(f"existing suite produced no results at the base commit\n{log[-2000:]}")
         bad = [k for k, v in res.items() if v not in OK]
         if bad:
             raise RuntimeError(f"base commit does not pass its own tests: {bad[:5]}\n{log[-2000:]}")

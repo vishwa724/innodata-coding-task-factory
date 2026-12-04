@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/reproduce/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__sBut2oh",
+    "trials_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-option-help-groups/nop/2026-12-04__15-40-54",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7a65f9ab-7567-4832-b17f-f4c8476e7f7e"
+}

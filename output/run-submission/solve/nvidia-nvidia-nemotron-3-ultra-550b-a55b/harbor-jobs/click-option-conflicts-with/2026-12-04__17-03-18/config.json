@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__17-03-18",
+    "jobs_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/harbor-jobs/click-option-conflicts-with",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3-ultra-550b-a55b/graded-tasks/click-option-conflicts-with"
+        }
+    ]
+}

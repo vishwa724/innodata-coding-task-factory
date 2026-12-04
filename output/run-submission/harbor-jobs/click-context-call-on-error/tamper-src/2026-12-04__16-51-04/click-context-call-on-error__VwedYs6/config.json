@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/harbor-jobs/click-context-call-on-error/tamper-src-task/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__VwedYs6",
+    "trials_dir": "output/run-submission/harbor-jobs/click-context-call-on-error/tamper-src/2026-12-04__16-51-04",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1342390d-698a-4059-a80a-9e9d2a1b7e55"
+}

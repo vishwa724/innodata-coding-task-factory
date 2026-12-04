@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-12-04__15-27-41",
+    "jobs_dir": "output/run-pre-audit/harbor-jobs/click-duration-param-type/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-pre-audit/tasks/click-duration-param-type"
+        }
+    ]
+}

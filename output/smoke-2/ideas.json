@@ -1,0 +1,344 @@
+{
+ "candidates": [
+  {
+   "slug": "regex-param-type",
+   "title": "Add RegexParamType for pattern validation and capture-group extraction",
+   "category": "parameter-types",
+   "summary": "Introduce a Regex ParamType that validates string values against a regular expression and optionally extracts named capture groups into a dictionary. Users can declare options like `--id=@pattern` where the pattern includes named groups that become structured data.",
+   "touches": [
+    "src/click/types.py",
+    "src/click/core.py"
+   ],
+   "new_api_names": [
+    "RegexParamType",
+    "Regex"
+   ],
+   "behaviours": [
+    "RegexParamType(pattern, groupdict=False) compiles the pattern on init and raises TypeError if pattern is invalid.",
+    "When groupdict=False (default), convert() returns the full matched string if it matches, otherwise calls fail().",
+    "When groupdict=True, convert() returns a dict of named capture groups; unnamed groups are ignored.",
+    "If the input doesn't match, fail() is called with a message showing the pattern and the offending value.",
+    "The type works with Option and Argument, supporting nargs and multiple.",
+    "shell_complete returns an empty list (no static completions for arbitrary regex).",
+    "to_info_dict includes the pattern string and groupdict flag for introspection."
+   ]
+  },
+  {
+   "slug": "mutually-exclusive-options",
+   "title": "Add mutually_exclusive parameter to Option for declaring exclusion groups",
+   "category": "option-semantics",
+   "summary": "Allow options to declare mutual exclusivity with other options by name. When two or more options in the same exclusivity group are provided together, Click raises a UsageError with a clear message. This is opt-in via a new `mutually_exclusive` keyword on Option.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "new_api_names": [
+    "Option.mutually_exclusive"
+   ],
+   "behaviours": [
+    "Option accepts `mutually_exclusive: list[str] | str | None` naming other option parameter names (not flags) that cannot co-occur.",
+    "During parsing, after all values are collected, a validation pass checks each option's mutually_exclusive list against the set of provided options.",
+    "If a conflict is found, UsageError is raised mentioning both option names and the group.",
+    "The check is symmetric: if --foo excludes --bar, then --bar also excludes --foo even if only one declares it.",
+    "Options in different groups or without the parameter are unaffected.",
+    "Works with both short and long flag forms; the parameter name (dest) is used for matching.",
+    "The feature is documented in Option.__init__ and appears in to_info_dict."
+   ]
+  },
+  {
+   "slug": "rich-help-formatting",
+   "title": "Support markdown-style formatting in help text via HelpFormatter extensions",
+   "category": "help-output",
+   "summary": "Extend HelpFormatter to render a lightweight markdown subset (bold, italic, inline code, code blocks) in help text and epilogs when the terminal supports ANSI. This is opt-in via a `rich_help=True` context setting or Command parameter.",
+   "touches": [
+    "src/click/formatting.py",
+    "src/click/core.py"
+   ],
+   "new_api_names": [
+    "HelpFormatter.write_markdown",
+    "Context.rich_help",
+    "Command.rich_help"
+   ],
+   "behaviours": [
+    "When Context.rich_help=True (default False), HelpFormatter.write_text and write_paragraph detect and render markdown syntax.",
+    "Supported syntax: **bold**, *italic*, `code`, ```code blocks``` with optional language hint.",
+    "Rendering uses ANSI SGR codes: bold=1, italic=3, code=reverse+dim, code block=dim with indentation.",
+    "If color=False or output is not a TTY, markdown is stripped to plain text.",
+    "Command.rich_help and Group.rich_help propagate to Context.rich_help when the command is invoked.",
+    "Existing plain-text help continues to work unchanged when rich_help is False.",
+    "The feature does not depend on external libraries; parsing is a small inline regex-based implementation."
+   ]
+  },
+  {
+   "slug": "command-invoke-hooks",
+   "title": "Add pre_invoke and post_invoke hooks on Command for cross-cutting logic",
+   "category": "invocation-context",
+   "summary": "Commands and Groups gain optional `pre_invoke` and `post_invoke` callable attributes that run before and after the main callback, receiving the Context. This enables logging, timing, setup/teardown, and metrics without wrapping the callback.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "new_api_names": [
+    "Command.pre_invoke",
+    "Command.post_invoke",
+    "Group.pre_invoke",
+    "Group.post_invoke"
+   ],
+   "behaviours": [
+    "Command.__init__ accepts optional pre_invoke and post_invoke callables; they default to None.",
+    "pre_invoke(ctx) runs after parameter processing but before the callback; if it raises, the callback is skipped and the exception propagates.",
+    "post_invoke(ctx, result) runs after the callback returns (even if it raised), receiving the return value or None; exceptions in post_invoke are logged but don't replace the original result/exception.",
+    "Hooks are inherited by subcommands unless overridden; Group hooks run for each subcommand invocation.",
+    "The decorators @command and @group accept pre_invoke and post_invoke keyword arguments.",
+    "Context.invoke() and Context.forward() respect the hooks of the target command.",
+    "Hooks can access and modify ctx.obj, ctx.params, and ctx.meta for cross-cutting state."
+   ]
+  },
+  {
+   "slug": "result-json-parsing",
+   "title": "Add Result.parsed_json property for automatic JSON output parsing in tests",
+   "category": "testing-utilities",
+   "summary": "CliRunner.invoke returns a Result with a parsed_json property that attempts to parse stdout as JSON. If parsing fails, it raises a helpful ValueError with the raw output included. This simplifies testing JSON-outputting CLIs.",
+   "touches": [
+    "src/click/testing.py"
+   ],
+   "new_api_names": [
+    "Result.parsed_json"
+   ],
+   "behaviours": [
+    "Result.parsed_json is a read-only property that calls json.loads on stdout().",
+    "If stdout is empty, it raises ValueError('No output to parse as JSON').",
+    "If JSON decoding fails, it raises ValueError with the message and the first 200 chars of stdout.",
+    "The property caches the parsed value on first access.",
+    "Result also gets a .json shortcut alias for parsed_json.",
+    "Works with both standalone_mode=True and False (when callback returns a dict that gets printed as JSON).",
+    "No change to existing Result attributes or CliRunner.invoke signature."
+   ]
+  },
+  {
+   "slug": "dynamic-completion-provider",
+   "title": "Allow shell completion to use a callable that receives context and incomplete input",
+   "category": "shell-completion",
+   "summary": "Parameters gain a `completion_provider` callable that dynamically generates CompletionItems based on the current Context and the incomplete word. This enables completions from APIs, databases, or filesystem state without static lists.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "new_api_names": [
+    "Parameter.completion_provider",
+    "Option.completion_provider",
+    "Argument.completion_provider"
+   ],
+   "behaviours": [
+    "Parameter.__init__ accepts completion_provider: Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None.",
+    "When shell completion is triggered, if completion_provider is set, it is called with (ctx, param, incomplete) and its return value is used.",
+    "The provider can return CompletionItem objects or plain strings (converted to CompletionItem automatically).",
+    "If provider returns None or raises, completion falls back to the default (choices, file paths, etc.).",
+    "The provider has access to ctx.params for other already-parsed values (e.g., completing --region after --cloud is set).",
+    "Works with both Option and Argument; documented in Parameter and shell_completion modules.",
+    "Static shell_complete attribute takes precedence if both are set (backward compatibility)."
+   ]
+  },
+  {
+   "slug": "multiselect-prompt",
+   "title": "Add click.termui.multiselect for checkbox-style multiple choice prompts",
+   "category": "terminal-ui",
+   "summary": "A new multiselect() function in termui that presents a numbered list of choices and lets the user select multiple items via space-separated indices, ranges (1-3), or comma-separated values. Returns a list of selected values.",
+   "touches": [
+    "src/click/termui.py"
+   ],
+   "new_api_names": [
+    "click.termui.multiselect",
+    "click.multiselect"
+   ],
+   "behaviours": [
+    "multiselect(prompt, choices, default=None, show_choices=True) displays choices with numbers and prompts for input.",
+    "Input parsing: '1 3 5', '1,3,5', '1-3', '1-3,5', or combinations; whitespace and commas are delimiters.",
+    "Empty input with a default returns the default (list of values or indices).",
+    "Invalid indices or out-of-range numbers re-prompt with an error message.",
+    "Returns list of selected choice values (not indices) in the order specified by the user.",
+    "If show_choices=False, the choice list is not printed but the prompt still works.",
+    "KeyboardInterrupt raises Abort; EOF returns empty list or default.",
+    "The function is exposed at click.termui.multiselect and re-exported in click.__init__."
+   ]
+  },
+  {
+   "slug": "structured-error-output",
+   "title": "Add Context.error_format for JSON-structured error messages",
+   "category": "errors-and-exit",
+   "summary": "Introduce a Context.error_format setting ('text' or 'json') that controls how ClickException, UsageError, and BadParameter format their output. When set to 'json', errors are printed as a single JSON object with fields: code, message, param, param_hint, suggestions.",
+   "touches": [
+    "src/click/exceptions.py",
+    "src/click/core.py"
+   ],
+   "new_api_names": [
+    "Context.error_format",
+    "ClickException.to_json",
+    "UsageError.to_json"
+   ],
+   "behaviours": [
+    "Context.__init__ accepts error_format: Literal['text', 'json'] = 'text'; stored on the context.",
+    "ClickException.show() checks ctx.error_format (via ctx or thread-local) and delegates to format_json() when 'json'.",
+    "format_json() returns a dict with keys: type, message, param (param name if any), param_hint (flag strings), suggestions (list of strings).",
+    "UsageError, BadParameter, MissingParameter, NoSuchOption, NoSuchCommand override to_json to add their specific fields.",
+    "When error_format='json', the error is printed to stderr as a compact JSON line followed by newline; exit code unchanged.",
+    "The setting is inherited by child contexts; can be set via Context(error_format=...) or context_settings={'error_format': 'json'}.",
+    "Existing text output is completely unchanged when error_format='text' (default)."
+   ]
+  }
+ ],
+ "selected": [
+  {
+   "slug": "regex-param-type",
+   "title": "Add RegexParamType for pattern validation and capture-group extraction",
+   "category": "parameter-types",
+   "summary": "Introduce a Regex ParamType that validates string values against a regular expression and optionally extracts named capture groups into a dictionary. Users can declare options like `--id=@pattern` where the pattern includes named groups that become structured data.",
+   "touches": [
+    "src/click/types.py",
+    "src/click/core.py"
+   ],
+   "behaviours": [
+    "RegexParamType(pattern, groupdict=False) compiles the pattern on init and raises TypeError if pattern is invalid.",
+    "When groupdict=False (default), convert() returns the full matched string if it matches, otherwise calls fail().",
+    "When groupdict=True, convert() returns a dict of named capture groups; unnamed groups are ignored.",
+    "If the input doesn't match, fail() is called with a message showing the pattern and the offending value.",
+    "The type works with Option and Argument, supporting nargs and multiple.",
+    "shell_complete returns an empty list (no static completions for arbitrary regex).",
+    "to_info_dict includes the pattern string and groupdict flag for introspection."
+   ]
+  },
+  {
+   "slug": "mutually-exclusive-options",
+   "title": "Add mutually_exclusive parameter to Option for declaring exclusion groups",
+   "category": "option-semantics",
+   "summary": "Allow options to declare mutual exclusivity with other options by name. When two or more options in the same exclusivity group are provided together, Click raises a UsageError with a clear message. This is opt-in via a new `mutually_exclusive` keyword on Option.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "behaviours": [
+    "Option accepts `mutually_exclusive: list[str] | str | None` naming other option parameter names (not flags) that cannot co-occur.",
+    "During parsing, after all values are collected, a validation pass checks each option's mutually_exclusive list against the set of provided options.",
+    "If a conflict is found, UsageError is raised mentioning both option names and the group.",
+    "The check is symmetric: if --foo excludes --bar, then --bar also excludes --foo even if only one declares it.",
+    "Options in different groups or without the parameter are unaffected.",
+    "Works with both short and long flag forms; the parameter name (dest) is used for matching.",
+    "The feature is documented in Option.__init__ and appears in to_info_dict."
+   ]
+  },
+  {
+   "slug": "rich-help-formatting",
+   "title": "Support markdown-style formatting in help text via HelpFormatter extensions",
+   "category": "help-output",
+   "summary": "Extend HelpFormatter to render a lightweight markdown subset (bold, italic, inline code, code blocks) in help text and epilogs when the terminal supports ANSI. This is opt-in via a `rich_help=True` context setting or Command parameter.",
+   "touches": [
+    "src/click/formatting.py",
+    "src/click/core.py"
+   ],
+   "behaviours": [
+    "When Context.rich_help=True (default False), HelpFormatter.write_text and write_paragraph detect and render markdown syntax.",
+    "Supported syntax: **bold**, *italic*, `code`, ```code blocks``` with optional language hint.",
+    "Rendering uses ANSI SGR codes: bold=1, italic=3, code=reverse+dim, code block=dim with indentation.",
+    "If color=False or output is not a TTY, markdown is stripped to plain text.",
+    "Command.rich_help and Group.rich_help propagate to Context.rich_help when the command is invoked.",
+    "Existing plain-text help continues to work unchanged when rich_help is False.",
+    "The feature does not depend on external libraries; parsing is a small inline regex-based implementation."
+   ]
+  },
+  {
+   "slug": "command-invoke-hooks",
+   "title": "Add pre_invoke and post_invoke hooks on Command for cross-cutting logic",
+   "category": "invocation-context",
+   "summary": "Commands and Groups gain optional `pre_invoke` and `post_invoke` callable attributes that run before and after the main callback, receiving the Context. This enables logging, timing, setup/teardown, and metrics without wrapping the callback.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "behaviours": [
+    "Command.__init__ accepts optional pre_invoke and post_invoke callables; they default to None.",
+    "pre_invoke(ctx) runs after parameter processing but before the callback; if it raises, the callback is skipped and the exception propagates.",
+    "post_invoke(ctx, result) runs after the callback returns (even if it raised), receiving the return value or None; exceptions in post_invoke are logged but don't replace the original result/exception.",
+    "Hooks are inherited by subcommands unless overridden; Group hooks run for each subcommand invocation.",
+    "The decorators @command and @group accept pre_invoke and post_invoke keyword arguments.",
+    "Context.invoke() and Context.forward() respect the hooks of the target command.",
+    "Hooks can access and modify ctx.obj, ctx.params, and ctx.meta for cross-cutting state."
+   ]
+  },
+  {
+   "slug": "result-json-parsing",
+   "title": "Add Result.parsed_json property for automatic JSON output parsing in tests",
+   "category": "testing-utilities",
+   "summary": "CliRunner.invoke returns a Result with a parsed_json property that attempts to parse stdout as JSON. If parsing fails, it raises a helpful ValueError with the raw output included. This simplifies testing JSON-outputting CLIs.",
+   "touches": [
+    "src/click/testing.py"
+   ],
+   "behaviours": [
+    "Result.parsed_json is a read-only property that calls json.loads on stdout().",
+    "If stdout is empty, it raises ValueError('No output to parse as JSON').",
+    "If JSON decoding fails, it raises ValueError with the message and the first 200 chars of stdout.",
+    "The property caches the parsed value on first access.",
+    "Result also gets a .json shortcut alias for parsed_json.",
+    "Works with both standalone_mode=True and False (when callback returns a dict that gets printed as JSON).",
+    "No change to existing Result attributes or CliRunner.invoke signature."
+   ]
+  },
+  {
+   "slug": "dynamic-completion-provider",
+   "title": "Allow shell completion to use a callable that receives context and incomplete input",
+   "category": "shell-completion",
+   "summary": "Parameters gain a `completion_provider` callable that dynamically generates CompletionItems based on the current Context and the incomplete word. This enables completions from APIs, databases, or filesystem state without static lists.",
+   "touches": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "behaviours": [
+    "Parameter.__init__ accepts completion_provider: Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None.",
+    "When shell completion is triggered, if completion_provider is set, it is called with (ctx, param, incomplete) and its return value is used.",
+    "The provider can return CompletionItem objects or plain strings (converted to CompletionItem automatically).",
+    "If provider returns None or raises, completion falls back to the default (choices, file paths, etc.).",
+    "The provider has access to ctx.params for other already-parsed values (e.g., completing --region after --cloud is set).",
+    "Works with both Option and Argument; documented in Parameter and shell_completion modules.",
+    "Static shell_complete attribute takes precedence if both are set (backward compatibility)."
+   ]
+  },
+  {
+   "slug": "multiselect-prompt",
+   "title": "Add click.termui.multiselect for checkbox-style multiple choice prompts",
+   "category": "terminal-ui",
+   "summary": "A new multiselect() function in termui that presents a numbered list of choices and lets the user select multiple items via space-separated indices, ranges (1-3), or comma-separated values. Returns a list of selected values.",
+   "touches": [
+    "src/click/termui.py"
+   ],
+   "behaviours": [
+    "multiselect(prompt, choices, default=None, show_choices=True) displays choices with numbers and prompts for input.",
+    "Input parsing: '1 3 5', '1,3,5', '1-3', '1-3,5', or combinations; whitespace and commas are delimiters.",
+    "Empty input with a default returns the default (list of values or indices).",
+    "Invalid indices or out-of-range numbers re-prompt with an error message.",
+    "Returns list of selected choice values (not indices) in the order specified by the user.",
+    "If show_choices=False, the choice list is not printed but the prompt still works.",
+    "KeyboardInterrupt raises Abort; EOF returns empty list or default.",
+    "The function is exposed at click.termui.multiselect and re-exported in click.__init__."
+   ]
+  },
+  {
+   "slug": "structured-error-output",
+   "title": "Add Context.error_format for JSON-structured error messages",
+   "category": "errors-and-exit",
+   "summary": "Introduce a Context.error_format setting ('text' or 'json') that controls how ClickException, UsageError, and BadParameter format their output. When set to 'json', errors are printed as a single JSON object with fields: code, message, param, param_hint, suggestions.",
+   "touches": [
+    "src/click/exceptions.py",
+    "src/click/core.py"
+   ],
+   "behaviours": [
+    "Context.__init__ accepts error_format: Literal['text', 'json'] = 'text'; stored on the context.",
+    "ClickException.show() checks ctx.error_format (via ctx or thread-local) and delegates to format_json() when 'json'.",
+    "format_json() returns a dict with keys: type, message, param (param name if any), param_hint (flag strings), suggestions (list of strings).",
+    "UsageError, BadParameter, MissingParameter, NoSuchOption, NoSuchCommand override to_json to add their specific fields.",
+    "When error_format='json', the error is printed to stderr as a compact JSON line followed by newline; exit code unchanged.",
+    "The setting is inherited by child contexts; can be set via Context(error_format=...) or context_settings={'error_format': 'json'}.",
+    "Existing text output is completely unchanged when error_format='text' (default)."
+   ]
+  }
+ ],
+ "rejected": []
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/harbor-jobs/click-option-conflicts-with/tamper-task/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__GWVeQLj",
+    "trials_dir": "output/run-submission/harbor-jobs/click-option-conflicts-with/tamper/2026-12-04__16-44-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "79c0fa3e-93b5-4a8f-9520-b7fd45579cff"
+}

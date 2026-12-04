@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-04__14-26-09",
+    "jobs_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-result-assertions/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-submission/reproduce.partial/tasks/click-result-assertions"
+        }
+    ]
+}

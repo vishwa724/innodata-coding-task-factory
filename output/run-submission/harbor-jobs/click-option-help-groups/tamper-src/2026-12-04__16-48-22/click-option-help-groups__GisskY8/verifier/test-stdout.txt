@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "agent_patch": "ok",
+  "agent_patch_ignored_paths": [],
+  "inconsistent_results": [
+    "plugin recorded no failure but pytest exited 1",
+    "plugin recorded tests/test_imports.py::test_light_imports as passed; pytest reported it failed",
+    "plugin recorded no failure but pytest exited 1",
+    "plugin recorded tests/test_task_feature.py::test_all_options_grouped_keeps_options_with_help_only as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_basic_group_exact_output_and_plain_unchanged as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_extras_formatting_inside_group as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_group_help_places_grouped_sections_before_commands as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_grouped_option_still_parses_normally as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_respects_terminal_width as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_written_as_given_with_colon[ALL CAPS] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_written_as_given_with_colon[Net:] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network & Auth] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_heading_written_as_given_with_colon[lower case heading] as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_headings_in_order_of_first_use_and_declaration_order as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_hidden_options_and_fully_hidden_group as passed; pytest reported it failed",
+    "plugin recorded tests/test_task_feature.py::test_info_dict_reports_help_group_when_set as passed; pytest reported it failed"
+  ],
+  "fail_to_pass_total": 14,
+  "fail_to_pass_passed": 14,
+  "fail_to_pass_failed": [],
+  "pass_to_pass_total": 2433
+}

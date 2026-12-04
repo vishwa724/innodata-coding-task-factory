@@ -1,0 +1,21 @@
+................                                                         [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_call_on_error_returns_function
+PASSED tests/test_task_feature.py::test_error_callback_receives_exception_and_original_propagates
+PASSED tests/test_task_feature.py::test_error_callbacks_reverse_order_before_close_callbacks
+PASSED tests/test_task_feature.py::test_error_callbacks_not_called_on_success
+PASSED tests/test_task_feature.py::test_exit_zero_is_success[ctx_exit_default]
+PASSED tests/test_task_feature.py::test_exit_zero_is_success[ctx_exit_zero]
+PASSED tests/test_task_feature.py::test_exit_zero_is_success[raise_exit_zero]
+PASSED tests/test_task_feature.py::test_exit_nonzero_is_error[ctx_exit]
+PASSED tests/test_task_feature.py::test_exit_nonzero_is_error[raise_exit]
+PASSED tests/test_task_feature.py::test_abort_is_error
+PASSED tests/test_task_feature.py::test_usage_error_is_error_and_output_unchanged
+PASSED tests/test_task_feature.py::test_error_callback_cannot_swallow_exception
+PASSED tests/test_task_feature.py::test_subcommand_failure_runs_own_and_parent_callbacks_once
+PASSED tests/test_task_feature.py::test_each_context_only_runs_own_callbacks
+PASSED tests/test_task_feature.py::test_callbacks_run_when_outermost_with_block_closes
+PASSED tests/test_task_feature.py::test_close_without_exception_does_not_call_error_callbacks
+16 passed in 0.07s
+

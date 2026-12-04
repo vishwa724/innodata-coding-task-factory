@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-option-conflicts-with/oracle",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output/run-pre-audit/reproduce/tasks/click-option-conflicts-with"
+        }
+    ]
+}

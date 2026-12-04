@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "click-option-conflicts-with-calib",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 43.8,
+ "error": null,
+ "prompt_chars": 13216,
+ "response_chars": 566
+}

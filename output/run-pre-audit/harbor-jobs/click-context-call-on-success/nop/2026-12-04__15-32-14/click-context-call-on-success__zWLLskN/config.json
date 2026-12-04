@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/tasks/click-context-call-on-success"
+    },
+    "trial_name": "click-context-call-on-success__zWLLskN",
+    "trials_dir": "output/run-pre-audit/harbor-jobs/click-context-call-on-success/nop/2026-12-04__15-32-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "74ca8699-3d66-449d-9c6d-36e8302bb46d"
+}

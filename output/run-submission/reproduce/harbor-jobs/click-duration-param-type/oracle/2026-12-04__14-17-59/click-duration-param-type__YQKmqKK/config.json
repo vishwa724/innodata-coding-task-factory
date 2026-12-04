@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/reproduce.partial/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__YQKmqKK",
+    "trials_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/oracle/2026-12-04__14-17-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6ce871ff-2c04-4dee-baa2-881826a43951"
+}

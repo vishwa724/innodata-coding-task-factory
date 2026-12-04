@@ -1,0 +1,156 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..9b39f51 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,125 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: float | None
++    max: float | None
++
++
++_DURATION_RE = re.compile(r"(?:[0-9]+[wdhms]\s*)+")
++_DURATION_COMPONENT_RE = re.compile(r"([0-9]+)([wdhms])")
++_DURATION_UNITS = {
++    "w": "weeks",
++    "d": "days",
++    "h": "hours",
++    "m": "minutes",
++    "s": "seconds",
++}
++
++
++class Duration(ParamType[timedelta]):
++    """The Duration type converts compact duration strings such as
++    ``90s``, ``1h30m`` or ``2w3d`` into :class:`datetime.timedelta`
++    objects.
++
++    Supported units are ``w``, ``d``, ``h``, ``m`` and ``s``. They are
++    case-insensitive, may appear in any order and each at most once.
++    Surrounding whitespace is stripped.
++
++    :param min: The shortest accepted duration, inclusive. ``None``
++        means unbounded.
++    :param max: The longest accepted duration, inclusive. ``None``
++        means unbounded.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "duration"
++
++    min: timedelta | None
++    max: timedelta | None
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": self.min.total_seconds() if self.min is not None else None,
++            "max": self.max.total_seconds() if self.max is not None else None,
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "DURATION"
++
++    @staticmethod
++    def _parse(value: t.Any) -> timedelta | None:
++        if not isinstance(value, str):
++            return None
++
++        text = value.strip().lower()
++
++        if _DURATION_RE.fullmatch(text) is None:
++            return None
++
++        parts: dict[str, int] = {}
++
++        for number, unit in _DURATION_COMPONENT_RE.findall(text):
++            key = _DURATION_UNITS[unit]
++
++            if key in parts:
++                return None
++
++            parts[key] = int(number)
++
++        try:
++            return timedelta(**parts)
++        except OverflowError:
++            return None
++
++    def _describe_range(self) -> str:
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            rv = value
++        else:
++            parsed = self._parse(value)
++
++            if parsed is None:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            rv = parsed
++
++        if (self.min is not None and rv < self.min) or (
++            self.max is not None and rv > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

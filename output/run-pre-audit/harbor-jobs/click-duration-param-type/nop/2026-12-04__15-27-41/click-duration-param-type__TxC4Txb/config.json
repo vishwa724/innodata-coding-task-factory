@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__TxC4Txb",
+    "trials_dir": "output/run-pre-audit/harbor-jobs/click-duration-param-type/nop/2026-12-04__15-27-41",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c885de25-6e27-4aef-8cde-f231f464e529"
+}

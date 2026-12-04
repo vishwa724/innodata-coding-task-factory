@@ -1,0 +1,28 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 19,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_assert_failure_any_nonzero",
+    "tests/test_task_feature.py::test_assert_failure_negative_exit_code_allowed",
+    "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2.0]",
+    "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2]",
+    "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[True]",
+    "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad3]",
+    "tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad4]",
+    "tests/test_task_feature.py::test_assert_failure_on_success_raises",
+    "tests/test_task_feature.py::test_assert_failure_specific_code_on_success",
+    "tests/test_task_feature.py::test_assert_failure_specific_exit_code",
+    "tests/test_task_feature.py::test_assert_failure_zero_raises_value_error",
+    "tests/test_task_feature.py::test_assert_success_accepts_systemexit_zero",
+    "tests/test_task_feature.py::test_assert_success_failure_message",
+    "tests/test_task_feature.py::test_assert_success_message_without_exception_has_no_exception_line",
+    "tests/test_task_feature.py::test_assert_success_rejects_other_exception_with_zero_exit",
+    "tests/test_task_feature.py::test_assert_success_returns_self",
+    "tests/test_task_feature.py::test_assertions_do_not_modify_result_and_are_repeatable",
+    "tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_failure",
+    "tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_success"
+  ],
+  "pass_to_pass_total": 2409
+}

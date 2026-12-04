@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output/run-submission/reproduce.partial/tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__ptSC9y3",
+    "trials_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-option-conflicts-with/nop/2026-12-04__14-20-07",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "af26a8b8-6ecc-4370-800c-909f13bf2a32"
+}

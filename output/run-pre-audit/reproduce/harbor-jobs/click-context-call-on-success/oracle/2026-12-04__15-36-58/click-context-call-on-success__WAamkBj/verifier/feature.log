@@ -1,0 +1,28 @@
+.......................                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_call_on_success_returns_function_and_works_as_decorator
+PASSED tests/test_task_feature.py::test_runs_once_with_no_arguments_on_normal_exit
+PASSED tests/test_task_feature.py::test_not_run_when_body_raises[value-error]
+PASSED tests/test_task_feature.py::test_not_run_when_body_raises[usage-error]
+PASSED tests/test_task_feature.py::test_not_run_when_body_raises[abort]
+PASSED tests/test_task_feature.py::test_not_run_when_body_raises[exit-0]
+PASSED tests/test_task_feature.py::test_not_run_when_body_raises[exit-1]
+PASSED tests/test_task_feature.py::test_close_does_not_run_success_callbacks
+PASSED tests/test_task_feature.py::test_reverse_registration_order
+PASSED tests/test_task_feature.py::test_runs_before_close_callbacks_and_resources
+PASSED tests/test_task_feature.py::test_failing_success_callback_propagates_and_cleans_up
+PASSED tests/test_task_feature.py::test_nested_with_only_runs_on_outermost_exit
+PASSED tests/test_task_feature.py::test_scope_without_cleanup_defers_callbacks
+PASSED tests/test_task_feature.py::test_nested_failure_skips_callbacks
+PASSED tests/test_task_feature.py::test_runner_success_prints_committed
+PASSED tests/test_task_feature.py::test_runner_failure_skips_committed[error-1]
+PASSED tests/test_task_feature.py::test_runner_failure_skips_committed[abort-1]
+PASSED tests/test_task_feature.py::test_runner_failure_skips_committed[usage-2]
+PASSED tests/test_task_feature.py::test_runner_explicit_exit_zero_skips_committed
+PASSED tests/test_task_feature.py::test_runner_failing_success_callback_exit_code
+PASSED tests/test_task_feature.py::test_group_and_subcommand_callbacks_order
+PASSED tests/test_task_feature.py::test_group_subcommand_failure_skips_all_callbacks
+PASSED tests/test_task_feature.py::test_non_standalone_main_runs_success_callbacks
+23 passed in 0.03s
+

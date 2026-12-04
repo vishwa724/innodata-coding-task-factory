@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-haiku-5-5/graded-tasks/click-context-call-on-error"
+    },
+    "trial_name": "click-context-call-on-error__zjXofPF",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-context-call-on-error/2026-12-04__16-55-38",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b76c6d92-f0b2-41c0-b066-06f74194720e"
+}

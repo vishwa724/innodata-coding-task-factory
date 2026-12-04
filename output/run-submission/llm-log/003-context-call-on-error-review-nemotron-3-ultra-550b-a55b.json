@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "context-call-on-error-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 54.6,
+ "error": null,
+ "prompt_chars": 12182,
+ "response_chars": 353
+}

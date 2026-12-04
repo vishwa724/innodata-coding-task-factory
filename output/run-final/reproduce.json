@@ -1,0 +1,62 @@
+{
+ "run": "run-final",
+ "when": "2026-12-04 15:26",
+ "harbor": false,
+ "tasks": [
+  {
+   "task": "click-bytesize-param-type",
+   "source_response": "005-bytesize-param-type-draft3-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "mutants": "2/2",
+   "mutants_published": "2/2",
+   "package_diffs": [],
+   "ok": true
+  },
+  {
+   "task": "click-group-default-command",
+   "source_response": "013-group-default-command-draft4-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "mutants": "6/6",
+   "mutants_published": "6/6",
+   "package_diffs": [],
+   "ok": true
+  },
+  {
+   "task": "click-option-conflicts-with",
+   "source_response": "006-option-conflicts-with-draft2-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "mutants": "6/6",
+   "mutants_published": "6/6",
+   "package_diffs": [],
+   "ok": true
+  },
+  {
+   "task": "click-option-help-heading",
+   "source_response": "010-option-help-heading-draft3-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "mutants": "3/3",
+   "mutants_published": "3/3",
+   "package_diffs": [],
+   "ok": true
+  },
+  {
+   "task": "click-result-assert-exit-code",
+   "source_response": "014-result-assert-exit-code-draft1-claude-sonnet-5-5.response.md",
+   "validation_ok": true,
+   "fail_to_pass_same": true,
+   "pass_to_pass_same": true,
+   "mutants": "1/1",
+   "mutants_published": "1/1",
+   "package_diffs": [],
+   "ok": true
+  }
+ ]
+}

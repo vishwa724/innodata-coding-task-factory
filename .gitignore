@@ -9,7 +9,8 @@ __pycache__/
 .env.*
 output/harbor-jobs/
 output/smoke-*/harbor-jobs/
-output/smoke-*/
+output/smoke-1/
+output/smoke-2/llm-log/
 submission/deck/*.jpg
 submission/deck/test.*
 submission/deck/template.pdf
@@ -18,3 +19,6 @@ submission/video/frames/
 submission/deck/template.pptx
 submission/deck/*.pptx
 submission/video/frames.txt
+work-docker/
+submission/deck/test-*.png
+submission/deck/*.png

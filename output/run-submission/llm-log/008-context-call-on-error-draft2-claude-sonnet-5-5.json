@@ -1,0 +1,9 @@
+{
+ "n": 8,
+ "purpose": "context-call-on-error-draft2",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 36.1,
+ "error": null,
+ "prompt_chars": 175875,
+ "response_chars": 14721
+}

@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "purpose": "solve-click-context-call-on-error-2",
+ "model": "opencode:anthropic/claude-haiku-5-5",
+ "seconds": 17.3,
+ "error": null,
+ "prompt_chars": 162990,
+ "response_chars": 3454
+}

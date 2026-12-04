@@ -1,0 +1,1 @@
+{"fair": true, "unspecified_assertions": [], "notes": "All test assertions directly correspond to requirements explicitly stated in the instruction, including exact error messages, conversion behaviors, range validation formats, introspection outputs, and end-to-end CLI behavior."}

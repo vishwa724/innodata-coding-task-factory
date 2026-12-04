@@ -1,12 +1,14 @@
 """Run the base test suite inside the task's own Docker image.
 
-Some upstream tests depend on the host (for example click's pager tests need
-`less`). The pass_to_pass list must only contain tests that pass in the image the
-verifier actually uses, so we compute the baseline there, once per base commit.
+Some upstream tests depend on the environment (click's pager tests need `less`, which the
+image now installs). The pass_to_pass list must only contain tests that pass in the image
+the verifier actually uses, so the baseline is computed there, once per base commit and
+image definition, and any test that fails only in the image is left out.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -19,8 +21,20 @@ from .repo import RUNTIME
 OK = {"passed", "skipped", "xfailed"}
 
 
+def dockerfile(profile: RepoProfile, commit: str) -> str:
+    install = "\n".join(f"RUN {line}" for line in profile.install)
+    return DOCKERFILE.format(base_image=profile.base_image, url=profile.url, commit=commit,
+                             install=install)
+
+
+def image_key(profile: RepoProfile, commit: str) -> str:
+    """Commit plus a hash of the image definition, so a changed Dockerfile is never cached."""
+    digest = hashlib.sha256(dockerfile(profile, commit).encode()).hexdigest()[:10]
+    return f"{commit[:12]}-{digest}"
+
+
 def image_tag(profile: RepoProfile, commit: str) -> str:
-    return f"innodata-factory/{profile.key}:{commit[:12]}"
+    return f"innodata-factory/{profile.key}:{image_key(profile, commit)}"
 
 
 def build_base_image(profile: RepoProfile, commit: str) -> str:
@@ -29,9 +43,7 @@ def build_base_image(profile: RepoProfile, commit: str) -> str:
     if have.returncode == 0:
         return tag
     with tempfile.TemporaryDirectory() as d:
-        install = "\n".join(f"RUN {line}" for line in profile.install)
-        (Path(d) / "Dockerfile").write_text(DOCKERFILE.format(
-            base_image=profile.base_image, url=profile.url, commit=commit, install=install))
+        (Path(d) / "Dockerfile").write_text(dockerfile(profile, commit))
         proc = subprocess.run(["docker", "build", "-q", "-t", tag, d],
                               capture_output=True, text=True, timeout=1800)
         if proc.returncode != 0:
@@ -41,7 +53,7 @@ def build_base_image(profile: RepoProfile, commit: str) -> str:
 
 def baseline_in_container(profile: RepoProfile, commit: str, cache_dir: Path) -> dict[str, str]:
     """{nodeid: outcome} for the unmodified repo, run inside the task image (cached)."""
-    cache = cache_dir / f"container-baseline-{profile.key}-{commit[:12]}.json"
+    cache = cache_dir / f"container-baseline-{profile.key}-{image_key(profile, commit)}.json"
     if cache.exists():
         return json.loads(cache.read_text())
     tag = build_base_image(profile, commit)
@@ -69,3 +81,15 @@ def container_safe(p2p: list[str], baseline: dict[str, str]) -> tuple[list[str],
     kept = [t for t in p2p if baseline.get(t) in OK]
     dropped = [t for t in p2p if baseline.get(t) not in OK]
     return kept, dropped
+
+
+def check_baseline(base_ids: list[str], baseline: dict[str, str]) -> dict:
+    """The task image must run and pass every existing test that passes on the host.
+
+    Raises instead of quietly shrinking pass_to_pass, so a broken image cannot weaken the
+    regression check."""
+    failing = sorted(t for t in base_ids if baseline.get(t) not in OK)
+    if failing:
+        raise RuntimeError(f"{len(failing)} existing tests do not pass inside the task image "
+                           f"(fix the profile's image): {failing[:5]}")
+    return {"container_tests": len(baseline), "container_failing": failing}

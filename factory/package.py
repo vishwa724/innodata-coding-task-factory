@@ -15,8 +15,9 @@ FEATURE_TEST_NAME = "test_task_feature.py"
 DOCKERFILE = """\
 FROM {base_image}
 
+# less: click's pager tests call it, so with it the whole existing suite passes in here.
 RUN apt-get update \\
- && apt-get install -y --no-install-recommends git ca-certificates \\
+ && apt-get install -y --no-install-recommends git ca-certificates less \\
  && rm -rf /var/lib/apt/lists/*
 
 # The repository at the task's base commit. All existing tests pass here.
@@ -105,6 +106,10 @@ mcp_servers = []
 """
 
 
+# Appended to every instruction: the grader applies only source changes (see runtime/grade.py).
+GRADING_NOTE = ("\n---\n\nGrading note: only your changes under `{src_dir}/` are applied before the "
+                "hidden tests run. Changes to tests, test configuration or any other file are ignored.\n")
+
 def _toml_str(s: str) -> str:
     return json.dumps(s)  # JSON string literals are valid TOML basic strings
 
@@ -123,7 +128,8 @@ def write_task(spec: TaskSpec, profile: RepoProfile, out_root: Path, version: st
         base_image=profile.base_image, url=profile.url, commit=spec.base_commit,
         install=install))
 
-    (task_dir / "instruction.md").write_text(spec.instruction.rstrip() + "\n")
+    (task_dir / "instruction.md").write_text(
+        spec.instruction.rstrip() + "\n" + GRADING_NOTE.format(src_dir=profile.src_dir))
 
     (task_dir / "solution" / "solution.patch").write_text(spec.solution_patch)
     solve = task_dir / "solution" / "solve.sh"
@@ -137,6 +143,7 @@ def write_task(spec: TaskSpec, profile: RepoProfile, out_root: Path, version: st
     (tests / "task_meta.json").write_text(json.dumps({
         "base_commit": spec.base_commit,
         "test_dir": profile.test_dir,
+        "src_dir": profile.src_dir,
         "feature_test_path": f"{profile.test_dir}/{FEATURE_TEST_NAME}",
     }, indent=1))
     shutil.copy(RUNTIME / "grade.py", tests / "grade.py")

@@ -1,0 +1,23 @@
+{
+  "reward": 0.0,
+  "agent_patch": "empty",
+  "fail_to_pass_total": 12,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_alignment_is_independent_per_section",
+    "tests/test_task_feature.py::test_default_section_unchanged_without_groups",
+    "tests/test_task_feature.py::test_exact_grouped_output",
+    "tests/test_task_feature.py::test_group_command_puts_groups_before_commands",
+    "tests/test_task_feature.py::test_group_order_is_first_appearance_and_declaration_order",
+    "tests/test_task_feature.py::test_group_with_only_hidden_options_has_no_heading",
+    "tests/test_task_feature.py::test_grouped_option_not_in_default_section",
+    "tests/test_task_feature.py::test_help_group_does_not_affect_parsing",
+    "tests/test_task_feature.py::test_hidden_option_in_group_is_omitted",
+    "tests/test_task_feature.py::test_shared_label_has_single_heading",
+    "tests/test_task_feature.py::test_to_info_dict_help_group",
+    "tests/test_task_feature.py::test_wrapping_inside_group_is_unchanged"
+  ],
+  "pass_to_pass_total": 2409,
+  "pass_to_pass_broken": [],
+  "pass_to_pass_broken_count": 0
+}

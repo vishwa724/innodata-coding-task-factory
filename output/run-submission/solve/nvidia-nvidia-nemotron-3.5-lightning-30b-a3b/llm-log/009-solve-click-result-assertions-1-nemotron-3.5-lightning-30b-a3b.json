@@ -1,0 +1,9 @@
+{
+ "n": 9,
+ "purpose": "solve-click-result-assertions-1",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 115.4,
+ "error": null,
+ "prompt_chars": 36523,
+ "response_chars": 1737
+}

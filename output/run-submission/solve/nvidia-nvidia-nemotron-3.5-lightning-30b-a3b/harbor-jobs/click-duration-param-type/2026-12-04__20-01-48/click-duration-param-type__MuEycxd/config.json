@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/graded-tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__MuEycxd",
+    "trials_dir": "output/run-submission/solve/nvidia-nvidia-nemotron-3.5-lightning-30b-a3b/harbor-jobs/click-duration-param-type/2026-12-04__20-01-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "09654955-ef8c-4e9d-8253-662dab60719f"
+}

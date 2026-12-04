@@ -1,0 +1,38 @@
+[
+ {
+  "attempt": 1,
+  "stage": "edits",
+  "problems": [
+   "after applying the edits, src/click/core.py has a syntax error at line 1370: unexpected character after line continuation character\n    def _check_option_conflicts(\n        self, ctx: Context, params: cabc.Sequence[Parameter]\n    ) -> None:\n        \\\"\\\"\\\"Fail if two options declared as mutually exclusive through\n        ``conflicts_with`` were both given explicitly.\n"
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "without-patch",
+  "problems": [
+   "feature test already passes before the change (not a fail-to-pass test): tests/test_task_feature.py::test_normal_usage_without_conflicts_unaffected"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 3,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 16,
+  "mutants": [
+   5,
+   5
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions correspond directly to requirements stated in the instruction. Each test validates a specific required behaviour (normalization to tuple, conflict detection only for explicit values, error message format and context, declaration-order conflict resolution, unknown parameter validation, resilient parsing skip, and info dict introspection) without adding extra constraints."
+  }
+ }
+]

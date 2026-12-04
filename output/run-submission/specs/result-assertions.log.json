@@ -1,0 +1,18 @@
+[
+ {
+  "attempt": 1,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 19,
+  "mutants": [
+   2,
+   2
+  ],
+  "survivors": [],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions directly correspond to requirements stated in the instruction. Each helper's behavior, error message format, traceback handling, JSON parsing rules, and compatibility constraints are explicitly covered by the instruction text."
+  }
+ }
+]

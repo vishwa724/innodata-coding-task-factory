@@ -1,0 +1,19 @@
+{
+    "job_name": "2026-12-04__14-13-57",
+    "jobs_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-context-call-on-error/nop",
+    "quiet": true,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output/run-submission/reproduce.partial/tasks/click-context-call-on-error"
+        }
+    ]
+}

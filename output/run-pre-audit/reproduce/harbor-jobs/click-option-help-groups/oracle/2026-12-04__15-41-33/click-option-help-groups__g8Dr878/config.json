@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-pre-audit/reproduce/tasks/click-option-help-groups"
+    },
+    "trial_name": "click-option-help-groups__g8Dr878",
+    "trials_dir": "output/run-pre-audit/reproduce/harbor-jobs/click-option-help-groups/oracle/2026-12-04__15-41-33",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c8fd6b79-140d-4917-ad8c-381f87c44e7b"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-haiku-5-5/graded-tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__mYfAAmS",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-duration-param-type/2026-12-04__16-56-43",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f33349db-b18c-49d9-a927-1671ea642082"
+}

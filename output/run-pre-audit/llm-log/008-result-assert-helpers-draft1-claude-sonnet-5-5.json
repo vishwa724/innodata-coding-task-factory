@@ -1,0 +1,9 @@
+{
+ "n": 8,
+ "purpose": "result-assert-helpers-draft1",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 46.5,
+ "error": null,
+ "prompt_chars": 61555,
+ "response_chars": 12547
+}

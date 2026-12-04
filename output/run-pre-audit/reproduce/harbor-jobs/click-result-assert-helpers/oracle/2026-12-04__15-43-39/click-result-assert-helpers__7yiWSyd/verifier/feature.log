@@ -1,0 +1,24 @@
+...................                                                      [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_task_feature.py::test_assert_success_returns_self
+PASSED tests/test_task_feature.py::test_assert_success_accepts_systemexit_zero
+PASSED tests/test_task_feature.py::test_assert_success_rejects_other_exception_with_zero_exit
+PASSED tests/test_task_feature.py::test_assert_success_failure_message
+PASSED tests/test_task_feature.py::test_assert_success_message_without_exception_has_no_exception_line
+PASSED tests/test_task_feature.py::test_assert_failure_any_nonzero
+PASSED tests/test_task_feature.py::test_assert_failure_on_success_raises
+PASSED tests/test_task_feature.py::test_assert_failure_specific_exit_code
+PASSED tests/test_task_feature.py::test_assert_failure_specific_code_on_success
+PASSED tests/test_task_feature.py::test_assert_failure_negative_exit_code_allowed
+PASSED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2]
+PASSED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2.0]
+PASSED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[True]
+PASSED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad3]
+PASSED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad4]
+PASSED tests/test_task_feature.py::test_assert_failure_zero_raises_value_error
+PASSED tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_success
+PASSED tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_failure
+PASSED tests/test_task_feature.py::test_assertions_do_not_modify_result_and_are_repeatable
+19 passed in 0.03s
+

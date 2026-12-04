@@ -1,0 +1,27 @@
+{
+  "reward": 0.0,
+  "agent_patch": "nothing under src/click",
+  "agent_patch_ignored_paths": [
+    "conftest.py"
+  ],
+  "inconsistent_results": [],
+  "fail_to_pass_total": 14,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failed": [
+    "tests/test_task_feature.py::test_all_options_grouped_keeps_options_with_help_only",
+    "tests/test_task_feature.py::test_basic_group_exact_output_and_plain_unchanged",
+    "tests/test_task_feature.py::test_extras_formatting_inside_group",
+    "tests/test_task_feature.py::test_group_help_places_grouped_sections_before_commands",
+    "tests/test_task_feature.py::test_grouped_option_still_parses_normally",
+    "tests/test_task_feature.py::test_heading_respects_terminal_width",
+    "tests/test_task_feature.py::test_heading_written_as_given_with_colon[ALL CAPS]",
+    "tests/test_task_feature.py::test_heading_written_as_given_with_colon[Net:]",
+    "tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network & Auth]",
+    "tests/test_task_feature.py::test_heading_written_as_given_with_colon[Network]",
+    "tests/test_task_feature.py::test_heading_written_as_given_with_colon[lower case heading]",
+    "tests/test_task_feature.py::test_headings_in_order_of_first_use_and_declaration_order",
+    "tests/test_task_feature.py::test_hidden_options_and_fully_hidden_group",
+    "tests/test_task_feature.py::test_info_dict_reports_help_group_when_set"
+  ],
+  "pass_to_pass_total": 2433
+}

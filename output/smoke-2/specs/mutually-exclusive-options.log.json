@@ -1,0 +1,30 @@
+[
+ {
+  "attempt": 1,
+  "stage": "edits",
+  "problems": [
+   "no search/replace blocks found in <edits>"
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ },
+ {
+  "attempt": 3,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ },
+ {
+  "attempt": 4,
+  "stage": "format",
+  "problems": [
+   "response is missing one of <instruction>, <edits>, <tests>"
+  ]
+ }
+]

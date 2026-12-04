@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-sonnet-5-5/graded-tasks/click-option-conflicts-with"
+    },
+    "trial_name": "click-option-conflicts-with__zXsQT46",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-option-conflicts-with/2026-12-04__19-46-43",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a88af1c0-8bef-4035-8862-11e81086677e"
+}

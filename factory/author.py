@@ -7,6 +7,7 @@ Loop:  draft -> apply edits -> validate (local) -> spec/test consistency review
 from __future__ import annotations
 
 import json
+import posixpath
 import re
 from dataclasses import asdict
 from pathlib import Path
@@ -120,7 +121,10 @@ REVIEW_PROMPT = """\
 You review a coding task before it is published. The agent will only see the instruction.
 Check whether the hidden tests are fair: every assertion must follow from the instruction
 (exact names, messages, values and types must be stated there), and the instruction must not
-promise behaviour that no test checks in an important way.
+promise behaviour that no test checks in an important way. The agent also has the repository:
+an assertion about behaviour the repository already has, which the instruction says stays
+unchanged, is fair. Judge each assertion against the instruction text, quoting it if unsure.
+List only the assertions that are not fair. If that list is not empty, "fair" must be false.
 
 <instruction>
 {instruction}
@@ -135,6 +139,23 @@ Reply with JSON only:
   "unspecified_assertions": ["test name: what it asserts that the instruction does not state"],
   "notes": "one or two sentences"}}
 """
+
+# Mutation gate: share of non-equivalent mutants the feature tests must kill.
+MIN_KILL_RATIO = 0.8
+
+
+def _listed(review: dict) -> list[str]:
+    """The reviewer's unfair assertions and notes, as repair feedback (any JSON shape)."""
+    listed = review.get("unspecified_assertions")
+    items = [str(a) for a in listed] if isinstance(listed, list) else []
+    return items + ([f"Reviewer notes: {review['notes']}"] if review.get("notes") else [])
+
+
+def review_passes(review: dict) -> bool:
+    """Fairness gate, fail closed: the reviewer must say fair *and* list nothing unfair."""
+    listed = review.get("unspecified_assertions")
+    return review.get("fair") is True and isinstance(listed, list) and not listed
+
 
 BLOCK_RE = re.compile(
     r"^<{5,}[ \t]*SEARCH[ \t]*(?P<path>\S*)[ \t]*\n(?P<search>.*?)\n?^={5,}[ \t]*\n"
@@ -181,9 +202,12 @@ def apply_edits(wt: Path, edits: str, src_dir: str) -> list[str]:
         if not rel:
             problems.append("a SEARCH block has no file path")
             continue
-        if not (rel.startswith(src_dir + "/") or rel in ("CHANGES.rst", "CHANGES.md")):
+        norm = posixpath.normpath(rel)
+        if ".." in Path(rel).parts or rel.startswith("/") or \
+                not (norm.startswith(src_dir + "/") or norm in ("CHANGES.rst", "CHANGES.md")):
             problems.append(f"edit to {rel} is outside {src_dir}/ and not allowed")
             continue
+        rel = norm
         path = wt / rel
         if not path.exists():
             if search.strip():
@@ -225,7 +249,8 @@ def _idea_text(idea: FeatureIdea) -> str:
 
 class Author:
     def __init__(self, ws: Workspace, llm: LLM, reviewer: LLM, commit: str,
-                 base_ids: list[str], max_attempts: int = 4, min_kill_ratio: float = 0.8):
+                 base_ids: list[str], max_attempts: int = 4,
+                 min_kill_ratio: float = MIN_KILL_RATIO):
         self.ws, self.llm, self.reviewer = ws, llm, reviewer
         self.commit, self.base_ids = commit, base_ids
         self.max_attempts, self.min_kill_ratio = max_attempts, min_kill_ratio
@@ -289,8 +314,18 @@ class Author:
                 log.append(entry)
                 prompt = self._repair(idea, spec, patch, [rep.feedback()], files)
                 continue
-            kill = rep.mutants_killed / rep.mutants_total if rep.mutants_total else 1.0
-            if kill < self.min_kill_ratio and attempt < self.max_attempts:
+            # Both quality gates are hard: a draft that fails either is repaired while
+            # attempts remain and rejected after the last one, never accepted as-is.
+            if not rep.mutants_total:
+                entry["stage"] = "mutation"
+                log.append(entry)
+                prompt = self._repair(idea, spec, patch, [
+                    "Mutation testing found no hunk of the solution that can be removed on its "
+                    "own and changes behaviour, so the tests cannot be checked against a broken "
+                    "solution. Split the change into independent hunks of real behaviour."], files)
+                continue
+            kill = rep.mutants_killed / rep.mutants_total
+            if kill < self.min_kill_ratio:
                 entry["stage"] = "mutation"
                 log.append(entry)
                 prompt = self._repair(idea, spec, patch, [
@@ -301,13 +336,13 @@ class Author:
 
             review = self._review(spec)
             entry["review"] = review
-            if not review.get("fair", False) and attempt < self.max_attempts:
+            if not review_passes(review):
                 entry["stage"] = "review"
                 log.append(entry)
                 prompt = self._repair(idea, spec, patch, [
                     "An independent reviewer found test assertions the instruction does not "
                     "specify. Either state these behaviours precisely in the instruction or "
-                    "remove the assertions:"] + review.get("unspecified_assertions", []), files)
+                    "remove the assertions:"] + _listed(review), files)
                 continue
 
             log.append(entry)
@@ -320,6 +355,7 @@ class Author:
                 "mutants_total": rep.mutants_total,
                 "mutants_killed": rep.mutants_killed,
                 "mutants_equivalent": rep.mutants_equivalent,
+                "mutants_unapplied": rep.mutants_unapplied,
                 "mutant_survivors": rep.mutant_survivors,
                 "review": review,
             }
@@ -334,14 +370,20 @@ class Author:
                                     files=files)
 
     def _review(self, spec: TaskSpec) -> dict:
-        try:
-            raw = self.reviewer(REVIEW_PROMPT.format(instruction=spec.instruction,
-                                                     tests=spec.feature_tests),
-                                purpose=f"{spec.idea.slug}-review")
-            out = extract_json(raw)
-            return out if isinstance(out, dict) else {"fair": False, "notes": "bad review"}
-        except (LLMError, ValueError) as e:
-            return {"fair": True, "notes": f"review unavailable: {e}"}
+        """Fail closed: an unreadable or unavailable review counts as not fair."""
+        last = "no review"
+        for _ in range(2):
+            try:
+                raw = self.reviewer(REVIEW_PROMPT.format(instruction=spec.instruction,
+                                                         tests=spec.feature_tests),
+                                    purpose=f"{spec.idea.slug}-review")
+                out = extract_json(raw)
+                if isinstance(out, dict) and isinstance(out.get("fair"), bool):
+                    return out
+                last = "review reply was not the requested JSON"
+            except (LLMError, ValueError) as e:
+                last = f"review unavailable: {e}"
+        return {"fair": False, "unspecified_assertions": [], "notes": last}
 
 
 def _strip_fence(code: str) -> str:

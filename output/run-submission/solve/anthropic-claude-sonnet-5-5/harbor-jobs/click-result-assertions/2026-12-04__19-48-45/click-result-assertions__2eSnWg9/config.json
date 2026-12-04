@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/solve/anthropic-claude-sonnet-5-5/graded-tasks/click-result-assertions"
+    },
+    "trial_name": "click-result-assertions__2eSnWg9",
+    "trials_dir": "output/run-submission/solve/anthropic-claude-sonnet-5-5/harbor-jobs/click-result-assertions/2026-12-04__19-48-45",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c110c360-6406-4802-bea8-d13bc3849422"
+}

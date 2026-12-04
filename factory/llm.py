@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import threading
 import time
@@ -63,13 +64,28 @@ class LLM:
     # --- backends ----------------------------------------------------------------
 
     def _opencode(self, prompt: str) -> str:
-        proc = subprocess.run(
+        # Own process group: `opencode run` starts helper processes that keep the output pipes
+        # open, so killing only the parent (what subprocess.run does on timeout) leaves the call
+        # hanging. One such call ran for two hours past its timeout before this change.
+        proc = subprocess.Popen(
             ["opencode", "run", "--agent", "factory-writer", "-m", self.model,
              "--format", "json", prompt],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=self.timeout,
-            stdin=subprocess.DEVNULL)
+            cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            stdin=subprocess.DEVNULL, start_new_session=True)
+        try:
+            stdout, stderr = proc.communicate(timeout=self.timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            try:
+                proc.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                pass
+            raise
         parts = []
-        for line in proc.stdout.splitlines():
+        for line in stdout.splitlines():
             try:
                 ev = json.loads(line)
             except json.JSONDecodeError:
@@ -79,7 +95,7 @@ class LLM:
             if ev.get("type") == "error":
                 raise LLMError(str(ev)[:500])
         if proc.returncode != 0 and not parts:
-            raise LLMError(proc.stderr[-800:])
+            raise LLMError(stderr[-800:])
         return "".join(parts)
 
     def _anthropic(self, prompt: str) -> str:

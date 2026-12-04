@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "purpose": "option-conflicts-with-review",
+ "model": "opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+ "seconds": 41.4,
+ "error": null,
+ "prompt_chars": 11673,
+ "response_chars": 457
+}

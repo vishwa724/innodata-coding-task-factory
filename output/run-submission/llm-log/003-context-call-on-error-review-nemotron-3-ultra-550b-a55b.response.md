@@ -1,0 +1,1 @@
+{"fair": true, "unspecified_assertions": [], "notes": "All test assertions directly correspond to requirements stated in the instruction. Every behavior tested (registration, ordering, success/error classification, exception propagation, nesting semantics, subcommand propagation, and close() behavior) is explicitly specified in the instruction text."}

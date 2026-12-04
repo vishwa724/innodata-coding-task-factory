@@ -1,0 +1,254 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+_______________________ test_assert_success_returns_self _______________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded366f0>
+
+    def test_assert_success_returns_self(runner):
+        result = runner.invoke(ok_cli)
+>       assert result.assert_success() is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:38: AttributeError
+_________________ test_assert_success_accepts_systemexit_zero __________________
+
+    def test_assert_success_accepts_systemexit_zero():
+        result = Result(CliRunner(), b"", b"", b"", None, 0, SystemExit(0))
+>       assert result.assert_success() is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:44: AttributeError
+__________ test_assert_success_rejects_other_exception_with_zero_exit __________
+
+    def test_assert_success_rejects_other_exception_with_zero_exit():
+        exc = RuntimeError("weird")
+        result = Result(CliRunner(), b"", b"", b"out", None, 0, exc)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_success()
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:51: AttributeError
+_____________________ test_assert_success_failure_message ______________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded57440>
+
+    def test_assert_success_failure_message(runner):
+        result = runner.invoke(exit3_cli)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_success()
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:63: AttributeError
+_____ test_assert_success_message_without_exception_has_no_exception_line ______
+
+    def test_assert_success_message_without_exception_has_no_exception_line():
+        result = Result(CliRunner(), b"hi\n", b"", b"hi\n", None, 4, None)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_success()
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:76: AttributeError
+_______________________ test_assert_failure_any_nonzero ________________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded36f60>
+
+    def test_assert_failure_any_nonzero(runner):
+        result = runner.invoke(exit3_cli)
+>       assert result.assert_failure() is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:86: AttributeError
+____________________ test_assert_failure_on_success_raises _____________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded35550>
+
+    def test_assert_failure_on_success_raises(runner):
+        result = runner.invoke(ok_cli)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_failure()
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:94: AttributeError
+____________________ test_assert_failure_specific_exit_code ____________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded56300>
+
+    def test_assert_failure_specific_exit_code(runner):
+        result = runner.invoke(usage_cli)
+        assert result.exit_code == 2
+>       assert result.assert_failure(exit_code=2) is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:106: AttributeError
+_________________ test_assert_failure_specific_code_on_success _________________
+
+runner = <click.testing.CliRunner object at 0xfa5cded56f00>
+
+    def test_assert_failure_specific_code_on_success(runner):
+        result = runner.invoke(ok_cli)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_failure(exit_code=1)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:119: AttributeError
+________________ test_assert_failure_negative_exit_code_allowed ________________
+
+    def test_assert_failure_negative_exit_code_allowed():
+        result = Result(CliRunner(), b"", b"", b"", None, -1, None)
+>       assert result.assert_failure(exit_code=-1) is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:125: AttributeError
+_____________ test_assert_failure_non_integer_raises_type_error[2] _____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2c2f0>, bad = '2'
+
+    @pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+    def test_assert_failure_non_integer_raises_type_error(runner, bad):
+        result = runner.invoke(usage_cli)
+        with pytest.raises(TypeError):
+>           result.assert_failure(exit_code=bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:132: AttributeError
+____________ test_assert_failure_non_integer_raises_type_error[2.0] ____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2f140>, bad = 2.0
+
+    @pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+    def test_assert_failure_non_integer_raises_type_error(runner, bad):
+        result = runner.invoke(usage_cli)
+        with pytest.raises(TypeError):
+>           result.assert_failure(exit_code=bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:132: AttributeError
+___________ test_assert_failure_non_integer_raises_type_error[True] ____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2f9b0>, bad = True
+
+    @pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+    def test_assert_failure_non_integer_raises_type_error(runner, bad):
+        result = runner.invoke(usage_cli)
+        with pytest.raises(TypeError):
+>           result.assert_failure(exit_code=bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:132: AttributeError
+___________ test_assert_failure_non_integer_raises_type_error[bad3] ____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2d850>, bad = [2]
+
+    @pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+    def test_assert_failure_non_integer_raises_type_error(runner, bad):
+        result = runner.invoke(usage_cli)
+        with pytest.raises(TypeError):
+>           result.assert_failure(exit_code=bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:132: AttributeError
+___________ test_assert_failure_non_integer_raises_type_error[bad4] ____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2dfa0>
+bad = <object object at 0xfa5ce08657b0>
+
+    @pytest.mark.parametrize("bad", ["2", 2.0, True, [2], object()])
+    def test_assert_failure_non_integer_raises_type_error(runner, bad):
+        result = runner.invoke(usage_cli)
+        with pytest.raises(TypeError):
+>           result.assert_failure(exit_code=bad)
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:132: AttributeError
+_________________ test_assert_failure_zero_raises_value_error __________________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2ef90>
+
+    def test_assert_failure_zero_raises_value_error(runner):
+        # Raised even when the result is a success or a failure.
+        for cli in (ok_cli, usage_cli):
+            result = runner.invoke(cli)
+            with pytest.raises(ValueError):
+>               result.assert_failure(exit_code=0)
+                ^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:140: AttributeError
+_____________ test_uncaught_exception_is_chained_in_assert_success _____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2f7a0>
+
+    def test_uncaught_exception_is_chained_in_assert_success(runner):
+        result = runner.invoke(crash_cli)
+        assert result.exit_code == 1
+        assert isinstance(result.exception, ValueError)
+        with pytest.raises(AssertionError) as ei:
+>           result.assert_success()
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:148: AttributeError
+_____________ test_uncaught_exception_is_chained_in_assert_failure _____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2ec30>
+
+    def test_uncaught_exception_is_chained_in_assert_failure(runner):
+        result = runner.invoke(crash_cli)
+>       assert result.assert_failure() is result
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'assert_failure'
+
+tests/test_task_feature.py:158: AttributeError
+___________ test_assertions_do_not_modify_result_and_are_repeatable ____________
+
+runner = <click.testing.CliRunner object at 0xfa5cdee2fc50>
+
+    def test_assertions_do_not_modify_result_and_are_repeatable(runner):
+        result = runner.invoke(exit3_cli)
+        before = dict(vars(result))
+    
+        messages = []
+        for _ in range(3):
+            with pytest.raises(AssertionError) as ei:
+>               result.assert_success()
+                ^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Result' object has no attribute 'assert_success'
+
+tests/test_task_feature.py:177: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_task_feature.py::test_assert_success_returns_self - Attribu...
+FAILED tests/test_task_feature.py::test_assert_success_accepts_systemexit_zero
+FAILED tests/test_task_feature.py::test_assert_success_rejects_other_exception_with_zero_exit
+FAILED tests/test_task_feature.py::test_assert_success_failure_message - Attr...
+FAILED tests/test_task_feature.py::test_assert_success_message_without_exception_has_no_exception_line
+FAILED tests/test_task_feature.py::test_assert_failure_any_nonzero - Attribut...
+FAILED tests/test_task_feature.py::test_assert_failure_on_success_raises - At...
+FAILED tests/test_task_feature.py::test_assert_failure_specific_exit_code - A...
+FAILED tests/test_task_feature.py::test_assert_failure_specific_code_on_success
+FAILED tests/test_task_feature.py::test_assert_failure_negative_exit_code_allowed
+FAILED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2]
+FAILED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[2.0]
+FAILED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[True]
+FAILED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad3]
+FAILED tests/test_task_feature.py::test_assert_failure_non_integer_raises_type_error[bad4]
+FAILED tests/test_task_feature.py::test_assert_failure_zero_raises_value_error
+FAILED tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_success
+FAILED tests/test_task_feature.py::test_uncaught_exception_is_chained_in_assert_failure
+FAILED tests/test_task_feature.py::test_assertions_do_not_modify_result_and_are_repeatable
+19 failed in 0.10s
+

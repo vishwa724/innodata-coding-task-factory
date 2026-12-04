@@ -1,0 +1,46 @@
+[
+ {
+  "attempt": 1,
+  "stage": "with-patch",
+  "problems": [
+   "feature test does not pass with the solution: tests/test_task_feature.py::test_failing_success_callback_propagates_and_cleans_up (failed)"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 2,
+  "stage": "without-patch",
+  "problems": [
+   "feature test already passes before the change (not a fail-to-pass test): tests/test_task_feature.py::test_group_subcommand_failure_skips_all_callbacks"
+  ],
+  "fail_to_pass": 0,
+  "mutants": [
+   0,
+   0
+  ],
+  "survivors": []
+ },
+ {
+  "attempt": 3,
+  "stage": "passed",
+  "problems": [],
+  "fail_to_pass": 23,
+  "mutants": [
+   4,
+   5
+  ],
+  "survivors": [
+   "src/click/core.py hunk 5"
+  ],
+  "review": {
+   "fair": true,
+   "unspecified_assertions": [],
+   "notes": "All test assertions directly correspond to requirements explicitly stated in the instruction. Each test covers a specific behavior described in the required behaviour section, including registration, execution timing, exception handling, ordering, nesting, CliRunner integration, and group/subcommand interactions."
+  }
+ }
+]

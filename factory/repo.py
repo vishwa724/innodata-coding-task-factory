@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from dataclasses import dataclass
@@ -52,9 +53,15 @@ class Workspace:
         sh(["git", "clean", "-fdxq"], cwd=self.clone)
         commit = sh(["git", "rev-parse", "HEAD"], cwd=self.clone).stdout.strip()
         if not self.venv_python.exists():
-            sh(["uv", "venv", "--quiet", "--python", "3.12", str(self.root / "venv")])
-            sh(["uv", "pip", "install", "--quiet", "--python", str(self.venv_python),
-                "-e", str(self.clone), "pytest==9.2.0"])
+            venv = self.root / "venv"
+            if shutil.which("uv"):
+                sh(["uv", "venv", "--quiet", "--python", "3.12", str(venv)])
+                sh(["uv", "pip", "install", "--quiet", "--python", str(self.venv_python),
+                    "-e", str(self.clone), "pytest==9.2.0"])
+            else:  # e.g. the Docker runner image, which has Python 3.12 and pip
+                sh([shutil.which("python3.12") or sys.executable, "-m", "venv", str(venv)])
+                sh([str(self.venv_python), "-m", "pip", "install", "--quiet",
+                    "-e", str(self.clone), "pytest==9.2.0"])
         return commit
 
     def upstream_head(self) -> str:

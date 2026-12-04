@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/tamper-task/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__m69PWvb",
+    "trials_dir": "output/run-submission/reproduce.partial/harbor-jobs/click-duration-param-type/tamper/2026-12-04__14-18-38",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1a652508-ac07-4f29-9cef-7d3b9b2c1781"
+}

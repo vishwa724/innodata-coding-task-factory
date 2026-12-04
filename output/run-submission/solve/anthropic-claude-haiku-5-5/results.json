@@ -1,0 +1,112 @@
+[
+ {
+  "task": "click-context-call-on-error",
+  "model": "opencode:anthropic/claude-haiku-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 2,
+  "problems": [],
+  "history": [
+   [
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path"
+   ],
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-context-call-on-error/2026-12-04__16-55-38",
+  "fail_to_pass": "16/16",
+  "regressions": 0
+ },
+ {
+  "task": "click-duration-param-type",
+  "model": "opencode:anthropic/claude-haiku-5-5",
+  "context_files": [
+   "src/click/__init__.py",
+   "src/click/types.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-duration-param-type/2026-12-04__16-56-43",
+  "fail_to_pass": "45/45",
+  "regressions": 0
+ },
+ {
+  "task": "click-option-conflicts-with",
+  "model": "opencode:anthropic/claude-haiku-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 2,
+  "problems": [],
+  "history": [
+   [
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path",
+    "a SEARCH block has no file path"
+   ],
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-option-conflicts-with/2026-12-04__16-57-54",
+  "fail_to_pass": "16/16",
+  "regressions": 0
+ },
+ {
+  "task": "click-option-help-groups",
+  "model": "opencode:anthropic/claude-haiku-5-5",
+  "context_files": [
+   "src/click/core.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-option-help-groups/2026-12-04__16-58-48",
+  "fail_to_pass": "14/14",
+  "regressions": 0
+ },
+ {
+  "task": "click-result-assertions",
+  "model": "opencode:anthropic/claude-haiku-5-5",
+  "context_files": [
+   "src/click/testing.py",
+   "src/click/__init__.py"
+  ],
+  "reward": 1.0,
+  "status": "graded",
+  "patch_applied": true,
+  "attempts": 1,
+  "problems": [],
+  "history": [
+   []
+  ],
+  "harbor_job": "output/run-submission/solve/anthropic-claude-haiku-5-5/harbor-jobs/click-result-assertions/2026-12-04__16-59-36",
+  "fail_to_pass": "19/19",
+  "regressions": 0
+ }
+]

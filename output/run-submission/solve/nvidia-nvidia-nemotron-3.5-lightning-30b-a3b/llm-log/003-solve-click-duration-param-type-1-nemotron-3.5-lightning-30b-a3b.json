@@ -1,0 +1,9 @@
+{
+ "n": 3,
+ "purpose": "solve-click-duration-param-type-1",
+ "model": "opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+ "seconds": 195.3,
+ "error": null,
+ "prompt_chars": 57519,
+ "response_chars": 10354
+}

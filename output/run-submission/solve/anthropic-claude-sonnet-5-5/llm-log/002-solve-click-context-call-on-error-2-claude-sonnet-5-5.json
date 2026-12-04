@@ -1,0 +1,9 @@
+{
+ "n": 2,
+ "purpose": "solve-click-context-call-on-error-2",
+ "model": "opencode:anthropic/claude-sonnet-5-5",
+ "seconds": 20.2,
+ "error": null,
+ "prompt_chars": 163865,
+ "response_chars": 4394
+}
