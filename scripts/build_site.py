@@ -284,7 +284,6 @@ footer {{ margin:40px 0 0; padding:22px 0 40px; border-top:1px solid var(--line)
   <div class="buttons">
     <a class="btn" href="{GH}">Source on GitHub</a>
     <a class="btn alt" href="#live">Live check on GitHub's servers</a>
-    <a class="btn alt" href="https://codespaces.new/{REPO}?quickstart=1">Open in GitHub Codespaces</a>
     <a class="btn alt" href="{GH}/blob/main/submission/deck/Innodata_Coding_Task_Factory.pdf">Deck (PDF)</a>
     <a href="{GH}/actions/workflows/verify.yml"><img alt="verify workflow status" src="{GH}/actions/workflows/verify.yml/badge.svg"></a>
   </div>
@@ -326,8 +325,6 @@ footer {{ margin:40px 0 0; padding:22px 0 40px; border-top:1px solid var(--line)
   <section id="variation"><h2>Variation across tasks</h2><div class="md">{variation}</div></section>
 
   <section id="run"><h2>Run it yourself</h2>
-  <p><b>In the browser:</b> <a href="https://codespaces.new/{REPO}?quickstart=1">open the repository in GitHub
-  Codespaces</a> (Docker and Harbor are set up), then run <code>scripts/verify_tasks.sh</code>.</p>
   <p><b>With only Docker on your machine:</b></p>
 <pre class="term">git clone {GH}.git && cd innodata-coding-task-factory
 scripts/in_docker.sh scripts/verify_tasks.sh output/run-submission/tasks          # Harbor nop / oracle, all {n} tasks
