@@ -22,3 +22,5 @@ submission/video/frames.txt
 work-docker/
 submission/deck/test-*.png
 submission/deck/*.png
+submission/video/voice/
+submission/video/walkthrough_voiced*.mp4

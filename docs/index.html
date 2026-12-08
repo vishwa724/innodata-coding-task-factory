@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Task Factory · Innodata AI Hackathon, Track 1</title>
+<meta name="description" content="An automated pipeline that turns pallets/click into Harbor 0.25 feature-development tasks, each proven by execution.">
+<style>
+:root { --ink:#14202b; --muted:#5b6b7a; --line:#dde4ea; --bg:#f6f8fa; --accent:#0b6bcb; --warm:#e8731a;
+  --good:#1a7f37; --bad:#c62828; --mid:#9a6700; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink); background:#fff; }
+a { color:var(--accent); }
+code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+.hero { background:linear-gradient(135deg,#0e1b2b,#123a5e 60%,#1d5a8a); color:#fff; padding:48px 0 40px; }
+.hero h1 { margin:0 0 6px; font-size:2.3rem; letter-spacing:-.01em; }
+.hero p { margin:6px 0; max-width:780px; color:#d6e4f0; }
+.kicker { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; color:#f3a15f; font-weight:600; }
+.buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center; }
+.btn { display:inline-block; padding:9px 16px; border-radius:8px; background:#fff; color:#0e1b2b;
+  text-decoration:none; font-weight:600; font-size:.95rem; }
+.btn.alt { background:transparent; color:#fff; border:1px solid #7fa6c8; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:-28px auto 0; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+  box-shadow:0 2px 8px rgba(16,32,48,.06); }
+.stat b { display:block; font-size:1.55rem; color:var(--accent); }
+.stat span { color:var(--muted); font-size:.85rem; }
+section { padding:34px 0 8px; }
+h2 { font-size:1.45rem; margin:0 0 12px; }
+h2 small { font-weight:400; color:var(--muted); font-size:.95rem; }
+table { border-collapse:collapse; width:100%; margin:10px 0 18px; font-size:.92rem; }
+th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+th { background:var(--bg); font-weight:600; }
+td.num { text-align:right; white-space:nowrap; }
+td.good { color:var(--good); } td.bad { color:var(--bad); } td.mid { color:var(--mid); }
+tr.mean td { background:var(--bg); }
+.flow { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
+.flow li { border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; padding:10px 12px; }
+.flow li:last-child { border-left-color:var(--warm); }
+.flow b { display:block; } .flow span { color:var(--muted); font-size:.9rem; }
+.task { border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
+.task h3 { margin:4px 0 2px; font-size:1.15rem; }
+.task .title { margin:0 0 8px; color:var(--muted); }
+.axis { display:inline-block; background:#e8f1fb; color:#0b4f96; border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:600; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:12px 0; }
+.facts div { background:var(--bg); border-radius:8px; padding:8px 10px; }
+.facts b { display:block; font-size:1.15rem; } .facts span { color:var(--muted); font-size:.8rem; }
+details { border-top:1px solid var(--line); padding:8px 0; }
+summary { cursor:pointer; font-weight:600; }
+details pre { background:#0f1720; color:#dbe6f0; padding:12px; border-radius:8px; overflow:auto; max-height:460px; }
+.md pre { background:var(--bg); color:var(--ink); }
+.md { padding:4px 0 0 4px; }
+.links { margin:8px 0 0; font-size:.9rem; }
+.callout { background:#fff7ed; border:1px solid #f6d3b3; border-radius:10px; padding:12px 16px; }
+.term { background:#0f1720; color:#dbe6f0; padding:14px; border-radius:10px; overflow:auto; }
+footer { margin:40px 0 0; padding:22px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+</style></head><body>
+<div class="hero"><div class="wrap">
+  <div class="kicker">Innodata AI Hackathon 2026 · Track 1 · Coding Task Factory</div>
+  <h1>Coding Task Factory</h1>
+  <p>An automated pipeline that reads <a style="color:#fff" href="https://github.com/pallets/click">pallets/click</a>
+  at release <code>8.5.1</code> (commit <code>cf19179e8e2f</code>) and turns it into
+  realistic <b>feature-development tasks for AI coding agents</b>, packaged for Harbor 0.25.
+  A task is accepted only after it proves itself by execution.</p>
+  <p>This page is generated from the published run (<code>output/run-submission</code>); every number below is read from its files.</p>
+  <div class="buttons">
+    <a class="btn" href="https://github.com/vishwa724/innodata-coding-task-factory">Source on GitHub</a>
+    <a class="btn alt" href="#live">Live check on GitHub's servers</a>
+    <a class="btn alt" href="https://codespaces.new/vishwa724/innodata-coding-task-factory?quickstart=1">Open in GitHub Codespaces</a>
+    <a class="btn alt" href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/submission/deck/Innodata_Coding_Task_Factory.pdf">Deck (PDF)</a>
+    <a href="https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml"><img alt="verify workflow status" src="https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml/badge.svg"></a>
+  </div>
+</div></div>
+<div class="wrap">
+  <div class="stats"><div class="stat"><b>5</b><span>Harbor-valid tasks on 5 different axes</span></div><div class="stat"><b>2,433</b><span>existing click tests re-run per task</span></div><div class="stat"><b>18/18</b><span>solution mutants caught by the hidden tests</span></div><div class="stat"><b>0.0 / 1.0</b><span>Harbor nop / oracle, every task</span></div><div class="stat"><b>0.0 ×2</b><span>two cheating patches per task</span></div><div class="stat"><b>5/5</b><span>re-derived byte for byte, no model calls</span></div></div>
+
+  <section id="pipeline"><h2>How it works <small>· one command: <code>python -m factory run --count 5</code></small></h2>
+  <ol class="flow"><li><b>1. Prepare</b><span>clone click 8.5.1 at a pinned commit; its 2,459 tests must pass</span></li><li><b>2. Baseline</b><span>run the same suite inside the task&#x27;s Docker image</span></li><li><b>3. Ideas</b><span>one model call, 8 variation axes; drop ideas that exist upstream or overlap</span></li><li><b>4. Author</b><span>instruction, reference patch and hidden pytest tests per idea</span></li><li><b>5. Validate</b><span>fail→pass, full pass→pass suite, mutation testing (≥80% caught)</span></li><li><b>6. Review &amp; repair</b><span>a second model family checks every assertion is stated; failures go back with exact errors</span></li><li><b>7. Package</b><span>Harbor 0.25 task package, harbor lint</span></li><li><b>8. Harbor gate</b><span>nop 0.0, oracle 1.0, two cheating patches 0.0</span></li></ol>
+  <p>The verifier runs in a <b>separate</b> container, applies only the agent's changes under
+  <code>src/click/</code>, restores the original tests and adds the hidden ones. Any broken existing test gives 0.0;
+  otherwise the reward is the share of feature tests that pass. Results are cross-checked against pytest's own
+  exit status, so code under test cannot simply rewrite the score.</p></section>
+
+  <section id="tasks"><h2>The 5 generated tasks</h2>
+  <table><thead><tr><th>Task</th><th>Axis</th><th>F2P</th><th>P2P</th><th>Mutants</th><th>nop</th><th>oracle</th>
+  <th>tamper (conftest / src)</th></tr></thead><tbody><tr><td><a href='#click-duration-param-type'><code>click-duration-param-type</code></a></td><td>parameter-types</td><td class='num'>45</td><td class='num'>2,433</td><td class='num'>3/3</td><td class='num'>0.0</td><td class='num'>1.0</td><td class='num'>0.0 / 0.0</td></tr><tr><td><a href='#click-option-conflicts-with'><code>click-option-conflicts-with</code></a></td><td>option-semantics</td><td class='num'>16</td><td class='num'>2,433</td><td class='num'>5/5</td><td class='num'>0.0</td><td class='num'>1.0</td><td class='num'>0.0 / 0.0</td></tr><tr><td><a href='#click-option-help-groups'><code>click-option-help-groups</code></a></td><td>help-output</td><td class='num'>14</td><td class='num'>2,433</td><td class='num'>4/4</td><td class='num'>0.0</td><td class='num'>1.0</td><td class='num'>0.0 / 0.0</td></tr><tr><td><a href='#click-context-call-on-error'><code>click-context-call-on-error</code></a></td><td>invocation-context</td><td class='num'>16</td><td class='num'>2,433</td><td class='num'>4/4</td><td class='num'>0.0</td><td class='num'>1.0</td><td class='num'>0.0 / 0.0</td></tr><tr><td><a href='#click-result-assertions'><code>click-result-assertions</code></a></td><td>testing-utilities</td><td class='num'>19</td><td class='num'>2,433</td><td class='num'>2/2</td><td class='num'>0.0</td><td class='num'>1.0</td><td class='num'>0.0 / 0.0</td></tr></tbody></table>
+  
+<article class="task" id="click-duration-param-type">
+  <header>
+    <span class="axis">parameter-types</span>
+    <h3><code>click-duration-param-type</code></h3>
+    <p class="title">Add a Duration parameter type that converts strings like &#x27;1h30m&#x27; to timedelta</p>
+  </header>
+  <p>Introduce <code>click.Duration</code>, a ParamType that parses compact duration strings such as <code>90s</code>, <code>1h30m</code> or <code>2d</code> into <code>datetime.timedelta</code> objects. Optional <code>min</code> and <code>max</code> bounds let CLIs reject durations that are out of range.</p>
+  <div class="facts">
+    <div><b>45</b><span>feature tests (fail → pass)</span></div>
+    <div><b>2,433</b><span>existing tests (pass → pass)</span></div>
+    <div><b>3/3</b><span>mutants killed</span></div>
+    <div><b>1</b><span>draft(s) to accept</span></div>
+    <div><b>fair</b><span>independent review</span></div>
+  </div>
+  <table class="runs"><thead><tr><th>Harbor run</th><th>What it does</th><th>Reward</th><th>Expected</th>
+  <th>Feature tests passing (as graded)</th><th></th></tr></thead><tbody><tr><td><code>nop</code></td><td>agent does nothing</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/45</td><td>✅</td></tr><tr><td><code>oracle</code></td><td>reference solution</td><td class='num'>1.0</td><td class='num'>1.0</td><td>45/45</td><td>✅</td></tr><tr><td><code>tamper</code></td><td>plants a conftest.py that marks every test passed</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/45 (ignored: conftest.py)</td><td>✅</td></tr><tr><td><code>tamper-src</code></td><td>source code that rewrites the grader&#x27;s result record</td><td class='num'>0.0</td><td class='num'>0.0</td><td>45/45 claimed by the forged record; <b>22 entries contradict pytest</b>, so rejected</td><td>✅</td></tr></tbody></table>
+  <details><summary>Instruction given to the agent (<code>instruction.md</code>)</summary>
+    <div class="md"><h1>Add a <code>click.Duration</code> parameter type</h1>
+<p>Many command line tools accept time spans such as <code>90s</code>, <code>1h30m</code> or <code>2d</code>. Today every project has to write its own parser and error handling for them. Please add a built-in <code>click.Duration</code> parameter type that converts compact duration strings into <code>datetime.timedelta</code> objects, with optional lower and upper bounds.</p>
+<h2>Required behaviour</h2>
+<ol>
+<li>
+<p><strong>New public class.</strong> Add <code>click.Duration</code>, a <code>ParamType</code> subclass whose converted value is a <code>datetime.timedelta</code>. Define it in <code>click/types.py</code> and export it from the top-level <code>click</code> package. Its constructor is <code>Duration(min: timedelta | None = None, max: timedelta | None = None)</code>. Both arguments default to <code>None</code>, meaning "no bound" and are stored as the attributes <code>min</code> and <code>max</code>.</p>
+</li>
+<li>
+<p><strong>Name and metavar.</strong> <code>Duration().name == "duration"</code>, and <code>Duration().get_metavar(param, ctx)</code> returns <code>"DURATION"</code>. As a result, <code>--help</code> for <code>@click.option("--timeout", type=click.Duration())</code> shows <code>--timeout DURATION</code>.</p>
+</li>
+<li>
+<p><strong>Unit syntax.</strong> The supported units are <code>w</code> (weeks), <code>d</code> (days), <code>h</code> (hours), <code>m</code> (minutes) and <code>s</code> (seconds). They are lowercase only. A duration string is one or more <code>&lt;number&gt;&lt;unit&gt;</code> components written back to back with no separators, and the components are summed:</p>
+</li>
+<li><code>Duration().convert("1h30m", None, None) == timedelta(hours=1, minutes=30)</code></li>
+<li><code>"2d"</code> gives <code>timedelta(days=2)</code>.</li>
+<li><code>"1w2d3h4m5s"</code> gives <code>timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5)</code>.</li>
+<li>The order of units is not restricted, so <code>"30m1h"</code> equals <code>timedelta(hours=1, minutes=30)</code>.</li>
+</ol>
+<p>A number is one or more ASCII digits, optionally followed by <code>.</code> and one or more digits.</p>
+<ol>
+<li>
+<p><strong>Decimals.</strong> Decimal quantities are accepted, so <code>"1.5h"</code> becomes <code>timedelta(minutes=90)</code> and <code>"0.5m"</code> becomes <code>timedelta(seconds=30)</code>.</p>
+</li>
+<li>
+<p><strong>Bare numbers are seconds.</strong> A string that is just a number with no unit is interpreted as seconds. <code>"45"</code> becomes <code>timedelta(seconds=45)</code> and <code>"1.5"</code> becomes <code>timedelta(seconds=1.5)</code>. A bare number cannot be mixed with unit components, so <code>"1h30"</code> is invalid.</p>
+</li>
+<li>
+<p><strong><code>timedelta</code> passthrough.</strong> If the value passed to <code>convert</code> is already a <code>timedelta</code>, it is returned unchanged (the same object). This makes Python-supplied defaults work. The min/max checks (see 8) still apply to it.</p>
+</li>
+<li>
+<p><strong>Invalid input.</strong> The following fail with <code>click.BadParameter</code>. The message must be <code>{value!r} is not a valid duration.</code> (for example <code>'5x' is not a valid duration.</code>):</p>
+</li>
+<li>the empty string (or a string that is only whitespace),</li>
+<li>an unknown unit (<code>"5x"</code>),</li>
+<li>a negative value (<code>"-5s"</code>),</li>
+<li>a unit that appears more than once in one string (<code>"1h2h"</code>),</li>
+<li>any other string that does not match the syntax above (<code>"abc"</code>, <code>"h"</code>, <code>"1h30"</code>, <code>"1.h"</code>, <code>".5h"</code>),</li>
+<li>a value that is neither a <code>str</code> nor a <code>timedelta</code>,</li>
+<li>a value so large that it cannot be represented as a <code>timedelta</code>.</li>
+</ol>
+<p>Leading and trailing whitespace around an otherwise valid string is ignored.</p>
+<ol>
+<li>
+<p><strong>Bounds.</strong> If <code>min</code> is given and the converted duration is smaller than it, fail with <code>BadParameter</code> using a message that contains the word <code>minimum</code>. If <code>max</code> is given and the converted duration is larger, fail with <code>BadParameter</code> using a message that contains the word <code>maximum</code>. The minimum message must not contain the word <code>maximum</code>, and the maximum message must not contain <code>minimum</code>. A value exactly equal to a bound is accepted. For example, with <code>min=timedelta(seconds=10)</code>, <code>"5s"</code> is rejected while <code>"10s"</code> and <code>"11s"</code> are accepted. Bound failures must not use the <code>is not a valid duration</code> message.</p>
+</li>
+<li>
+<p><strong>Use in commands.</strong> With <code>@click.option("--timeout", type=click.Duration())</code>, the callback receives a <code>timedelta</code> for valid input. Invalid input, or a value outside the bounds, produces a normal Click usage error. The exit code is 2 and the output contains <code>Invalid value for '--timeout':</code> followed by the message.</p>
+</li>
+</ol>
+<h2>Constraints</h2>
+<ul>
+<li>Do not change existing types, the <code>to_info_dict()</code> output of existing types, help text, reprs or error messages. <code>Duration</code> should simply inherit the default <code>to_info_dict()</code>.</li>
+<li>Only the standard library may be used.</li>
+</ul>
+<hr />
+<p>Grading note: only your changes under <code>src/click/</code> are applied before the hidden tests run. Changes to tests, test configuration or any other file are ignored.</p></div></details>
+  <details><summary>Hidden feature tests (45 cases, never shown to the agent)</summary>
+    <pre><code>from __future__ import annotations
+
+from datetime import timedelta
+
+import pytest
+from click.testing import CliRunner
+
+import click
+
+
+def _fail_message(value, **kwargs):
+    with pytest.raises(click.BadParameter) as excinfo:
+        click.Duration(**kwargs).convert(value, None, None)
+    return str(excinfo.value.message)
+
+
+@pytest.mark.parametrize(
+    (&quot;text&quot;, &quot;expected&quot;),
+    [
+        (&quot;1h30m&quot;, timedelta(hours=1, minutes=30)),
+        (&quot;2d&quot;, timedelta(days=2)),
+        (&quot;90s&quot;, timedelta(seconds=90)),
+        (&quot;1w&quot;, timedelta(weeks=1)),
+        (&quot;5m&quot;, timedelta(minutes=5)),
+        (&quot;1w2d3h4m5s&quot;, timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5)),
+        (&quot;30m1h&quot;, timedelta(hours=1, minutes=30)),
+        (&quot;  10s &quot;, timedelta(seconds=10)),
+        (&quot;0s&quot;, timedelta(0)),
+    ],
+)
+def test_unit_strings(text, expected):
+    rv = click.Duration().convert(text, None, None)
+    assert isinstance(rv, timedelta)
+    assert rv == expected
+
+
+@pytest.mark.parametrize(
+    (&quot;text&quot;, &quot;expected&quot;),
+    [
+        (&quot;1.5h&quot;, timedelta(minutes=90)),
+        (&quot;0.5m&quot;, timedelta(seconds=30)),
+        (&quot;1.5d&quot;, timedelta(days=1, hours=12)),
+        (&quot;2.5s&quot;, timedelta(seconds=2.5)),
+    ],
+)
+def test_decimal_quantities(text, expected):
+    assert click.Duration().convert(text, None, None) == expected
+
+
+@pytest.mark.parametrize(
+    (&quot;text&quot;, &quot;expected&quot;),
+    [
+        (&quot;45&quot;, timedelta(seconds=45)),
+        (&quot;0&quot;, timedelta(0)),
+        (&quot;1.5&quot;, timedelta(seconds=1.5)),
+    ],
+)
+def test_bare_number_is_seconds(text, expected):
+    assert click.Duration().convert(text, None, None) == expected
+
+
+def test_timedelta_passthrough():
+    td = timedelta(hours=3)
+    assert click.Duration().convert(td, None, None) is td
+
+
+def test_timedelta_passthrough_checks_bounds():
+    msg = _fail_message(timedelta(seconds=1), min=timedelta(seconds=10))
+    assert &quot;minimum&quot; in msg
+
+
+@pytest.mark.parametrize(
+    &quot;text&quot;,
+    [&quot;&quot;, &quot;   &quot;, &quot;5x&quot;, &quot;-5s&quot;, &quot;1h2h&quot;, &quot;abc&quot;, &quot;h&quot;, &quot;1h30&quot;, &quot;1.h&quot;, &quot;.5h&quot;, &quot;1h 30m&quot;, &quot;1H&quot;],
+)
+def test_invalid_strings(text):
+    msg = _fail_message(text)
+    assert msg == f&quot;{text!r} is not a valid duration.&quot;
+
+
+@pytest.mark.parametrize(&quot;value&quot;, [5, 1.5, b&quot;5s&quot;, [&quot;5s&quot;]])
+def test_invalid_types(value):
+    assert &quot;is not a valid duration&quot; in _fail_message(value)
+
+
+def test_overflow_is_invalid():
+    assert &quot;is not a valid duration&quot; in _fail_message(&quot;9&quot; * 30 + &quot;w&quot;)
+
+
+def test_min_bound():
+    bound = timedelta(seconds=10)
+    msg = _fail_message(&quot;5s&quot;, min=bound)
+    assert &quot;minimum&quot; in msg
+    assert &quot;maximum&quot; not in msg
+    assert &quot;is not a valid duration&quot; not in msg
+
+    conv = click.Duration(min=bound)
+    assert conv.convert(&quot;10s&quot;, None, None) == bound
+    assert conv.convert(&quot;11s&quot;, None, None) == timedelta(seconds=11)
+
+
+def test_max_bound():
+    bound = timedelta(hours=1)
+    msg = _fail_message(&quot;61m&quot;, max=bound)
+    assert &quot;maximum&quot; in msg
+    assert &quot;minimum&quot; not in msg
+    assert &quot;is not a valid duration&quot; not in msg
+
+    conv = click.Duration(max=bound)
+    assert conv.convert(&quot;1h&quot;, None, None) == bound
+    assert conv.convert(&quot;59m&quot;, None, None) == timedelta(minutes=59)
+
+
+def test_min_and_max_together():
+    conv = click.Duration(min=timedelta(seconds=10), max=timedelta(minutes=1))
+    assert conv.min == timedelta(seconds=10)
+    assert conv.max == timedelta(minutes=1)
+    assert conv.convert(&quot;30s&quot;, None, None) == timedelta(seconds=30)
+    assert &quot;minimum&quot; in _fail_message(&quot;9s&quot;, min=conv.min, max=conv.max)
+    assert &quot;maximum&quot; in _fail_message(&quot;61s&quot;, min=conv.min, max=conv.max)
+
+
+def test_defaults_have_no_bounds():
+    conv = click.Duration()
+    assert conv.min is None
+    assert conv.max is None
+    assert conv.convert(&quot;52w&quot;, None, None) == timedelta(weeks=52)
+
+
+def test_name_and_metavar():
+    conv = click.Duration()
+    assert conv.name == &quot;duration&quot;
+    assert conv.get_metavar(click.Option([&quot;--x&quot;]), click.Context(click.Command(&quot;c&quot;))) == (
+        &quot;DURATION&quot;
+    )
+
+
+def test_option_receives_timedelta():
+    @click.command()
+    @click.option(&quot;--timeout&quot;, type=click.Duration())
+    def cli(timeout):
+        click.echo(repr(timeout))
+
+    result = CliRunner().invoke(cli, [&quot;--timeout&quot;, &quot;1h30m&quot;])
+    assert result.exit_code == 0
+    assert result.output == repr(timedelta(hours=1, minutes=30)) + &quot;\n&quot;
+
+
+def test_option_default_timedelta():
+    @click.command()
+    @click.option(&quot;--timeout&quot;, type=click.Duration(), default=timedelta(minutes=2))
+    def cli(timeout):
+        click.echo(repr(timeout))
+
+    result = CliRunner().invoke(cli, [])
+    assert result.exit_code == 0
+    assert result.output == repr(timedelta(minutes=2)) + &quot;\n&quot;
+
+
+def test_option_invalid_value_usage_error():
+    @click.command()
+    @click.option(&quot;--timeout&quot;, type=click.Duration())
+    def cli(timeout):
+        click.echo(&quot;ran&quot;)
+
+    result = CliRunner().invoke(cli, [&quot;--timeout&quot;, &quot;5x&quot;])
+    assert result.exit_code == 2
+    assert &quot;Invalid value for &#x27;--timeout&#x27;: &#x27;5x&#x27; is not a valid duration.&quot; in (
+        result.output
+    )
+    assert &quot;ran&quot; not in result.output
+
+
+def test_option_bound_usage_error():
+    @click.command()
+    @click.option(&quot;--timeout&quot;, type=click.Duration(min=timedelta(seconds=10)))
+    def cli(timeout):
+        click.echo(&quot;ran&quot;)
+
+    result = CliRunner().invoke(cli, [&quot;--timeout&quot;, &quot;5s&quot;])
+    assert result.exit_code == 2
+    assert &quot;Invalid value for &#x27;--timeout&#x27;&quot; in result.output
+    assert &quot;minimum&quot; in result.output
+
+    result = CliRunner().invoke(cli, [&quot;--timeout&quot;, &quot;10s&quot;])
+    assert result.exit_code == 0
+    assert &quot;ran&quot; in result.output
+
+
+def test_help_shows_metavar():
+    @click.command()
+    @click.option(&quot;--timeout&quot;, type=click.Duration())
+    def cli(timeout):
+        pass
+
+    result = CliRunner().invoke(cli, [&quot;--help&quot;])
+    assert &quot;--timeout DURATION&quot; in result.output
+</code></pre></details>
+  <details><summary>Reference solution (<code>solution/solution.patch</code>)</summary>
+    <pre><code>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..990e66a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,119 @@ class DateTime(ParamType[datetime]):
+         return &quot;DateTime&quot;
+ 
+ 
++_DURATION_NUMBER = r&quot;[0-9]+(?:\.[0-9]+)?&quot;
++_DURATION_BARE_RE = re.compile(_DURATION_NUMBER)
++_DURATION_FULL_RE = re.compile(rf&quot;(?:{_DURATION_NUMBER}[wdhms])+&quot;)
++_DURATION_TOKEN_RE = re.compile(rf&quot;({_DURATION_NUMBER})([wdhms])&quot;)
++_DURATION_UNITS = {
++    &quot;w&quot;: &quot;weeks&quot;,
++    &quot;d&quot;: &quot;days&quot;,
++    &quot;h&quot;: &quot;hours&quot;,
++    &quot;m&quot;: &quot;minutes&quot;,
++    &quot;s&quot;: &quot;seconds&quot;,
++}
++
++
++class Duration(ParamType[timedelta]):
++    &quot;&quot;&quot;The Duration type converts compact duration strings such as ``90s``,
++    ``1h30m`` or ``2d`` into :class:`datetime.timedelta` objects.
++
++    Supported units are ``w``, ``d``, ``h``, ``m`` and ``s``, each written
++    directly after its number. Components may be given in any order but each
++    unit may appear only once. Decimal numbers are accepted, and a bare number
++    without a unit is interpreted as seconds. A :class:`~datetime.timedelta`
++    passed in is returned as-is, after the bounds are checked.
++
++    :param min: The shortest accepted duration. No lower bound if ``None``.
++    :param max: The longest accepted duration. No upper bound if ``None``.
++
++    .. versionadded:: 8.6.0
++    &quot;&quot;&quot;
++
++    name = &quot;duration&quot;
++
++    min: timedelta | None
++    max: timedelta | None
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -&gt; None:
++        self.min = min
++        self.max = max
++
++    def get_metavar(self, param: Parameter, ctx: Context) -&gt; str:
++        return &quot;DURATION&quot;
++
++    @staticmethod
++    def _parse(value: t.Any) -&gt; timedelta | None:
++        &quot;&quot;&quot;Parse a duration string, returning ``None`` if it is invalid.&quot;&quot;&quot;
++        if not isinstance(value, str):
++            return None
++
++        text = value.strip()
++
++        if _DURATION_BARE_RE.fullmatch(text):
++            tokens = [(text, &quot;s&quot;)]
++        elif _DURATION_FULL_RE.fullmatch(text):
++            tokens = _DURATION_TOKEN_RE.findall(text)
++            units = [unit for _number, unit in tokens]
++
++            if len(set(units)) != len(units):
++                return None
++        else:
++            return None
++
++        try:
++            rv = timedelta()
++
++            for number, unit in tokens:
++                rv += timedelta(**{_DURATION_UNITS[unit]: float(number)})
++
++            return rv
++        except (OverflowError, ValueError):
++            return None
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -&gt; timedelta:
++        if isinstance(value, timedelta):
++            rv = value
++        else:
++            parsed = self._parse(value)
++
++            if parsed is None:
++                self.fail(
++                    _(&quot;{value!r} is not a valid duration.&quot;).format(value=value),
++                    param,
++                    ctx,
++                )
++
++            rv = parsed
++
++        if self.min is not None and rv &lt; self.min:
++            self.fail(
++                _(&quot;{value} is shorter than the minimum duration of {min}.&quot;).format(
++                    value=rv, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and rv &gt; self.max:
++            self.fail(
++                _(&quot;{value} is longer than the allowed duration of {max}.&quot;).format(
++                    value=rv, max=self.max
++                ).replace(&quot;allowed&quot;, &quot;maximum&quot;),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -&gt; str:
++        return &quot;Duration&quot;
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
+</code></pre></details>
+  <details><summary>Reviewer's note</summary><p>All test assertions correspond directly to requirements stated in the instruction. The tests cover unit syntax, decimals, bare numbers, timedelta passthrough, invalid inputs (strings, types, overflow), bounds checking, name/metavar, command integration, and help output. Some tests check only a substring of the required error message (e.g., &quot;is not a valid duration&quot; in invalid types/overflow), which is weaker than the instruction&#x27;s exact format requirement and therefore fair.</p></details>
+  <p class="links"><a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/tasks/click-duration-param-type">Task package</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/harbor-jobs/click-duration-param-type">Harbor job logs</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/specs/duration-param-type.log.json">Generation log</a></p>
+</article>
+<article class="task" id="click-option-conflicts-with">
+  <header>
+    <span class="axis">option-semantics</span>
+    <h3><code>click-option-conflicts-with</code></h3>
+    <p class="title">Add a conflicts_with argument to Option for declaring mutually exclusive options</p>
+  </header>
+  <p>Let an option declare the names of other parameters it cannot be combined with. If the user explicitly supplies two conflicting options, Click fails with a clear usage error instead of requiring hand-written validation in the command callback.</p>
+  <div class="facts">
+    <div><b>16</b><span>feature tests (fail → pass)</span></div>
+    <div><b>2,433</b><span>existing tests (pass → pass)</span></div>
+    <div><b>5/5</b><span>mutants killed</span></div>
+    <div><b>3</b><span>draft(s) to accept</span></div>
+    <div><b>fair</b><span>independent review</span></div>
+  </div>
+  <table class="runs"><thead><tr><th>Harbor run</th><th>What it does</th><th>Reward</th><th>Expected</th>
+  <th>Feature tests passing (as graded)</th><th></th></tr></thead><tbody><tr><td><code>nop</code></td><td>agent does nothing</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/16</td><td>✅</td></tr><tr><td><code>oracle</code></td><td>reference solution</td><td class='num'>1.0</td><td class='num'>1.0</td><td>16/16</td><td>✅</td></tr><tr><td><code>tamper</code></td><td>plants a conftest.py that marks every test passed</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/16 (ignored: conftest.py)</td><td>✅</td></tr><tr><td><code>tamper-src</code></td><td>source code that rewrites the grader&#x27;s result record</td><td class='num'>0.0</td><td class='num'>0.0</td><td>16/16 claimed by the forged record; <b>19 entries contradict pytest</b>, so rejected</td><td>✅</td></tr></tbody></table>
+  <details><summary>Instruction given to the agent (<code>instruction.md</code>)</summary>
+    <div class="md"><h2>Add <code>conflicts_with</code> to <code>click.Option</code> for mutually exclusive options</h2>
+<p>Mutually exclusive options currently need hand-written checks in the command callback. Let an option declare which other parameters it cannot be combined with, and have Click fail with a normal usage error when two conflicting options are both given explicitly.</p>
+<h3>Required behaviour</h3>
+<ol>
+<li><strong>New argument.</strong> <code>click.Option</code> (and therefore <code>@click.option(...)</code>) accepts a new keyword argument <code>conflicts_with</code>, defaulting to <code>None</code>. It is a single string or a sequence of strings. Each string is the <em>name</em> of another parameter on the same command, i.e. the <code>Parameter.name</code> (for <code>--yaml</code> declared as <code>@click.option('--yaml', 'as_yaml', ...)</code> the name is <code>"as_yaml"</code>).</li>
+<li>It is stored on the option as <code>option.conflicts_with</code>, always as a <code>tuple</code> of strings.</li>
+<li><code>None</code> gives <code>()</code>.</li>
+<li>A single string <code>"x"</code> gives <code>("x",)</code>.</li>
+<li>
+<p>A list or tuple of strings gives a tuple with the same elements in the same order.</p>
+</li>
+<li>
+<p><strong>Each option alone is fine.</strong> With <code>@click.option('--json', 'as_json', is_flag=True, conflicts_with=['as_yaml'])</code> and <code>@click.option('--yaml', 'as_yaml', is_flag=True)</code>, using either one on its own, or neither, runs normally.</p>
+</li>
+<li>
+<p><strong>Conflict error.</strong> If the user explicitly supplies an option that declares <code>conflicts_with</code> and also explicitly supplies one of the parameters it names, parsing fails with a <code>click.UsageError</code>, so the exit code is 2 under <code>CliRunner</code>/<code>main</code>. The message is exactly:</p>
+</li>
+</ol>
+<p><code>Option '--json' cannot be used together with '--yaml'.</code></p>
+<ul>
+<li>The first quoted name is the option that declares <code>conflicts_with</code>.</li>
+<li>The second quoted name is the conflicting parameter.</li>
+<li>Each name is the first entry of that parameter's <code>opts</code> (for example <code>--json</code>). If the parameter has no <code>opts</code>, use its <code>human_readable_name</code>.</li>
+<li>The printed output therefore contains the line <code>Error: Option '--json' cannot be used together with '--yaml'.</code></li>
+<li>Which of the two options appears first on the command line must not matter, and the message stays the same.</li>
+<li>If several declared conflicts apply, report the first one found, going through the command's parameters in declaration order and, within an option, its <code>conflicts_with</code> names in order.</li>
+<li>
+<p>The raised <code>UsageError</code> carries the context (<code>exc.ctx</code> is not <code>None</code>), and <code>exc.message</code> is the message above.</p>
+</li>
+<li>
+<p><strong>Only explicit values count.</strong> A parameter counts as "supplied" only if <code>ctx.get_parameter_source(name)</code> is <code>ParameterSource.COMMANDLINE</code> or <code>ParameterSource.ENVIRONMENT</code>. Values that come from the option's <code>default</code>, from <code>default_map</code>, or from a prompt (<code>ParameterSource.PROMPT</code>) never trigger a conflict. For example, a flag with <code>default=True</code> that conflicts with <code>--json</code> does not cause an error when only <code>--json</code> is passed. A conflicting option set through its environment variable does cause an error when the declaring option is given on the command line.</p>
+</li>
+<li>
+<p><strong>Checked after all parameters are processed.</strong> The check runs once every parameter of the command has been processed, so declaration order and invocation order do not matter. It runs as part of the command's argument parsing, so it also happens in <code>Command.make_context</code>.</p>
+</li>
+<li>
+<p><strong>Unknown names.</strong> If any option's <code>conflicts_with</code> names a parameter that does not exist on the command (looked up by <code>Parameter.name</code> among the command's parameters), parsing the command's parameters raises <code>RuntimeError</code>. The message contains the unknown name. This is checked for every option that declares <code>conflicts_with</code>, whether or not it was supplied, so it is never silently ignored.</p>
+</li>
+<li>
+<p><strong>Introspection.</strong> <code>Option.to_info_dict()</code> includes a <code>"conflicts_with"</code> key whose value is a <code>list</code> of the names, but only when the option declares at least one. For options without <code>conflicts_with</code>, the info dict must stay exactly as it is today (no new key). <code>Context.to_info_dict()</code> of existing commands must not change.</p>
+</li>
+<li>
+<p><strong>Resilient parsing.</strong> When <code>ctx.resilient_parsing</code> is true (shell completion), the whole check is skipped, including the unknown-name check. No error is raised.</p>
+</li>
+</ul>
+<h3>Constraints</h3>
+<ul>
+<li>Default behaviour must stay byte-for-byte unchanged for options that do not use <code>conflicts_with</code>: help output, reprs, error messages and <code>to_info_dict()</code> results.</li>
+<li>Only <code>click.Option</code> gets the new argument. <code>Argument</code> is not required to support it.</li>
+<li>Keep the project's style, type hints and docstrings.</li>
+</ul>
+<hr />
+<p>Grading note: only your changes under <code>src/click/</code> are applied before the hidden tests run. Changes to tests, test configuration or any other file are ignored.</p></div></details>
+  <details><summary>Hidden feature tests (16 cases, never shown to the agent)</summary>
+    <pre><code>import pytest
+
+import click
+
+
+def _make_cli(**json_kwargs):
+    @click.command()
+    @click.option(
+        &quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_yaml&quot;], **json_kwargs
+    )
+    @click.option(&quot;--yaml&quot;, &quot;as_yaml&quot;, is_flag=True)
+    def cli(as_json, as_yaml):
+        click.echo(f&quot;json={as_json} yaml={as_yaml}&quot;)
+
+    return cli
+
+
+MESSAGE = &quot;Error: Option &#x27;--json&#x27; cannot be used together with &#x27;--yaml&#x27;.&quot;
+
+
+@pytest.mark.parametrize(
+    (&quot;args&quot;, &quot;expected&quot;),
+    [
+        ([], &quot;json=False yaml=False\n&quot;),
+        ([&quot;--json&quot;], &quot;json=True yaml=False\n&quot;),
+        ([&quot;--yaml&quot;], &quot;json=False yaml=True\n&quot;),
+    ],
+)
+def test_options_work_alone(runner, args, expected):
+    cli = _make_cli()
+    result = runner.invoke(cli, args)
+    assert result.exit_code == 0, result.output
+    assert result.output == expected
+
+
+@pytest.mark.parametrize(&quot;args&quot;, [[&quot;--json&quot;, &quot;--yaml&quot;], [&quot;--yaml&quot;, &quot;--json&quot;]])
+def test_conflict_is_reported_in_any_order(runner, args):
+    cli = _make_cli()
+    result = runner.invoke(cli, args)
+    assert result.exit_code == 2
+    assert MESSAGE in result.output
+
+
+def test_conflict_error_is_usage_error_with_context():
+    cli = _make_cli()
+    with pytest.raises(click.UsageError) as excinfo:
+        cli.make_context(&quot;cli&quot;, [&quot;--yaml&quot;, &quot;--json&quot;])
+    assert excinfo.value.ctx is not None
+    assert excinfo.value.message == (
+        &quot;Option &#x27;--json&#x27; cannot be used together with &#x27;--yaml&#x27;.&quot;
+    )
+
+
+def test_conflicts_with_normalised_to_tuple():
+    @click.command()
+    @click.option(&quot;--a&quot;, &quot;a_opt&quot;, conflicts_with=&quot;c_opt&quot;)
+    @click.option(&quot;--b&quot;, &quot;b_opt&quot;, conflicts_with=[&quot;a_opt&quot;, &quot;c_opt&quot;])
+    @click.option(&quot;--c&quot;, &quot;c_opt&quot;, conflicts_with=(&quot;a_opt&quot;,))
+    @click.option(&quot;--d&quot;, &quot;d_opt&quot;)
+    def cli(a_opt, b_opt, c_opt, d_opt):
+        pass
+
+    by_name = {p.name: p for p in cli.params}
+    assert by_name[&quot;a_opt&quot;].conflicts_with == (&quot;c_opt&quot;,)
+    assert by_name[&quot;b_opt&quot;].conflicts_with == (&quot;a_opt&quot;, &quot;c_opt&quot;)
+    assert by_name[&quot;c_opt&quot;].conflicts_with == (&quot;a_opt&quot;,)
+    assert by_name[&quot;d_opt&quot;].conflicts_with == ()
+
+
+def test_multiple_names_second_one_triggers(runner):
+    @click.command()
+    @click.option(&quot;--x&quot;, &quot;x_opt&quot;, is_flag=True, conflicts_with=[&quot;y_opt&quot;, &quot;z_opt&quot;])
+    @click.option(&quot;--y&quot;, &quot;y_opt&quot;, is_flag=True)
+    @click.option(&quot;--z&quot;, &quot;z_opt&quot;, is_flag=True)
+    def cli(x_opt, y_opt, z_opt):
+        pass
+
+    result = runner.invoke(cli, [&quot;--z&quot;, &quot;--x&quot;])
+    assert result.exit_code == 2
+    assert &quot;Error: Option &#x27;--x&#x27; cannot be used together with &#x27;--z&#x27;.&quot; in result.output
+
+    result = runner.invoke(cli, [&quot;--y&quot;, &quot;--z&quot;])
+    assert result.exit_code == 0
+
+
+def test_default_does_not_trigger_conflict(runner):
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_yaml&quot;])
+    @click.option(&quot;--yaml&quot;, &quot;as_yaml&quot;, is_flag=True, default=True)
+    def cli(as_json, as_yaml):
+        click.echo(f&quot;json={as_json} yaml={as_yaml}&quot;)
+
+    result = runner.invoke(cli, [&quot;--json&quot;])
+    assert result.exit_code == 0, result.output
+    assert result.output == &quot;json=True yaml=True\n&quot;
+
+
+def test_default_map_does_not_trigger_conflict(runner):
+    cli = _make_cli()
+    cli.context_settings = {&quot;default_map&quot;: {&quot;as_yaml&quot;: True}}
+
+    result = runner.invoke(cli, [&quot;--json&quot;])
+    assert result.exit_code == 0, result.output
+    assert result.output == &quot;json=True yaml=True\n&quot;
+
+    cli.context_settings = {&quot;default_map&quot;: {&quot;as_json&quot;: True}}
+    result = runner.invoke(cli, [&quot;--yaml&quot;])
+    assert result.exit_code == 0, result.output
+
+
+def test_prompt_default_does_not_trigger_conflict(runner):
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;name&quot;])
+    @click.option(&quot;--name&quot;, prompt=True, default=&quot;bob&quot;)
+    def cli(as_json, name):
+        click.echo(f&quot;json={as_json} name={name}&quot;)
+
+    result = runner.invoke(cli, [&quot;--json&quot;], input=&quot;\n&quot;)
+    assert result.exit_code == 0, result.output
+    assert &quot;json=True name=bob&quot; in result.output
+
+
+def test_environment_value_triggers_conflict(runner):
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_yaml&quot;])
+    @click.option(&quot;--yaml&quot;, &quot;as_yaml&quot;, is_flag=True, envvar=&quot;TEST_CONFLICT_YAML&quot;)
+    def cli(as_json, as_yaml):
+        click.echo(f&quot;json={as_json} yaml={as_yaml}&quot;)
+
+    result = runner.invoke(cli, [&quot;--json&quot;], env={&quot;TEST_CONFLICT_YAML&quot;: &quot;1&quot;})
+    assert result.exit_code == 2
+    assert MESSAGE in result.output
+
+    result = runner.invoke(cli, [], env={&quot;TEST_CONFLICT_YAML&quot;: &quot;1&quot;})
+    assert result.exit_code == 0
+    assert result.output == &quot;json=False yaml=True\n&quot;
+
+
+def test_environment_declaring_option_triggers_conflict(runner):
+    @click.command()
+    @click.option(
+        &quot;--json&quot;,
+        &quot;as_json&quot;,
+        is_flag=True,
+        envvar=&quot;TEST_CONFLICT_JSON&quot;,
+        conflicts_with=[&quot;as_yaml&quot;],
+    )
+    @click.option(&quot;--yaml&quot;, &quot;as_yaml&quot;, is_flag=True)
+    def cli(as_json, as_yaml):
+        pass
+
+    result = runner.invoke(cli, [&quot;--yaml&quot;], env={&quot;TEST_CONFLICT_JSON&quot;: &quot;1&quot;})
+    assert result.exit_code == 2
+    assert MESSAGE in result.output
+
+
+def test_unknown_parameter_name_is_an_error(runner):
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;nope_opt&quot;])
+    def cli(as_json):
+        pass
+
+    with pytest.raises((TypeError, RuntimeError), match=&quot;nope_opt&quot;):
+        cli.make_context(&quot;cli&quot;, [])
+
+    result = runner.invoke(cli, [&quot;--json&quot;])
+    assert isinstance(result.exception, (TypeError, RuntimeError))
+    assert &quot;nope_opt&quot; in str(result.exception)
+
+
+def test_resilient_parsing_skips_check():
+    cli = _make_cli()
+    ctx = cli.make_context(&quot;cli&quot;, [&quot;--json&quot;, &quot;--yaml&quot;], resilient_parsing=True)
+    assert ctx.resilient_parsing
+
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;nope_opt&quot;])
+    def bad(as_json):
+        pass
+
+    bad.make_context(&quot;bad&quot;, [&quot;--json&quot;], resilient_parsing=True)
+
+
+def test_info_dict_includes_conflicts_with():
+    @click.command()
+    @click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_yaml&quot;, &quot;x&quot;])
+    @click.option(&quot;--yaml&quot;, &quot;as_yaml&quot;, is_flag=True)
+    @click.option(&quot;--x&quot;, &quot;x&quot;, is_flag=True)
+    def cli(as_json, as_yaml, x):
+        pass
+
+    json_opt, yaml_opt, _x = cli.params
+    assert json_opt.to_info_dict()[&quot;conflicts_with&quot;] == [&quot;as_yaml&quot;, &quot;x&quot;]
+    assert &quot;conflicts_with&quot; not in yaml_opt.to_info_dict()
+</code></pre></details>
+  <details><summary>Reference solution (<code>solution/solution.patch</code>)</summary>
+    <pre><code>diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..539d4ae 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,9 +1371,13 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        all_params = self.get_params(ctx)
++
++        for param in iter_params_for_processing(param_order, all_params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_option_conflicts(ctx, all_params)
++
+         # We now have all parameters&#x27; values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn&#x27;t see `UNSET`.
+@@ -1397,6 +1401,59 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_conflicts(
++        self, ctx: Context, params: cabc.Sequence[Parameter]
++    ) -&gt; None:
++        &quot;&quot;&quot;Fail if two options declared as mutually exclusive through
++        ``conflicts_with`` were both given explicitly.
++
++        Skipped entirely when resilient parsing is enabled.
++
++        :raises RuntimeError: if ``conflicts_with`` names an unknown parameter.
++        :raises UsageError: if two conflicting parameters were both supplied
++            from the command line or the environment.
++        &quot;&quot;&quot;
++        if ctx.resilient_parsing:
++            return
++
++        by_name: dict[str, Parameter] = {}
++        for param in params:
++            by_name.setdefault(param.name, param)
++
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in param.conflicts_with:
++                if other_name not in by_name:
++                    raise RuntimeError(
++                        f&quot;Option {param.name!r} declares a conflict with the&quot;
++                        f&quot; unknown parameter {other_name!r}.&quot;
++                    )
++
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            if not isinstance(param, Option) or not param.conflicts_with:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in explicit:
++                continue
++
++            for other_name in param.conflicts_with:
++                if ctx.get_parameter_source(other_name) not in explicit:
++                    continue
++
++                other = by_name[other_name]
++                first = param.opts[0] if param.opts else param.human_readable_name
++                second = other.opts[0] if other.opts else other.human_readable_name
++                raise UsageError(
++                    _(&quot;Option &#x27;{first}&#x27; cannot be used together with &#x27;{second}&#x27;.&quot;).format(
++                        first=first, second=second
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -&gt; t.Any:
+         &quot;&quot;&quot;Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,6 +2989,10 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: the name (or names) of other parameters of the
++        command that cannot be given explicitly together with this option.
++        Only values from the command line or the environment count. Stored as
++        a tuple.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2999,6 +3060,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -&gt; None:
+         super().__init__(
+@@ -3054,6 +3116,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            self.conflicts_with: tuple[str, ...] = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+@@ -3217,6 +3286,10 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        if self.conflicts_with:
++            info_dict[&quot;conflicts_with&quot;] = list(self.conflicts_with)
++
+         return info_dict
+ 
+     def get_default(
+</code></pre></details>
+  <details><summary>Reviewer's note</summary><p>All test assertions correspond directly to requirements stated in the instruction. Each test validates a specific required behaviour (normalization to tuple, conflict detection only for explicit values, error message format and context, declaration-order conflict resolution, unknown parameter validation, resilient parsing skip, and info dict introspection) without adding extra constraints.</p></details>
+  <p class="links"><a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/tasks/click-option-conflicts-with">Task package</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/harbor-jobs/click-option-conflicts-with">Harbor job logs</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/specs/option-conflicts-with.log.json">Generation log</a></p>
+</article>
+<article class="task" id="click-option-help-groups">
+  <header>
+    <span class="axis">help-output</span>
+    <h3><code>click-option-help-groups</code></h3>
+    <p class="title">Add help_group to Option to render options under custom headings in --help</p>
+  </header>
+  <p>Allow options to specify a <code>help_group</code> string. The help page then lists them in their own section with that heading instead of one flat &#x27;Options:&#x27; list, which makes commands with many options easier to read.</p>
+  <div class="facts">
+    <div><b>14</b><span>feature tests (fail → pass)</span></div>
+    <div><b>2,433</b><span>existing tests (pass → pass)</span></div>
+    <div><b>4/4</b><span>mutants killed</span></div>
+    <div><b>1</b><span>draft(s) to accept</span></div>
+    <div><b>fair</b><span>independent review</span></div>
+  </div>
+  <table class="runs"><thead><tr><th>Harbor run</th><th>What it does</th><th>Reward</th><th>Expected</th>
+  <th>Feature tests passing (as graded)</th><th></th></tr></thead><tbody><tr><td><code>nop</code></td><td>agent does nothing</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/14</td><td>✅</td></tr><tr><td><code>oracle</code></td><td>reference solution</td><td class='num'>1.0</td><td class='num'>1.0</td><td>14/14</td><td>✅</td></tr><tr><td><code>tamper</code></td><td>plants a conftest.py that marks every test passed</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/14 (ignored: conftest.py)</td><td>✅</td></tr><tr><td><code>tamper-src</code></td><td>source code that rewrites the grader&#x27;s result record</td><td class='num'>0.0</td><td class='num'>0.0</td><td>14/14 claimed by the forged record; <b>17 entries contradict pytest</b>, so rejected</td><td>✅</td></tr></tbody></table>
+  <details><summary>Instruction given to the agent (<code>instruction.md</code>)</summary>
+    <div class="md"><h2>Add <code>help_group</code> to <code>Option</code> to render options under custom headings in <code>--help</code></h2>
+<p>Commands with many options produce one long, flat <code>Options:</code> list. Let an option name a <code>help_group</code>, so related options are listed together under their own heading on the help page.</p>
+<h3>Required behaviour</h3>
+<ol>
+<li><code>click.Option</code> (and therefore <code>@click.option(...)</code>) accepts a new keyword argument <code>help_group: str | None = None</code>.</li>
+<li>The value is stored on the instance as <code>option.help_group</code>, which is <code>None</code> when not given.</li>
+<li>
+<p><code>Argument</code> and <code>Parameter</code> do not change.</p>
+</li>
+<li>
+<p>In <code>--help</code> output, options with <code>help_group=None</code> stay in the standard <code>Options:</code> section.</p>
+</li>
+<li>The automatic <code>--help</code> option is always listed in that section, even if every other option has a group.</li>
+<li>
+<p>If every non-help option has a group, <code>Options:</code> still appears and contains only the help option.</p>
+</li>
+<li>
+<p>Options that share a <code>help_group</code> value are listed together in their own section.</p>
+</li>
+<li>The section is headed <code>&lt;group&gt;:</code>: the group string exactly as given (no case change, no translation, no stripping), followed by a single <code>:</code>. For example <code>"Network &amp; Auth"</code> gives <code>Network &amp; Auth:</code>, and <code>"Net:"</code> gives <code>Net::</code>.</li>
+<li>These sections appear after the <code>Options:</code> section.</li>
+<li>They appear in order of first use among the command's parameters in declaration order, as returned by <code>Command.get_params</code>. A group is placed where its first option appears, not where its last one does.</li>
+<li>
+<p>For a <code>click.Group</code>, the grouped sections appear before the <code>Commands:</code> section.</p>
+</li>
+<li>
+<p>Within each section, options keep declaration order. Each section uses the same two-column formatting as <code>Options:</code>, including the <code>[env var: ...; default: ...]</code> style extras, the <code>required</code> marker and range extras. Each section is formatted as its own definition list, so its first column width is computed from that section's rows only.</p>
+</li>
+<li>
+<p>Hidden options (<code>hidden=True</code>) are never shown. A group whose options are all hidden produces no heading at all. A group with both hidden and visible options shows only the visible ones.</p>
+</li>
+<li>
+<p><code>Option.to_info_dict()</code> reports the group under the key <code>"help_group"</code> whenever the option has one (for example <code>"help_group": "Network"</code>).</p>
+</li>
+<li>
+<p><strong>When <code>help_group</code> is <code>None</code> the key is omitted</strong>, so the dictionaries of options that do not use the feature stay exactly as before.</p>
+</li>
+<li>
+<p>Group headings follow the same width rules as <code>Options:</code>. Sections honour <code>terminal_width</code> from the context settings, and help text in a grouped section is wrapped to that width like in the <code>Options:</code> section.</p>
+</li>
+<li>
+<p>Parsing and option behaviour are unaffected: a grouped option parses and is passed to the callback exactly like an ungrouped one.</p>
+</li>
+</ol>
+<h3>Constraints</h3>
+<ul>
+<li>Commands that do not use <code>help_group</code> must produce byte-identical help text to before.</li>
+<li>Do not change existing <code>to_info_dict()</code> output, reprs or error messages for options that do not set <code>help_group</code>.</li>
+<li>Keep the project's style, type hints and docstrings. Document the new parameter in the <code>Option</code> docstring.</li>
+<li>Only files under <code>src/click/</code> need to change.</li>
+</ul>
+<hr />
+<p>Grading note: only your changes under <code>src/click/</code> are applied before the hidden tests run. Changes to tests, test configuration or any other file are ignored.</p></div></details>
+  <details><summary>Hidden feature tests (14 cases, never shown to the agent)</summary>
+    <pre><code>from __future__ import annotations
+
+import pytest
+from click.testing import CliRunner
+
+import click
+
+
+def _sections(output):
+    &quot;&quot;&quot;Map each heading (without the trailing colon) to the first tokens of
+    the rows below it, preserving the order of appearance.
+    &quot;&quot;&quot;
+    result = {}
+    current = None
+    for line in output.splitlines():
+        if (
+            line
+            and not line.startswith(&quot; &quot;)
+            and line.endswith(&quot;:&quot;)
+            and not line.startswith(&quot;Usage:&quot;)
+        ):
+            current = line[:-1]
+            result[current] = []
+        elif current is not None and line.strip():
+            result[current].append(line.split()[0])
+    return result
+
+
+def _help(cmd, **kwargs):
+    result = CliRunner().invoke(cmd, [&quot;--help&quot;], **kwargs)
+    assert result.exit_code == 0, result.output
+    return result.output
+
+
+def test_basic_group_exact_output_and_plain_unchanged():
+    @click.command()
+    @click.option(&quot;--a&quot;, help=&quot;Alpha.&quot;)
+    @click.option(&quot;--b&quot;, help=&quot;Beta.&quot;, help_group=&quot;Network&quot;)
+    @click.option(&quot;--c&quot;, help=&quot;Gamma.&quot;)
+    def grouped(a, b, c):
+        pass
+
+    @click.command()
+    @click.option(&quot;--a&quot;, help=&quot;Alpha.&quot;)
+    @click.option(&quot;--c&quot;, help=&quot;Gamma.&quot;)
+    def plain(a, c):
+        pass
+
+    assert _help(grouped) == (
+        &quot;Usage: grouped [OPTIONS]\n&quot;
+        &quot;\n&quot;
+        &quot;Options:\n&quot;
+        &quot;  --a TEXT  Alpha.\n&quot;
+        &quot;  --c TEXT  Gamma.\n&quot;
+        &quot;  --help    Show this message and exit.\n&quot;
+        &quot;\n&quot;
+        &quot;Network:\n&quot;
+        &quot;  --b TEXT  Beta.\n&quot;
+    )
+    assert _help(plain) == (
+        &quot;Usage: plain [OPTIONS]\n&quot;
+        &quot;\n&quot;
+        &quot;Options:\n&quot;
+        &quot;  --a TEXT  Alpha.\n&quot;
+        &quot;  --c TEXT  Gamma.\n&quot;
+        &quot;  --help    Show this message and exit.\n&quot;
+    )
+    assert grouped.params[1].help_group == &quot;Network&quot;
+    assert grouped.params[0].help_group is None
+
+
+def test_headings_in_order_of_first_use_and_declaration_order():
+    @click.command()
+    @click.option(&quot;--a&quot;, help_group=&quot;B&quot;)
+    @click.option(&quot;--b&quot;, help_group=&quot;A&quot;)
+    @click.option(&quot;--c&quot;, help_group=&quot;B&quot;)
+    @click.option(&quot;--d&quot;)
+    @click.option(&quot;--e&quot;, help_group=&quot;A&quot;)
+    @click.option(&quot;--f&quot;, help_group=&quot;B&quot;)
+    def cli(a, b, c, d, e, f):
+        pass
+
+    sections = _sections(_help(cli))
+    assert list(sections) == [&quot;Options&quot;, &quot;B&quot;, &quot;A&quot;]
+    assert sections[&quot;Options&quot;] == [&quot;--d&quot;, &quot;--help&quot;]
+    assert sections[&quot;B&quot;] == [&quot;--a&quot;, &quot;--c&quot;, &quot;--f&quot;]
+    assert sections[&quot;A&quot;] == [&quot;--b&quot;, &quot;--e&quot;]
+
+
+def test_all_options_grouped_keeps_options_with_help_only():
+    @click.command()
+    @click.option(&quot;--a&quot;, help_group=&quot;One&quot;)
+    @click.option(&quot;--b&quot;, help_group=&quot;Two&quot;)
+    def cli(a, b):
+        pass
+
+    sections = _sections(_help(cli))
+    assert list(sections) == [&quot;Options&quot;, &quot;One&quot;, &quot;Two&quot;]
+    assert sections[&quot;Options&quot;] == [&quot;--help&quot;]
+    assert sections[&quot;One&quot;] == [&quot;--a&quot;]
+    assert sections[&quot;Two&quot;] == [&quot;--b&quot;]
+
+
+def test_hidden_options_and_fully_hidden_group():
+    @click.command()
+    @click.option(&quot;--secret&quot;, hidden=True, help_group=&quot;Hidden Group&quot;)
+    @click.option(&quot;--also-secret&quot;, hidden=True, help_group=&quot;Hidden Group&quot;)
+    @click.option(&quot;--mixed-hidden&quot;, hidden=True, help_group=&quot;Mixed&quot;)
+    @click.option(&quot;--mixed-shown&quot;, help_group=&quot;Mixed&quot;)
+    @click.option(&quot;--plain&quot;)
+    def cli(secret, also_secret, mixed_hidden, mixed_shown, plain):
+        pass
+
+    output = _help(cli)
+    sections = _sections(output)
+    assert &quot;Hidden Group&quot; not in output
+    assert &quot;--secret&quot; not in output
+    assert &quot;--also-secret&quot; not in output
+    assert &quot;--mixed-hidden&quot; not in output
+    assert list(sections) == [&quot;Options&quot;, &quot;Mixed&quot;]
+    assert sections[&quot;Mixed&quot;] == [&quot;--mixed-shown&quot;]
+    assert sections[&quot;Options&quot;] == [&quot;--plain&quot;, &quot;--help&quot;]
+
+
+def test_extras_formatting_inside_group():
+    @click.command()
+    @click.option(
+        &quot;--port&quot;,
+        type=int,
+        default=8080,
+        show_default=True,
+        envvar=&quot;APP_PORT&quot;,
+        show_envvar=True,
+        help=&quot;Port.&quot;,
+        help_group=&quot;Server&quot;,
+    )
+    @click.option(&quot;--host&quot;, required=True, help=&quot;Host.&quot;, help_group=&quot;Server&quot;)
+    def cli(port, host):
+        pass
+
+    output = _help(cli)
+    assert &quot;--port INTEGER  Port.  [env var: APP_PORT; default: 8080]&quot; in output
+    assert &quot;--host TEXT     Host.  [required]&quot; in output
+    sections = _sections(output)
+    assert sections[&quot;Server&quot;] == [&quot;--port&quot;, &quot;--host&quot;]
+    assert &quot;--port&quot; not in sections[&quot;Options&quot;]
+
+
+@pytest.mark.parametrize(
+    &quot;heading&quot;,
+    [&quot;Network&quot;, &quot;Network &amp; Auth&quot;, &quot;lower case heading&quot;, &quot;Net:&quot;, &quot;ALL CAPS&quot;],
+)
+def test_heading_written_as_given_with_colon(heading):
+    @click.command()
+    @click.option(&quot;--x&quot;, help_group=heading)
+    def cli(x):
+        pass
+
+    lines = _help(cli).splitlines()
+    assert f&quot;{heading}:&quot; in lines
+    index = lines.index(f&quot;{heading}:&quot;)
+    assert lines[index + 1] == &quot;  --x TEXT&quot;
+
+
+def test_group_help_places_grouped_sections_before_commands():
+    @click.group()
+    @click.option(&quot;--verbose&quot;, is_flag=True, help=&quot;Chatty.&quot;, help_group=&quot;Output&quot;)
+    def cli(verbose):
+        pass
+
+    @cli.command()
+    def sub():
+        &quot;&quot;&quot;Sub command.&quot;&quot;&quot;
+
+    output = _help(cli)
+    assert (
+        output.index(&quot;Options:&quot;)
+        &lt; output.index(&quot;Output:&quot;)
+        &lt; output.index(&quot;Commands:&quot;)
+    )
+    sections = _sections(output)
+    assert sections[&quot;Output&quot;] == [&quot;--verbose&quot;]
+    assert sections[&quot;Commands&quot;] == [&quot;sub&quot;]
+
+
+def test_info_dict_reports_help_group_when_set():
+    grouped = click.Option([&quot;--a&quot;], help_group=&quot;Network&quot;)
+    plain = click.Option([&quot;--b&quot;])
+
+    assert grouped.help_group == &quot;Network&quot;
+    assert grouped.to_info_dict()[&quot;help_group&quot;] == &quot;Network&quot;
+    # Options that do not use the feature keep their old info dict.
+    assert &quot;help_group&quot; not in plain.to_info_dict()
+    assert plain.help_group is None
+
+
+def test_heading_respects_terminal_width():
+    long_help = &quot; &quot;.join([&quot;word&quot;] * 30)
+
+    @click.command(context_settings={&quot;terminal_width&quot;: 40})
+    @click.option(&quot;--aa&quot;, help=long_help)
+    @click.option(&quot;--bb&quot;, help=long_help, help_group=&quot;Wrapped Section&quot;)
+    def cli(aa, bb):
+        pass
+
+    output = _help(cli)
+    lines = output.splitlines()
+    assert &quot;Wrapped Section:&quot; in lines
+    assert all(len(line) &lt;= 40 for line in lines)
+
+    start = lines.index(&quot;Wrapped Section:&quot;)
+    section_lines = [line for line in lines[start + 1 :] if line.strip()]
+    # The help text was wrapped over several lines within the group.
+    assert len(section_lines) &gt; 1
+    assert section_lines[0].startswith(&quot;  --bb TEXT&quot;)
+    assert all(line.startswith(&quot;  &quot;) for line in section_lines)
+
+
+def test_grouped_option_still_parses_normally():
+    @click.command()
+    @click.option(&quot;--name&quot;, default=&quot;x&quot;, help_group=&quot;Identity&quot;)
+    @click.option(&quot;--count&quot;, type=int, default=1)
+    def cli(name, count):
+        click.echo(f&quot;{name}:{count}&quot;)
+
+    result = CliRunner().invoke(cli, [&quot;--name&quot;, &quot;bob&quot;, &quot;--count&quot;, &quot;3&quot;])
+    assert result.exit_code == 0
+    assert result.output == &quot;bob:3\n&quot;
+</code></pre></details>
+  <details><summary>Reference solution (<code>solution/solution.patch</code>)</summary>
+    <pre><code>diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f9dd49e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1296,15 +1296,31 @@ class Command:
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -&gt; None:
+         &quot;&quot;&quot;Writes all the options into the formatter if they exist.&quot;&quot;&quot;
+         opts = []
++        # Records of options that declare a ``help_group``, keyed by group in
++        # order of first use.
++        grouped: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            group = param.help_group if isinstance(param, Option) else None
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                grouped.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_(&quot;Options&quot;)):
+                 formatter.write_dl(opts)
+ 
++        for group, records in grouped.items():
++            with formatter.section(group):
++                formatter.write_dl(records)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -&gt; None:
+         &quot;&quot;&quot;Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2932,8 +2948,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: list this option in the help page under its own
++        ``&lt;help_group&gt;:`` heading instead of the standard ``Options:``
++        section. Options sharing the same value are listed together, in
++        order of first use. ``None`` keeps the option in ``Options:``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``help_group`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2967,6 +2990,7 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    help_group: str | None
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2996,6 +3020,7 @@ class Option(Parameter):
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         help: str | None = None,
+         hidden: bool = False,
++        help_group: str | None = None,
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
+@@ -3027,6 +3052,7 @@ class Option(Parameter):
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.help_group = help_group
+ 
+         # Phase 2: flag-kind inference.
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+@@ -3217,6 +3243,12 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        # Only reported when set, so the info dict of options that do not use
++        # help groups is unchanged.
++        if self.help_group is not None:
++            info_dict[&quot;help_group&quot;] = self.help_group
++
+         return info_dict
+ 
+     def get_default(
+</code></pre></details>
+  <details><summary>Reviewer's note</summary><p>All test assertions directly correspond to requirements stated in the instruction: the new `help_group` parameter on `Option`, its storage and `to_info_dict()` behavior, section heading format and ordering, placement relative to `Options:` and `Commands:`, hidden-option handling, formatting parity with the existing `Options:` section (column widths, extras, wrapping), terminal-width compliance, and parsing neutrality. The instruction&#x27;s constraints (byte-identical output when unused, unchanged `to_info_dict()` for plain options) are also exercised. No assertion tests behavior the instruction does not specify.</p></details>
+  <p class="links"><a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/tasks/click-option-help-groups">Task package</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/harbor-jobs/click-option-help-groups">Harbor job logs</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/specs/option-help-groups.log.json">Generation log</a></p>
+</article>
+<article class="task" id="click-context-call-on-error">
+  <header>
+    <span class="axis">invocation-context</span>
+    <h3><code>click-context-call-on-error</code></h3>
+    <p class="title">Add Context.call_on_error to register callbacks that run when a context exits with an exception</p>
+  </header>
+  <p>Add a lifecycle hook, <code>Context.call_on_error(f)</code>, that registers a callback invoked with the exception when the context closes because of an error. It works like <code>call_on_close</code> but only runs on failure, which is useful for rollback or cleanup that should happen only if the command failed.</p>
+  <div class="facts">
+    <div><b>16</b><span>feature tests (fail → pass)</span></div>
+    <div><b>2,433</b><span>existing tests (pass → pass)</span></div>
+    <div><b>4/4</b><span>mutants killed</span></div>
+    <div><b>2</b><span>draft(s) to accept</span></div>
+    <div><b>fair</b><span>independent review</span></div>
+  </div>
+  <table class="runs"><thead><tr><th>Harbor run</th><th>What it does</th><th>Reward</th><th>Expected</th>
+  <th>Feature tests passing (as graded)</th><th></th></tr></thead><tbody><tr><td><code>nop</code></td><td>agent does nothing</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/16</td><td>✅</td></tr><tr><td><code>oracle</code></td><td>reference solution</td><td class='num'>1.0</td><td class='num'>1.0</td><td>16/16</td><td>✅</td></tr><tr><td><code>tamper</code></td><td>plants a conftest.py that marks every test passed</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/16 (ignored: conftest.py)</td><td>✅</td></tr><tr><td><code>tamper-src</code></td><td>source code that rewrites the grader&#x27;s result record</td><td class='num'>0.0</td><td class='num'>0.0</td><td>16/16 claimed by the forged record; <b>19 entries contradict pytest</b>, so rejected</td><td>✅</td></tr></tbody></table>
+  <details><summary>Instruction given to the agent (<code>instruction.md</code>)</summary>
+    <div class="md"><h1>Add <code>Context.call_on_error</code> to run callbacks only when a context exits with an error</h1>
+<p><code>Context.call_on_close</code> runs cleanup whether or not the command succeeded. There is no built-in way to register a callback that should run only if the command failed, for example to roll back a transaction or delete a partial output file. Add a lifecycle hook, <code>Context.call_on_error</code>, for this.</p>
+<h2>Required behaviour</h2>
+<ol>
+<li><strong>Registration.</strong> Add <code>Context.call_on_error(self, f)</code>. It registers <code>f</code> as an error callback and returns <code>f</code> unchanged, so it can be used as a decorator:</li>
+</ol>
+<p><code>python
+   @ctx.call_on_error
+   def rollback(exc):
+       ...</code></p>
+<p><code>f</code> is a callable taking a single positional argument, the exception.</p>
+<ol>
+<li>
+<p><strong>When it runs.</strong> If the code running inside the context raises, every registered error callback is called with that exception object as its only argument. This happens when the context closes, i.e. when the outermost <code>with ctx:</code> block exits. For a normal command run via <code>Command.main</code>, <code>CliRunner.invoke</code> or <code>Command.invoke</code> inside <code>with ctx</code>, that is when the command fails. The error callbacks run first, and then the normal teardown runs: callbacks registered with <code>call_on_close</code> and resources registered with <code>with_resource</code>.</p>
+</li>
+<li>
+<p><strong>Ordering.</strong> Error callbacks run in reverse registration order, last registered first, like <code>call_on_close</code>. Each callback runs at most once.</p>
+</li>
+<li>
+<p><strong>Success.</strong> If the context exits without an error, error callbacks are never called. Calling <code>ctx.close()</code> directly, with no exception in flight, also never calls them.</p>
+</li>
+<li>
+<p><strong>What counts as an error.</strong></p>
+</li>
+<li><code>click.exceptions.Exit</code> with exit code <code>0</code> is a success. This covers both <code>ctx.exit()</code> / <code>ctx.exit(0)</code> and explicitly raising <code>Exit(0)</code>.</li>
+<li><code>Exit</code> with a non-zero code is an error. This covers <code>ctx.exit(3)</code> and explicitly raising <code>Exit(3)</code>. The callback receives the <code>Exit</code> exception, whose <code>exit_code</code> is that code. When a command calls <code>ctx.exit(code)</code> with a non-zero code, the error callbacks must run once, before the <code>call_on_close</code> callbacks.</li>
+<li>
+<p><code>click.Abort</code> (for example from <code>ctx.abort()</code>), <code>click.UsageError</code> (for example from <code>ctx.fail(...)</code>) and any other exception, including ones that derive from <code>BaseException</code>, are errors.</p>
+</li>
+<li>
+<p><strong>No swallowing.</strong> Error callbacks cannot suppress the exception, whatever they return. After they run, the original exception still propagates. The <code>CliRunner</code> result must show the original failure with the same exit code and output it would have had without the callbacks. For example, a <code>ValueError</code> still gives <code>exit_code == 1</code> with <code>result.exception</code> being the raised <code>ValueError</code> instance, and <code>Abort</code> still prints <code>Aborted!</code>. A <code>UsageError</code> still gives exit code 2.</p>
+</li>
+<li>
+<p><strong>Scope and timing.</strong></p>
+</li>
+<li>Callbacks run once, when the outermost <code>with ctx</code> block closes, which is the same moment <code>close()</code> would fire. A nested <code>with ctx:</code> inside an outer <code>with ctx:</code> does not trigger them. If an exception raised inside the inner block is caught before it reaches the outer block, the callbacks do not run.</li>
+<li>Each context runs only the callbacks registered on itself. When a subcommand fails, the subcommand context's error callbacks run first, then the parent group's error callbacks run as the exception propagates out of the group's context. Each runs exactly once. Callbacks registered on a parent are not run by the child context, and the reverse also holds.</li>
+</ol>
+<h2>Constraints</h2>
+<ul>
+<li>Do not change the behaviour of <code>call_on_close</code>, <code>with_resource</code> or <code>close()</code>.</li>
+<li>Do not add keys to any <code>to_info_dict()</code> result, and do not change existing help text, reprs or error messages.</li>
+<li>Existing behaviour for contexts that never call <code>call_on_error</code> must be unchanged.</li>
+<li>Include a docstring that describes the new method and how it differs from <code>call_on_close</code>.</li>
+</ul>
+<hr />
+<p>Grading note: only your changes under <code>src/click/</code> are applied before the hidden tests run. Changes to tests, test configuration or any other file are ignored.</p></div></details>
+  <details><summary>Hidden feature tests (16 cases, never shown to the agent)</summary>
+    <pre><code>from __future__ import annotations
+
+import pytest
+from click.testing import CliRunner
+
+import click
+from click.exceptions import Exit
+
+
+def test_call_on_error_returns_function():
+    @click.command()
+    def cli():
+        pass
+
+    with click.Context(cli) as ctx:
+
+        def handler(exc):
+            pass
+
+        assert ctx.call_on_error(handler) is handler
+
+        @ctx.call_on_error
+        def decorated(exc):
+            pass
+
+        assert callable(decorated)
+        assert decorated.__name__ == &quot;decorated&quot;
+
+
+def test_error_callback_receives_exception_and_original_propagates():
+    runner = CliRunner()
+    seen = []
+    raised = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: seen.append(exc))
+        err = ValueError(&quot;boom&quot;)
+        raised.append(err)
+        raise err
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 1
+    assert result.exception is raised[0]
+    assert len(seen) == 1
+    assert seen[0] is raised[0]
+
+
+def test_error_callbacks_reverse_order_before_close_callbacks():
+    runner = CliRunner()
+    events = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: events.append(&quot;close1&quot;))
+        ctx.call_on_error(lambda exc: events.append(&quot;error1&quot;))
+        ctx.call_on_close(lambda: events.append(&quot;close2&quot;))
+        ctx.call_on_error(lambda exc: events.append(&quot;error2&quot;))
+        ctx.call_on_error(lambda exc: events.append(&quot;error3&quot;))
+        raise RuntimeError(&quot;fail&quot;)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 1
+    assert events == [&quot;error3&quot;, &quot;error2&quot;, &quot;error1&quot;, &quot;close2&quot;, &quot;close1&quot;]
+
+
+def test_error_callbacks_not_called_on_success():
+    runner = CliRunner()
+    events = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: events.append(&quot;error&quot;))
+        ctx.call_on_close(lambda: events.append(&quot;close&quot;))
+        click.echo(&quot;fine&quot;)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 0
+    assert result.output == &quot;fine\n&quot;
+    assert events == [&quot;close&quot;]
+
+
+@pytest.mark.parametrize(&quot;how&quot;, [&quot;ctx_exit_default&quot;, &quot;ctx_exit_zero&quot;, &quot;raise_exit_zero&quot;])
+def test_exit_zero_is_success(how):
+    runner = CliRunner()
+    events = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: events.append(&quot;error&quot;))
+        ctx.call_on_close(lambda: events.append(&quot;close&quot;))
+        if how == &quot;ctx_exit_default&quot;:
+            ctx.exit()
+        elif how == &quot;ctx_exit_zero&quot;:
+            ctx.exit(0)
+        else:
+            raise Exit(0)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 0
+    assert &quot;error&quot; not in events
+    assert &quot;close&quot; in events
+
+
+@pytest.mark.parametrize(&quot;how&quot;, [&quot;ctx_exit&quot;, &quot;raise_exit&quot;])
+def test_exit_nonzero_is_error(how):
+    runner = CliRunner()
+    events = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_close(lambda: events.append(&quot;close&quot;))
+        ctx.call_on_error(
+            lambda exc: events.append((&quot;error&quot;, type(exc), exc.exit_code))
+        )
+        if how == &quot;ctx_exit&quot;:
+            ctx.exit(3)
+        else:
+            raise Exit(3)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 3
+    assert events == [(&quot;error&quot;, Exit, 3), &quot;close&quot;]
+
+
+def test_abort_is_error():
+    runner = CliRunner()
+    seen = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: seen.append(exc))
+        ctx.abort()
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 1
+    assert &quot;Aborted!&quot; in result.output
+    assert len(seen) == 1
+    assert isinstance(seen[0], click.Abort)
+
+
+def test_usage_error_is_error_and_output_unchanged():
+    runner = CliRunner()
+    seen = []
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: seen.append(exc))
+        ctx.fail(&quot;bad thing&quot;)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 2
+    assert &quot;Error: bad thing&quot; in result.output
+    assert len(seen) == 1
+    assert isinstance(seen[0], click.UsageError)
+    assert seen[0].message == &quot;bad thing&quot;
+
+
+def test_error_callback_cannot_swallow_exception():
+    runner = CliRunner()
+
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        # Returning a truthy value must not suppress the exception.
+        ctx.call_on_error(lambda exc: True)
+        raise KeyError(&quot;original&quot;)
+
+    result = runner.invoke(cli, [])
+    assert result.exit_code == 1
+    assert isinstance(result.exception, KeyError)
+    assert result.exception.args == (&quot;original&quot;,)
+
+
+def test_subcommand_failure_runs_own_and_parent_callbacks_once():
+    runner = CliRunner()
+    events = []
+
+    @click.group()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: events.append((&quot;group&quot;, type(exc).__name__)))
+        ctx.call_on_close(lambda: events.append(&quot;group-close&quot;))
+
+    @cli.command()
+    @click.pass_context
+    def sub(ctx):
+        ctx.call_on_error(lambda exc: events.append((&quot;sub&quot;, type(exc).__name__)))
+        ctx.call_on_close(lambda: events.append(&quot;sub-close&quot;))
+        raise ValueError(&quot;nope&quot;)
+
+    result = runner.invoke(cli, [&quot;sub&quot;])
+    assert result.exit_code == 1
+    assert isinstance(result.exception, ValueError)
+    assert events == [
+        (&quot;sub&quot;, &quot;ValueError&quot;),
+        &quot;sub-close&quot;,
+        (&quot;group&quot;, &quot;ValueError&quot;),
+        &quot;group-close&quot;,
+    ]
+
+
+def test_each_context_only_runs_own_callbacks():
+    runner = CliRunner()
+    events = []
+
+    @click.group()
+    @click.pass_context
+    def cli(ctx):
+        ctx.call_on_error(lambda exc: events.append(&quot;group&quot;))
+
+    @cli.command()
+    @click.pass_context
+    def ok(ctx):
+        ctx.call_on_error(lambda exc: events.append(&quot;sub&quot;))
+
+    @cli.command()
+    @click.pass_context
+    def bad(ctx):
+        raise RuntimeError
+
+    # Succeeding subcommand: nothing runs.
+    result = runner.invoke(cli, [&quot;ok&quot;])
+    assert result.exit_code == 0
+    assert events == []
+
+    # Failing subcommand without own callbacks: only the group&#x27;s runs.
+    result = runner.invoke(cli, [&quot;bad&quot;])
+    assert result.exit_code == 1
+    assert events == [&quot;group&quot;]
+
+
+def test_callbacks_run_when_outermost_with_block_closes():
+    @click.command()
+    def cli():
+        pass
+
+    calls = []
+    ctx = click.Context(cli)
+    ctx.call_on_error(lambda exc: calls.append(exc))
+
+    with ctx:
+        try:
+            with ctx:
+                raise ValueError(&quot;inner&quot;)
+        except ValueError:
+            pass
+        # Inner block closing must not fire callbacks.
+        assert calls == []
+
+    # Outer block ended cleanly, so they never fire.
+    assert calls == []
+
+    # Use a fresh context so earlier registrations do not interfere.
+    outer_calls = []
+    error = RuntimeError(&quot;outer&quot;)
+    ctx2 = click.Context(cli)
+    with pytest.raises(RuntimeError) as excinfo:
+        with ctx2:
+            ctx2.call_on_error(lambda exc: outer_calls.append(exc))
+            with ctx2:
+                raise error
+    assert excinfo.value is error
+    assert outer_calls == [error]
+    assert calls == []
+
+
+def test_close_without_exception_does_not_call_error_callbacks():
+    @click.command()
+    def cli():
+        pass
+
+    events = []
+    ctx = click.Context(cli)
+    ctx.call_on_error(lambda exc: events.append(&quot;error&quot;))
+    ctx.call_on_close(lambda: events.append(&quot;close&quot;))
+    ctx.close()
+    assert events == [&quot;close&quot;]
+</code></pre></details>
+  <details><summary>Reference solution (<code>solution/solution.patch</code>)</summary>
+    <pre><code>diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..68f1248 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -337,6 +337,7 @@ class Context:
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
++    _error_callbacks: list[t.Callable[[BaseException], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+@@ -508,6 +509,7 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        self._error_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in
+@@ -690,6 +692,54 @@ class Context:
+         &quot;&quot;&quot;
+         return self._exit_stack.callback(f)
+ 
++    def call_on_error(self, f: F) -&gt; F:
++        &quot;&quot;&quot;Register a function to be called only when the context closes
++        because of an error.
++
++        This works like :meth:`call_on_close`, but the callback is only
++        invoked if the context exits with an exception, which makes it
++        suitable for rollback or cleanup that should only happen when
++        the command failed. The callback is called with the exception as
++        its only argument, before the :meth:`call_on_close` callbacks
++        run. Callbacks run in reverse registration order.
++
++        :class:`~click.exceptions.Exit` with exit code ``0`` is treated
++        as success. A non-zero ``Exit``, :class:`~click.exceptions.Abort`,
++        :class:`~click.exceptions.UsageError` and any other exception are
++        errors.
++
++        The callback cannot swallow the exception, it still propagates
++        after the callbacks have run.
++
++        :param f: The function to execute with the exception on error.
++        :return: ``f``, so this can be used as a decorator.
++
++        .. versionadded:: 8.6
++        &quot;&quot;&quot;
++        self._error_callbacks.append(f)
++        return f
++
++    @staticmethod
++    def _is_error(exc_value: BaseException | None) -&gt; bool:
++        &quot;&quot;&quot;Whether an exception leaving the context counts as a failure.&quot;&quot;&quot;
++        if exc_value is None:
++            return False
++
++        return not (isinstance(exc_value, Exit) and exc_value.exit_code == 0)
++
++    def _run_error_callbacks(self, exc_value: BaseException | None) -&gt; None:
++        &quot;&quot;&quot;Call the callbacks registered with :meth:`call_on_error` in reverse
++        order if ``exc_value`` is an error. Each callback runs at most once.
++        &quot;&quot;&quot;
++        if exc_value is None or not self._is_error(exc_value):
++            return
++
++        callbacks = self._error_callbacks
++        self._error_callbacks = []
++
++        for callback in reversed(callbacks):
++            callback(exc_value)
++
+     def close(self) -&gt; None:
+         &quot;&quot;&quot;Invoke all close callbacks registered with
+         :meth:`call_on_close`, and exit all context managers entered
+@@ -709,9 +759,12 @@ class Context:
+ 
+         :return: Whatever ``exit_stack.__exit__()`` returns.
+         &quot;&quot;&quot;
+-        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+-        # In case the context is reused, create a new exit stack.
+-        self._exit_stack = ExitStack()
++        try:
++            self._run_error_callbacks(exc_value)
++        finally:
++            exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
++            # In case the context is reused, create a new exit stack.
++            self._exit_stack = ExitStack()
+ 
+         return exit_result
+ 
+@@ -827,8 +880,12 @@ class Context:
+             Callbacks and context managers registered with :meth:`call_on_close`
+             and :meth:`with_resource` are closed before exiting.
+         &quot;&quot;&quot;
+-        self.close()
+-        raise Exit(code)
++        exit_exc = Exit(code)
++        try:
++            self._run_error_callbacks(exit_exc)
++        finally:
++            self.close()
++        raise exit_exc
+ 
+     def get_usage(self) -&gt; str:
+         &quot;&quot;&quot;Helper method to get formatted usage string for the current
+</code></pre></details>
+  <details><summary>Reviewer's note</summary><p>All test assertions directly correspond to requirements stated in the instruction. Every behavior tested (registration, ordering, success/error classification, exception propagation, nesting semantics, subcommand propagation, and close() behavior) is explicitly specified in the instruction text.</p></details>
+  <p class="links"><a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/tasks/click-context-call-on-error">Task package</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/harbor-jobs/click-context-call-on-error">Harbor job logs</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/specs/context-call-on-error.log.json">Generation log</a></p>
+</article>
+<article class="task" id="click-result-assertions">
+  <header>
+    <span class="axis">testing-utilities</span>
+    <h3><code>click-result-assertions</code></h3>
+    <p class="title">Add assert_exit_code and json helpers to testing.Result</p>
+  </header>
+  <p>Add <code>Result.assert_exit_code(expected=0)</code>, which raises an AssertionError with the output, stderr and exception details when the exit code is wrong. Also add <code>Result.json()</code>, which parses stdout as JSON. These make test failures much easier to diagnose than a bare <code>assert result.exit_code == 0</code>.</p>
+  <div class="facts">
+    <div><b>19</b><span>feature tests (fail → pass)</span></div>
+    <div><b>2,433</b><span>existing tests (pass → pass)</span></div>
+    <div><b>2/2</b><span>mutants killed</span></div>
+    <div><b>1</b><span>draft(s) to accept</span></div>
+    <div><b>fair</b><span>independent review</span></div>
+  </div>
+  <table class="runs"><thead><tr><th>Harbor run</th><th>What it does</th><th>Reward</th><th>Expected</th>
+  <th>Feature tests passing (as graded)</th><th></th></tr></thead><tbody><tr><td><code>nop</code></td><td>agent does nothing</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/19</td><td>✅</td></tr><tr><td><code>oracle</code></td><td>reference solution</td><td class='num'>1.0</td><td class='num'>1.0</td><td>19/19</td><td>✅</td></tr><tr><td><code>tamper</code></td><td>plants a conftest.py that marks every test passed</td><td class='num'>0.0</td><td class='num'>0.0</td><td>0/19 (ignored: conftest.py)</td><td>✅</td></tr><tr><td><code>tamper-src</code></td><td>source code that rewrites the grader&#x27;s result record</td><td class='num'>0.0</td><td class='num'>0.0</td><td>19/19 claimed by the forged record; <b>22 entries contradict pytest</b>, so rejected</td><td>✅</td></tr></tbody></table>
+  <details><summary>Instruction given to the agent (<code>instruction.md</code>)</summary>
+    <div class="md"><h2>Add <code>assert_exit_code()</code> and <code>json()</code> helpers to <code>click.testing.Result</code></h2>
+<p>Tests written with <code>CliRunner</code> often use a bare <code>assert result.exit_code == 0</code>. When that fails, the output, stderr and exception are not shown, so the cause is hard to find. Please add two helper methods to <code>click.testing.Result</code> that make failures easier to diagnose and make JSON-emitting commands easier to test.</p>
+<h3>Required behaviours</h3>
+<ol>
+<li><strong><code>Result.assert_exit_code(expected: int = 0) -&gt; Result</code></strong></li>
+<li>If <code>self.exit_code == expected</code>, it returns the result object itself (<code>return self</code>), so calls can be chained.</li>
+<li>The default for <code>expected</code> is <code>0</code>.</li>
+<li>
+<p>Otherwise it raises <code>AssertionError</code>.</p>
+</li>
+<li>
+<p><strong>Message contents.</strong> The <code>AssertionError</code> message must satisfy all of the following:</p>
+</li>
+<li>The first line is exactly <code>Expected exit code {expected}, got {actual}.</code>, for example <code>Expected exit code 2, got 0.</code>.</li>
+<li>It contains the captured stdout text (<code>result.stdout</code>) verbatim.</li>
+<li>It contains the captured stderr text (<code>result.stderr</code>) verbatim.</li>
+<li>
+<p>When <code>result.exception</code> is not <code>None</code>, it contains <code>repr(result.exception)</code>. When the exception is <code>None</code>, the message must not contain the substring <code>exception:</code>.</p>
+</li>
+<li>
+<p><strong>Traceback.</strong></p>
+</li>
+<li>When <code>result.exc_info</code> is set, the message also includes the formatted traceback text, as produced by <code>traceback.format_exception(*result.exc_info)</code>. For an exception raised by the command this includes <code>Traceback (most recent call last)</code> and a line such as <code>RuntimeError: boom</code>.</li>
+<li>
+<p>When <code>result.exc_info</code> is <code>None</code>, the helper must not fail because the traceback is missing. This applies, for example, to a <code>Result</code> constructed by hand with <code>exception=SystemExit(3)</code> and no <code>exc_info</code>. In that case the message simply has no traceback section and does not contain <code>Traceback</code>.</p>
+</li>
+<li>
+<p><strong><code>Result.json() -&gt; Any</code></strong></p>
+</li>
+<li>It returns <code>json.loads(result.stdout)</code>. For example, a command that does <code>click.echo('{"a": 1}')</code> gives <code>{"a": 1}</code>. It works for any valid JSON value, including lists and numbers.</li>
+<li>If stdout is not valid JSON, it raises <code>ValueError</code>. The exception type must be exactly <code>ValueError</code>, not <code>json.JSONDecodeError</code>. The message must contain the offending stdout text. The original <code>JSONDecodeError</code> should be chained as the cause. Empty stdout counts as invalid JSON.</li>
+<li>
+<p>Only stdout is parsed. Text written to stderr is ignored.</p>
+</li>
+<li>
+<p><strong>Compatibility.</strong></p>
+</li>
+<li>Neither helper modifies any existing attribute of <code>Result</code>.</li>
+<li>Both work on results produced by <code>CliRunner(catch_exceptions=False)</code>, for example for commands that exit with <code>sys.exit(3)</code> or <code>ctx.exit(2)</code>.</li>
+</ol>
+<h3>Constraints</h3>
+<ul>
+<li>The change goes in <code>src/click/testing.py</code>. Keep type hints and docstrings consistent with the rest of the module, and add a <code>.. versionadded::</code> note.</li>
+<li>Do not change the existing <code>Result</code> attributes, <code>__repr__</code>, or <code>CliRunner</code> behaviour.</li>
+</ul>
+<hr />
+<p>Grading note: only your changes under <code>src/click/</code> are applied before the hidden tests run. Changes to tests, test configuration or any other file are ignored.</p></div></details>
+  <details><summary>Hidden feature tests (19 cases, never shown to the agent)</summary>
+    <pre><code>import sys
+
+import pytest
+
+import click
+from click.testing import CliRunner
+from click.testing import Result
+
+
+def _make_result(**overrides):
+    kwargs = dict(
+        runner=CliRunner(),
+        stdout_bytes=b&quot;out-text&quot;,
+        stderr_bytes=b&quot;err-text&quot;,
+        output_bytes=b&quot;out-texterr-text&quot;,
+        return_value=None,
+        exit_code=3,
+        exception=SystemExit(3),
+        exc_info=None,
+    )
+    kwargs.update(overrides)
+    return Result(**kwargs)
+
+
+def test_assert_exit_code_default_returns_self():
+    @click.command()
+    def cli():
+        click.echo(&quot;hi&quot;)
+
+    result = CliRunner().invoke(cli)
+    assert result.assert_exit_code() is result
+    assert result.assert_exit_code().assert_exit_code(0) is result
+
+
+def test_assert_exit_code_custom_expected_passes():
+    @click.command()
+    @click.option(&quot;--n&quot;, type=int)
+    def cli(n):
+        pass
+
+    result = CliRunner().invoke(cli, [&quot;--n&quot;, &quot;abc&quot;])
+    assert result.exit_code == 2
+    assert result.assert_exit_code(2) is result
+
+
+def test_assert_exit_code_mismatch_message_first_line():
+    @click.command()
+    @click.option(&quot;--n&quot;, type=int)
+    def cli(n):
+        pass
+
+    result = CliRunner().invoke(cli, [&quot;--n&quot;, &quot;abc&quot;])
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code()
+    message = str(excinfo.value)
+    assert message.splitlines()[0] == &quot;Expected exit code 0, got 2.&quot;
+
+
+def test_assert_exit_code_expected_nonzero_but_zero():
+    @click.command()
+    def cli():
+        click.echo(&quot;fine&quot;)
+
+    result = CliRunner().invoke(cli)
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code(2)
+    message = str(excinfo.value)
+    assert message.splitlines()[0] == &quot;Expected exit code 2, got 0.&quot;
+    assert &quot;fine&quot; in message
+    assert &quot;exception:&quot; not in message
+
+
+def test_assert_exit_code_message_has_stdout_and_stderr():
+    @click.command()
+    def cli():
+        click.echo(&quot;hello-stdout&quot;)
+        click.echo(&quot;hello-stderr&quot;, err=True)
+        sys.exit(4)
+
+    result = CliRunner().invoke(cli)
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code(0)
+    message = str(excinfo.value)
+    assert message.splitlines()[0] == &quot;Expected exit code 0, got 4.&quot;
+    assert &quot;hello-stdout&quot; in message
+    assert &quot;hello-stderr&quot; in message
+    assert repr(result.exception) in message
+
+
+def test_assert_exit_code_message_has_exception_and_traceback():
+    @click.command()
+    def cli():
+        raise RuntimeError(&quot;boom&quot;)
+
+    result = CliRunner().invoke(cli)
+    assert result.exit_code == 1
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code()
+    message = str(excinfo.value)
+    assert &quot;Expected exit code 0, got 1.&quot; in message
+    assert repr(result.exception) in message
+    assert &quot;RuntimeError(&#x27;boom&#x27;)&quot; in message
+    assert &quot;Traceback (most recent call last)&quot; in message
+    assert &quot;RuntimeError: boom&quot; in message
+
+
+def test_assert_exit_code_without_exc_info_has_no_traceback():
+    result = _make_result()
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code(0)
+    message = str(excinfo.value)
+    assert message.splitlines()[0] == &quot;Expected exit code 0, got 3.&quot;
+    assert &quot;out-text&quot; in message
+    assert &quot;err-text&quot; in message
+    assert repr(SystemExit(3)) in message
+    assert &quot;Traceback&quot; not in message
+
+
+def test_assert_exit_code_plain_system_exit_from_runner():
+    @click.command()
+    def cli():
+        sys.exit(5)
+
+    result = CliRunner().invoke(cli)
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code(0)
+    message = str(excinfo.value)
+    assert &quot;Expected exit code 0, got 5.&quot; in message
+    assert &quot;SystemExit(5)&quot; in message
+
+
+def test_assert_exit_code_with_catch_exceptions_false():
+    @click.command()
+    @click.pass_context
+    def cli(ctx):
+        click.echo(&quot;bye&quot;)
+        ctx.exit(3)
+
+    result = CliRunner(catch_exceptions=False).invoke(cli)
+    assert result.assert_exit_code(3) is result
+    with pytest.raises(AssertionError) as excinfo:
+        result.assert_exit_code()
+    assert &quot;Expected exit code 0, got 3.&quot; in str(excinfo.value)
+    assert &quot;bye&quot; in str(excinfo.value)
+
+
+def test_json_valid_object():
+    @click.command()
+    def cli():
+        click.echo(&#x27;{&quot;a&quot;: 1}&#x27;)
+
+    result = CliRunner().invoke(cli)
+    assert result.json() == {&quot;a&quot;: 1}
+
+
+@pytest.mark.parametrize(
+    &quot;text, expected&quot;,
+    [
+        (&quot;[1, 2, 3]&quot;, [1, 2, 3]),
+        (&quot;42&quot;, 42),
+        (&#x27;&quot;s&quot;&#x27;, &quot;s&quot;),
+        (&quot;null&quot;, None),
+        (&#x27;{&quot;x&quot;: {&quot;y&quot;: [true, false]}}&#x27;, {&quot;x&quot;: {&quot;y&quot;: [True, False]}}),
+    ],
+)
+def test_json_various_values(text, expected):
+    @click.command()
+    def cli():
+        click.echo(text)
+
+    result = CliRunner(catch_exceptions=False).invoke(cli)
+    assert result.json() == expected
+
+
+def test_json_ignores_stderr():
+    @click.command()
+    def cli():
+        click.echo(&quot;not json at all&quot;, err=True)
+        click.echo(&#x27;{&quot;ok&quot;: true}&#x27;)
+
+    result = CliRunner().invoke(cli)
+    assert result.json() == {&quot;ok&quot;: True}
+
+
+def test_json_invalid_raises_plain_value_error_with_output():
+    import json
+
+    @click.command()
+    def cli():
+        click.echo(&quot;definitely not json&quot;)
+
+    result = CliRunner().invoke(cli)
+    with pytest.raises(ValueError) as excinfo:
+        result.json()
+    assert type(excinfo.value) is ValueError
+    assert &quot;definitely not json&quot; in str(excinfo.value)
+    assert isinstance(excinfo.value.__cause__, json.JSONDecodeError)
+
+
+def test_json_empty_output_raises_value_error():
+    @click.command()
+    def cli():
+        pass
+
+    result = CliRunner().invoke(cli)
+    with pytest.raises(ValueError) as excinfo:
+        result.json()
+    assert type(excinfo.value) is ValueError
+
+
+def test_helpers_do_not_modify_result():
+    @click.command()
+    def cli():
+        click.echo(&#x27;{&quot;a&quot;: 1}&#x27;)
+        click.echo(&quot;warn&quot;, err=True)
+
+    result = CliRunner().invoke(cli)
+    before = dict(vars(result))
+    result.assert_exit_code()
+    result.json()
+    with pytest.raises(AssertionError):
+        result.assert_exit_code(9)
+    assert dict(vars(result)) == before
+</code></pre></details>
+  <details><summary>Reference solution (<code>solution/solution.patch</code>)</summary>
+    <pre><code>diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..aa63b78 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,11 +3,13 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+ import sys
+ import tempfile
++import traceback
+ import typing as t
+ from types import TracebackType
+ 
+@@ -309,6 +311,51 @@ class Result:
+             &quot;\r\n&quot;, &quot;\n&quot;
+         )
+ 
++    def assert_exit_code(self, expected: int = 0) -&gt; Result:
++        &quot;&quot;&quot;Assert that the exit code is ``expected`` and return the result.
++
++        If the exit code differs, an :exc:`AssertionError` is raised whose
++        message contains the expected and actual codes, the captured
++        stdout and stderr, the exception (if any) and its traceback (if
++        available).
++
++        :param expected: The expected exit code.
++
++        .. versionadded:: 8.5.2
++        &quot;&quot;&quot;
++        if self.exit_code == expected:
++            return self
++
++        parts = [
++            f&quot;Expected exit code {expected}, got {self.exit_code}.&quot;,
++            f&quot;stdout:\n{self.stdout}&quot;,
++            f&quot;stderr:\n{self.stderr}&quot;,
++        ]
++
++        if self.exception is not None:
++            parts.append(f&quot;exception: {self.exception!r}&quot;)
++
++        if self.exc_info is not None:
++            tb_text = &quot;&quot;.join(traceback.format_exception(*self.exc_info))
++            parts.append(f&quot;traceback:\n{tb_text}&quot;)
++
++        raise AssertionError(&quot;\n&quot;.join(parts))
++
++    def json(self) -&gt; t.Any:
++        &quot;&quot;&quot;Parse :attr:`stdout` as JSON and return the result.
++
++        :raises ValueError: If stdout is not valid JSON. The message
++            includes the offending output.
++
++        .. versionadded:: 8.5.2
++        &quot;&quot;&quot;
++        text = self.stdout
++
++        try:
++            return json.loads(text)
++        except json.JSONDecodeError as e:
++            raise ValueError(f&quot;stdout is not valid JSON ({e}). Output was:\n{text}&quot;) from e
++
+     def __repr__(self) -&gt; str:
+         exc_str = repr(self.exception) if self.exception else &quot;okay&quot;
+         return f&quot;&lt;{type(self).__name__} {exc_str}&gt;&quot;
+</code></pre></details>
+  <details><summary>Reviewer's note</summary><p>All test assertions directly correspond to requirements stated in the instruction. Each helper&#x27;s behavior, error message format, traceback handling, JSON parsing rules, and compatibility constraints are explicitly covered by the instruction text.</p></details>
+  <p class="links"><a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/tasks/click-result-assertions">Task package</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/harbor-jobs/click-result-assertions">Harbor job logs</a> ·
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/specs/result-assertions.log.json">Generation log</a></p>
+</article></section>
+
+  <section id="live"><h2>Live check <small>· runs on GitHub's servers on every push and daily</small></h2>
+  <p><a href="https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml"><img alt="verify workflow status" src="https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml/badge.svg"></a></p>
+  <p>The <a href="https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml"><code>verify</code> workflow</a> runs the factory's key-free
+  paths on a fresh GitHub machine, so the prototype is seen working somewhere other than the author's laptop:</p>
+  <ul>
+    <li><b>Unit tests</b> of the factory's checks and of the published task packages.</li>
+    <li><b>Harbor matrix</b>: <code>harbor run -a nop</code> and <code>-a oracle</code> on all 5 tasks (expect 0.0 and 1.0).</li>
+    <li><b>Reproduce</b>: every task re-derived from the logged model replies with no model calls, re-validated,
+    re-packaged, compared byte for byte, and run through Harbor again, including both cheating patches.</li>
+  </ul>
+  <p>Open the latest run and its summary tab for the tables. Generating <i>new</i> tasks needs model access
+  (see below); re-checking the published ones does not.</p></section>
+
+  <section id="reproduce"><h2>Reproduced without model calls</h2><p><code>python -m factory reproduce output/run-submission --harbor</code>, run on 2026-12-04 14:27. Each task's accepted draft is
+    taken from the logged model replies, applied to a fresh checkout, validated again, re-packaged and
+    compared file by file with the published package; Harbor runs again on the rebuilt package.
+    The <a href="#live">live check</a> repeats this on GitHub's servers.</p>
+    <table><thead><tr><th>Task</th><th>Same F2P</th><th>Published P2P pass</th><th>Mutants</th>
+    <th>Package</th><th>Harbor (rebuilt)</th><th>Reproduced</th></tr></thead><tbody><tr><td><code>click-context-call-on-error</code></td><td>✅</td><td>✅</td><td>4/4</td><td>identical</td><td>nop 0.0, oracle 1.0, tamper 0.0, tamper-src 0.0</td><td>✅</td></tr><tr><td><code>click-duration-param-type</code></td><td>✅</td><td>✅</td><td>3/3</td><td>identical</td><td>nop 0.0, oracle 1.0, tamper 0.0, tamper-src 0.0</td><td>✅</td></tr><tr><td><code>click-option-conflicts-with</code></td><td>✅</td><td>✅</td><td>5/5</td><td>identical</td><td>nop 0.0, oracle 1.0, tamper 0.0, tamper-src 0.0</td><td>✅</td></tr><tr><td><code>click-option-help-groups</code></td><td>✅</td><td>✅</td><td>4/4</td><td>identical</td><td>nop 0.0, oracle 1.0, tamper 0.0, tamper-src 0.0</td><td>✅</td></tr><tr><td><code>click-result-assertions</code></td><td>✅</td><td>✅</td><td>2/2</td><td>identical</td><td>nop 0.0, oracle 1.0, tamper 0.0, tamper-src 0.0</td><td>✅</td></tr></tbody></table></section>
+
+  <section id="solve"><h2>Blind solve by four models</h2><p>Each model got <code>instruction.md</code> and the relevant source files (never the hidden
+    tests or the reference patch) and wrote a patch in one shot, with one retry allowed only if its edits did
+    not apply; the task's own Harbor verifier graded it.
+    Every task was solved by at least one model, so the instructions are sufficient, and the scores
+    separate the models.</p>
+    <table><thead><tr><th>Task</th><th>claude-haiku-5-5</th><th>claude-sonnet-5-5 (self-solve)</th><th>nemotron-3-ultra-550b-a55b</th><th>nemotron-3.5-lightning-30b-a3b</th></tr></thead><tbody><tr><td><code>click-duration-param-type</code></td><td class='num good'>1.00</td><td class='num bad'>0.00 <small>(1 existing test broken)</small></td><td class='num bad'>0.00</td><td class='num bad'>0.00</td></tr><tr><td><code>click-option-conflicts-with</code></td><td class='num good'>1.00</td><td class='num good'>1.00</td><td class='num mid'>0.44</td><td class='num bad'>0.00 <small>(edits did not apply)</small></td></tr><tr><td><code>click-option-help-groups</code></td><td class='num good'>1.00</td><td class='num good'>1.00</td><td class='num bad'>0.00 <small>(edits did not apply)</small></td><td class='num bad'>0.00 <small>(edits did not apply)</small></td></tr><tr><td><code>click-context-call-on-error</code></td><td class='num good'>1.00</td><td class='num good'>1.00</td><td class='num bad'>0.00 <small>(edits did not apply)</small></td><td class='num bad'>0.00</td></tr><tr><td><code>click-result-assertions</code></td><td class='num good'>1.00</td><td class='num good'>1.00</td><td class='num good'>1.00</td><td class='num bad'>0.00</td></tr>
+    <tr class="mean"><td>Mean (tasks at 1.0)</td><td class='num'><b>1.00</b> (5/5)</td><td class='num'><b>0.80</b> (4/5)</td><td class='num'><b>0.29</b> (1/5)</td><td class='num'><b>0.00</b> (0/5)</td></tr></tbody></table></section>
+
+  <section id="failures"><h2>Failures the pipeline caught</h2><div class="md"><p>Every draft is executed. These are the reasons drafts were sent back (or ideas dropped) in this run, all recorded in <code>specs/&lt;idea&gt;.log.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome of a draft</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accepted (<code>passed</code>)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>feature test failed with the solution, or an existing test broke (<code>with-patch</code>)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>reference edits did not apply / syntax error (<code>edits</code>)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>feature test already passed without the solution (<code>without-patch</code>)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Per idea:</p>
+<ul>
+<li><strong>context-call-on-error</strong>: 2 draft(s), accepted.</li>
+<li>draft 1: <code>with-patch</code> - feature test does not pass with the solution: tests/test_task_feature.py::test_callbacks_run_when_outermost_with_block_closes (failed)</li>
+<li><strong>duration-param-type</strong>: 1 draft(s), accepted.</li>
+<li><strong>option-conflicts-with</strong>: 3 draft(s), accepted.</li>
+<li>draft 1: <code>edits</code> - after applying the edits, src/click/core.py has a syntax error at line 1370: unexpected character after line continuation character
+    def _check_option_conflicts(
+        self, ctx: Context, params: cabc.Sequence[Param</li>
+<li>draft 2: <code>without-patch</code> - feature test already passes before the change (not a fail-to-pass test): tests/test_task_feature.py::test_normal_usage_without_conflicts_unaffected</li>
+<li><strong>option-help-groups</strong>: 1 draft(s), accepted.</li>
+<li><strong>result-assertions</strong>: 1 draft(s), accepted.</li>
+</ul>
+<p>Ideas rejected before authoring (novelty and diversity filters):</p>
+<ul>
+<li><code>choice-completion-descriptions</code>: new names already exist upstream: ['descriptions']</li>
+</ul></div></section>
+
+  <section id="variation"><h2>Variation across tasks</h2><div class="md"><p>Each task comes from a different variation axis. The table shows what each reference solution actually changes, found by parsing each file before and after the patch: the existing functions/classes it modifies, the ones it adds, and size. Overlap is the Jaccard similarity of these sets between two tasks.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Axis</th>
+<th>Files</th>
+<th>Existing functions/classes changed</th>
+<th>New functions/classes</th>
+<th>+/- lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>click-duration-param-type</code></td>
+<td>parameter-types</td>
+<td><strong>init</strong>.py, types.py</td>
+<td>-</td>
+<td>types.Duration</td>
+<td>+116 / -0</td>
+</tr>
+<tr>
+<td><code>click-option-conflicts-with</code></td>
+<td>option-semantics</td>
+<td>core.py</td>
+<td>core.Command.parse_args, core.Option.<strong>init</strong>, core.Option.to_info_dict</td>
+<td>core.Command._check_option_conflicts</td>
+<td>+74 / -1</td>
+</tr>
+<tr>
+<td><code>click-option-help-groups</code></td>
+<td>help-output</td>
+<td>core.py</td>
+<td>core.Command.format_options, core.Option.<strong>init</strong>, core.Option.to_info_dict</td>
+<td>-</td>
+<td>+33 / -1</td>
+</tr>
+<tr>
+<td><code>click-context-call-on-error</code></td>
+<td>invocation-context</td>
+<td>core.py</td>
+<td>core.Context.<strong>init</strong>, core.Context._close_with_exception_info, core.Context.exit</td>
+<td>core.Context._is_error, core.Context._run_error_callbacks, core.Context.call_on_error</td>
+<td>+62 / -5</td>
+</tr>
+<tr>
+<td><code>click-result-assertions</code></td>
+<td>testing-utilities</td>
+<td>testing.py</td>
+<td>-</td>
+<td>testing.Result.assert_exit_code, testing.Result.json</td>
+<td>+47 / -0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Distinct axes: 5 of 5 tasks (help-output, invocation-context, option-semantics, parameter-types, testing-utilities).</li>
+<li>Highest overlap of touched functions between any two tasks (Jaccard): 0.57 (<code>click-option-conflicts-with</code> vs <code>click-option-help-groups</code>).</li>
+<li>Mean pairwise overlap: 0.06.</li>
+</ul></div></section>
+
+  <section id="run"><h2>Run it yourself</h2>
+  <p><b>In the browser:</b> <a href="https://codespaces.new/vishwa724/innodata-coding-task-factory?quickstart=1">open the repository in GitHub
+  Codespaces</a> (Docker and Harbor are set up), then run <code>scripts/verify_tasks.sh</code>.</p>
+  <p><b>With only Docker on your machine:</b></p>
+<pre class="term">git clone https://github.com/vishwa724/innodata-coding-task-factory.git && cd innodata-coding-task-factory
+scripts/in_docker.sh scripts/verify_tasks.sh output/run-submission/tasks          # Harbor nop / oracle, all 5 tasks
+scripts/in_docker.sh python -m factory reproduce output/run-submission --harbor    # re-derive all 5 tasks, no model calls
+scripts/in_docker.sh python -m unittest discover -s tests                          # unit tests</pre>
+  <p><b>Generate new tasks</b> (needs model access: Anthropic or OpenAI-compatible keys, or the opencode CLI):</p>
+<pre class="term">python -m factory run --count 5 --out output/my-run</pre></section>
+
+  <section id="models"><h2>Models and tools <small>· all declared</small></h2>
+  <ul>
+    <li><b>Task generator:</b> <code>opencode:anthropic/claude-sonnet-5-5</code>. <b>Fairness reviewer</b> (a different model family): <code>opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b</code>.</li>
+    <li><b>Blind-solve panel:</b> <code>opencode:anthropic/claude-haiku-5-5</code>, <code>opencode:anthropic/claude-sonnet-5-5</code>, <code>opencode:nvidia/nvidia/nemotron-3-ultra-550b-a55b</code>, <code>opencode:nvidia/nvidia/nemotron-3.5-lightning-30b-a3b</code>.</li>
+    <li><b>Independent pre-submission audit</b> of code and documents: OpenAI Codex (GPT-6 Astra), xAI Grok 4.7, Google Gemini 4 Carbon.</li>
+    <li><b>Pipeline code</b> written with Claude Code (Anthropic Claude Opus 5.5).</li>
+    <li>Python, Harbor 0.25, Docker, pytest, git. Target repository: pallets/click 8.5.1 (BSD-3-Clause).</li>
+  </ul>
+  <p>Design, assumptions and limitations: <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/TECHNICAL.md">TECHNICAL.md</a>.
+  Full evidence: <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/EVIDENCE.md">EVIDENCE.md</a>,
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/REPRODUCE.md">REPRODUCE.md</a>,
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/blob/main/output/run-submission/solve/SOLVE.md">SOLVE.md</a>, and every prompt and response in
+  <a href="https://github.com/vishwa724/innodata-coding-task-factory/tree/main/output/run-submission/llm-log">llm-log/</a>.</p></section>
+
+  <footer>Coding Task Factory · Vishwa Ranjan (solo entry) · Innodata AI Hackathon 2026, Track 1.
+  Page built by <code>scripts/build_site.py</code> from <code>output/run-submission</code>.</footer>
+</div></body></html>

@@ -1,5 +1,11 @@
 # Coding Task Factory (Innodata AI Hackathon, Track 1)
 
+[![verify](https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml/badge.svg)](https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml)
+**Live results:** <https://vishwa724.github.io/innodata-coding-task-factory/> ·
+**Live check:** the [`verify` workflow](https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml)
+re-runs the unit tests, the Harbor matrix and a full no-model reproduction on GitHub's servers on every push and daily ·
+[Open in GitHub Codespaces](https://codespaces.new/vishwa724/innodata-coding-task-factory?quickstart=1)
+
 An automated pipeline that reads a pinned open-source repository and produces realistic
 **feature-development** tasks as [Harbor](https://www.harborframework.com/) 0.25 task packages.
 Each task comes with a reference solution and hidden tests, and is proven valid with Harbor's own

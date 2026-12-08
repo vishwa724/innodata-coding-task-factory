@@ -1,0 +1,13 @@
+{
+  "name": "Coding Task Factory (Harbor 0.25)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 4 },
+  "postCreateCommand": "pip install 'harbor==0.25.*'",
+  "postAttachCommand": "echo 'Try: scripts/verify_tasks.sh   (Harbor nop/oracle on all 5 tasks, ~10 min)'",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

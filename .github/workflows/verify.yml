@@ -1,0 +1,69 @@
+# Runs the factory's key-free checks on GitHub's servers on every push (and daily), so anyone
+# can see the prototype working on a machine that is not the author's. No model keys are used:
+# generating new tasks needs a model, re-checking the published ones does not.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (factory checks and published tasks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "harbor==0.25.*"
+      - run: python -m unittest discover -s tests -v
+
+  harbor-matrix:
+    name: Harbor nop / oracle on all 5 published tasks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "harbor==0.25.*"
+      - name: harbor run -a nop / -a oracle per task (expect 0.0 / 1.0)
+        run: |
+          set -o pipefail
+          scripts/verify_tasks.sh output/run-submission/tasks "$RUNNER_TEMP/harbor-verify" | tee verify.txt
+          { echo '### Harbor validation matrix'; echo '```'; cat verify.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-verify-logs
+          path: ${{ runner.temp }}/harbor-verify/*.log
+
+  reproduce:
+    name: Reproduce all 5 tasks from the logged model replies (no model calls)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "harbor==0.25.*"
+      - name: Re-derive, re-validate, re-package, compare byte for byte, re-run Harbor incl. tamper runs
+        run: python -m factory reproduce output/run-submission --harbor
+      - if: always()
+        run: cat output/run-submission/REPRODUCE.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduce-report
+          path: |
+            output/run-submission/REPRODUCE.md
+            output/run-submission/reproduce.json
