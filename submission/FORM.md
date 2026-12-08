@@ -15,7 +15,12 @@ Python 3.13 (factory); Python 3.12 (task and runner images); Harbor 0.25 (lint, 
 https://github.com/vishwa724/innodata-coding-task-factory
 
 ## Demo Video Link
-PENDING: your upload of submission/video/walkthrough_silent.mp4 (YouTube unlisted or Drive, anyone with the link)
+https://drive.google.com/file/d/1KgHreF-LBzngONUwIxrmbvQADfcPRltl/view?usp=sharing (walkthrough_silent.mp4, anyone with the link)
 
 ## Upload your solution deck
 submission/deck/Innodata_Coding_Task_Factory.pdf (official template, 11 slides, 0.8 MB)
+
+## Shortlist round: deployed prototype (Google Form from Hack2skill, submitted 8 Dec 2026)
+- Deploy Link: https://vishwa724.github.io/innodata-coding-task-factory/ (GitHub Pages, built by scripts/build_site.py)
+- Live check: https://github.com/vishwa724/innodata-coding-task-factory/actions/workflows/verify.yml
+- Also submitted: name, team, phone, email, the repository link and the demo video link above.
